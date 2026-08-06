@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UCCR | Resources</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="resources.css" />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="UCCR.png" alt="UCCR Logo" />
+        <div class="nav-tagline">
+          <span>The University of Cincinnati's</span>
+          <span>Champion Combat robotics club</span>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#mission">About</a></li>
+        <li><a href="sponsor.html">Sponsor Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="pits.html">The Pit</a></li>
+        <li>
+          <a href="resources-login.html" class="active" aria-current="page"
+            >Resources</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="resources-hero">
+        <div class="resources-hero-inner">
+          <div>
+            <h1 class="resources-title">Resources</h1>
+            <p class="resources-subtitle">
+              Internal guides, documentation, and team playbooks.
+            </p>
+          </div>
+          <button class="logout-button" id="logout-button" type="button">
+            Log Out
+          </button>
+        </div>
+      </section>
+
+      <section class="resources-section">
+        <div class="resources-grid">
+          <article class="resource-card">
+            <h3>Build Guides</h3>
+            <p>CAD standards, assembly checklists, and design reviews.</p>
+          </article>
+
+          <article class="resource-card">
+            <h3>Competition Prep</h3>
+            <p>Safety checklists, pit flow, and match readiness steps.</p>
+          </article>
+
+          <article class="resource-card">
+            <h3>Training Library</h3>
+            <p>Onboarding docs, skills training, and workshop resources.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script>
+      const supabaseClient = window.uccrSupabase;
+      const logoutButton = document.getElementById("logout-button");
+
+      const requireConfirmedSession = async () => {
+        if (!supabaseClient) {
+          window.location.href = "resources-login.html";
+          return;
+        }
+
+        const {
+          data: { session },
+        } = await supabaseClient.auth.getSession();
+
+        if (!session) {
+          window.location.href = "resources-login.html";
+          return;
+        }
+
+        const {
+          data: { user },
+        } = await supabaseClient.auth.getUser();
+        const confirmed = Boolean(user?.email_confirmed_at || user?.confirmed_at);
+
+        if (!confirmed) {
+          await supabaseClient.auth.signOut();
+          window.location.href = "resources-login.html";
+        }
+      };
+
+      requireConfirmedSession();
+
+      logoutButton.addEventListener("click", async () => {
+        if (supabaseClient) {
+          await supabaseClient.auth.signOut();
+        }
+        window.location.href = "resources-login.html";
+      });
+    </script>
+  </body>
+</html>

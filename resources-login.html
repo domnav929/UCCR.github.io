@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UCCR | Member Login</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="resources.css" />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="UCCR.png" alt="UCCR Logo" />
+        <div class="nav-tagline">
+          <span>The University of Cincinnati's</span>
+          <span>Champion Combat robotics club</span>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#mission">About</a></li>
+        <li><a href="sponsor.html">Sponsor Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="pits.html">The Pit</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="login-hero">
+        <div class="login-hero-inner">
+          <h1 class="login-title">Member Login</h1>
+          <p class="login-subtitle">
+            Access internal resources, guides, and team documentation.
+          </p>
+        </div>
+      </section>
+
+      <section class="login-section">
+        <div class="login-card">
+          <h2 class="login-card-title">Member Access</h2>
+          <p class="login-note">Only @mail.uc.edu emails can create accounts.</p>
+
+          <div class="auth-forms">
+            <form id="signup-form" class="auth-form" novalidate>
+              <h3 class="auth-title">Create Account</h3>
+              <label class="login-label">
+                UC Email
+                <input
+                  class="login-input"
+                  type="email"
+                  name="signup-email"
+                  autocomplete="email"
+                  required
+                />
+              </label>
+              <label class="login-label">
+                Password
+                <input
+                  class="login-input"
+                  type="password"
+                  name="signup-password"
+                  autocomplete="new-password"
+                  required
+                />
+              </label>
+              <label class="login-label">
+                Confirm Password
+                <input
+                  class="login-input"
+                  type="password"
+                  name="signup-confirm"
+                  autocomplete="new-password"
+                  required
+                />
+              </label>
+              <button class="login-button" type="submit">Create Account</button>
+            </form>
+
+            <form id="signin-form" class="auth-form" novalidate>
+              <h3 class="auth-title">Sign In</h3>
+              <label class="login-label">
+                UC Email
+                <input
+                  class="login-input"
+                  type="email"
+                  name="signin-email"
+                  autocomplete="email"
+                  required
+                />
+              </label>
+              <label class="login-label">
+                Password
+                <input
+                  class="login-input"
+                  type="password"
+                  name="signin-password"
+                  autocomplete="current-password"
+                  required
+                />
+              </label>
+              <button class="login-button" type="submit">Sign In</button>
+            </form>
+          </div>
+
+          <p class="login-hint">
+            After signing up, verify your email before signing in.
+          </p>
+          <p class="login-message" id="auth-message" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script>
+      const supabaseClient = window.uccrSupabase;
+      const message = document.getElementById("auth-message");
+      const signupForm = document.getElementById("signup-form");
+      const signinForm = document.getElementById("signin-form");
+
+      const basePath = window.location.pathname.replace(/\/[^/]*$/, "/");
+      const baseUrl =
+        window.location.origin === "null"
+          ? ""
+          : `${window.location.origin}${basePath}`;
+      const resourcesUrl = baseUrl ? `${baseUrl}resources.html` : "resources.html";
+      const emailRedirectTo = baseUrl ? resourcesUrl : undefined;
+
+      const showMessage = (text, isError = false) => {
+        message.textContent = text;
+        message.classList.toggle("is-error", isError);
+      };
+
+      const isAllowedEmail = (email) =>
+        email.toLowerCase().endsWith("@mail.uc.edu");
+
+      const ensureConfigured = () => {
+        if (!supabaseClient) {
+          showMessage("Supabase is not configured yet.", true);
+          return false;
+        }
+        return true;
+      };
+
+      const checkExistingSession = async () => {
+        if (!ensureConfigured()) return;
+        const {
+          data: { session },
+        } = await supabaseClient.auth.getSession();
+
+        if (!session) return;
+
+        const {
+          data: { user },
+        } = await supabaseClient.auth.getUser();
+        const confirmed = Boolean(user?.email_confirmed_at || user?.confirmed_at);
+
+        if (confirmed) {
+          window.location.href = "resources.html";
+        } else {
+          await supabaseClient.auth.signOut();
+          showMessage("Verify your email before signing in.", true);
+        }
+      };
+
+      checkExistingSession();
+
+      signupForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!ensureConfigured()) return;
+        showMessage("");
+
+        const formData = new FormData(signupForm);
+        const email = String(formData.get("signup-email") || "").trim();
+        const password = String(formData.get("signup-password") || "");
+        const confirm = String(formData.get("signup-confirm") || "");
+
+        if (!isAllowedEmail(email)) {
+          showMessage("Use your @mail.uc.edu email address.", true);
+          return;
+        }
+
+        if (password.length < 8) {
+          showMessage("Password must be at least 8 characters.", true);
+          return;
+        }
+
+        if (password !== confirm) {
+          showMessage("Passwords do not match.", true);
+          return;
+        }
+
+        const signupPayload = { email, password };
+        if (emailRedirectTo) {
+          signupPayload.options = { emailRedirectTo };
+        }
+
+        const { error } = await supabaseClient.auth.signUp(signupPayload);
+
+        if (error) {
+          showMessage(error.message, true);
+          return;
+        }
+
+        signupForm.reset();
+        showMessage("Check your email to verify your account.");
+      });
+
+      signinForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!ensureConfigured()) return;
+        showMessage("");
+
+        const formData = new FormData(signinForm);
+        const email = String(formData.get("signin-email") || "").trim();
+        const password = String(formData.get("signin-password") || "");
+
+        const { error } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password,
+        });
+
+        if (error) {
+          showMessage(error.message, true);
+          return;
+        }
+
+        const {
+          data: { user },
+        } = await supabaseClient.auth.getUser();
+        const confirmed = Boolean(user?.email_confirmed_at || user?.confirmed_at);
+
+        if (!confirmed) {
+          await supabaseClient.auth.signOut();
+          showMessage("Verify your email before signing in.", true);
+          return;
+        }
+
+        window.location.href = "resources.html";
+      });
+    </script>
+  </body>
+</html>

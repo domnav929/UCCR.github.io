@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UCCR</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="UCCR.png" alt="UCCR Logo" />
+                <div class="nav-tagline">
+          <span>The University of Cincinnati's</span>
+          <span>Champion Combat robotics club</span>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="active" aria-current="page">Home</a></li>
+        <li><a href="#mission">About</a></li>
+        <li><a href="sponsor.html">Sponsor Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="pits.html">The Pit</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="slideshow-container">
+          <div class="slide active-slide">
+            <img src="Robocat.JPG" alt="Robocat combat robot" />
+            <div class="caption">Robocat</div>
+          </div>
+
+          <div class="slide">
+            <img src="Worldscrew.JPG" alt="NHRL Worlds 2025 crew" />
+            <div class="caption">NHRL Worlds 2025 Crew</div>
+          </div>
+
+          <div class="slide">
+            <img src="Headshot.JPG" alt="In the action" />
+            <div class="caption">In the Action</div>
+          </div>
+
+          <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+          <a class="next" onclick="changeSlide(1)">&#10095;</a>
+
+          <div class="dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="news-section">
+        <div class="news-card">
+          <div class="news-image">
+            <img src="workincat.jpg" alt="UC Combat Robotics team news" />
+          </div>
+          <div class="news-content">
+            <h2 class="news-title">Latest News</h2>
+            <p class="news-text">
+              Welcome to the all new UCCR website! This will be the hub for all things University 
+              of Cincinnati Combat Robotics Club related. Since the website is new some things
+              may still be under construction. Welcome to the future of UCCR!
+            </p>
+            <div class="news-info-row">
+              <a class="news-info-box" href="pits.html">
+                <span class="news-info-label">Past News</span>
+                <span class="news-info-title">Explore the pit updates and previous highlights</span>
+              </a>
+              <a class="news-info-box" href="pits.html">
+                <span class="news-info-label">Past News</span>
+                <span class="news-info-title">Explore the pit updates and previous highlights</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mission">
+        <h1 class="welcome-text">Our Mission</h1>
+        <p class="content-text">
+          We strive to educate and inspire future engineers by creating and
+          fostering a community of knowledge and good sportsmanship. Through
+          competition, we have built a community of engineers dedicated to
+          improving their skills and knowledge. Members strive to become the
+          best in their class and prove their worth.
+        </p>
+      </section>
+
+      <section class="three-images">
+        <div class="image-card">
+          <div class="image-title">Teamwork</div>
+          <img src="NewGroup.JPG" alt="Teamwork" />
+          <div class="image-caption">Teach and work together for a common goal.</div>
+        </div>
+
+        <div class="image-card">
+          <div class="image-title">Education</div>
+          <img src="Teamwork.png" alt="Education" />
+          <div class="image-caption">
+            Build a community of likeminded individuals regardless of background.
+          </div>
+        </div>
+
+        <div class="image-card">
+          <div class="image-title">Competition</div>
+          <img src="Winning.jpg" alt="Competition" />
+          <div class="image-caption">
+            Compete at some of the highest levels of competition and show off our
+            skills.
+          </div>
+        </div>
+      </section>
+
+      <section id="sponsors" class="sponsors-section">
+        <h2 class="sponsors-title">Our Sponsors</h2>
+
+        <div class="sponsors-content">
+          <img src="Ourpartners.png" alt="Our Sponsors" />
+
+          <div class="sponsors-text">
+            <p>
+              UC Combat Robotics is a student organization and it would not be
+              possible for use to build our bots and develop our program without
+              the help of our incredible partners! The generosity of these
+              companies has made everything that we do possible and we are able
+              to keep doing what we love! We are incredibly grateful for your
+              support!
+              <br>
+              <br>Learn more about sponsoring the UC Combat Robotics Club and our sponsorship package here!<br>
+            </p>
+          </div>
+        </div>
+        <div class="sponsors-cta">
+          <a class="cta-parallelogram" href="sponsor.html"><span>Learn More</span></a>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-panel">
+        <h2 class="contact-panel-title">Contact Us</h2>
+        <div class="contact-people">
+          <div class="contact-person">
+            <div class="contact-name">Benjamin Haas</div>
+            <div class="contact-role">Treasurer</div>
+          </div>
+          <div class="contact-person">
+            <div class="contact-name">Janet Dong</div>
+            <div class="contact-role">Club Advisor</div>
+          </div>
+          <div class="contact-person">
+            <div class="contact-name">Caria Thacker</div>
+            <div class="contact-role">Club President</div>
+          </div>
+        </div>
+        <div class="contact-panel-grid">
+          <div class="contact-info">
+            <div class="contact-block">
+              <span class="contact-label">Email</span>
+              <div class="contact-value">CombatRobotics@ucmail.uc.edu</div>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-label">Instagram</span>
+              <div class="contact-value">@uc_combat_robotics_club</div>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-label">LinkedIn</span>
+              <div class="contact-value">
+                <a
+                  href="https://www.linkedin.com/company/uccr-club/posts/?feedView=all"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="color: #fff; text-decoration: none;"
+                >
+                  UCCR Club
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-image">
+            <img src="Thecat.jpg" alt="Thecat" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="social-bar">
+      <a href="https://www.instagram.com/uc_crc/" target="_blank" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://youtube.com" target="_blank" aria-label="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+      </a>
+    </div>
+
+        <script>
+      let slideIndex = 0;
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+
+      function showSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.remove("active-slide");
+          dots[i].classList.remove("active");
+        });
+
+        slides[index].classList.add("active-slide");
+        dots[index].classList.add("active");
+      }
+
+      function changeSlide(n) {
+        slideIndex = (slideIndex + n + slides.length) % slides.length;
+        showSlide(slideIndex);
+      }
+
+      function currentSlide(n) {
+        slideIndex = n;
+        showSlide(slideIndex);
+      }
+
+      setInterval(() => {
+        changeSlide(1);
+      }, 5000);
+
+      const navLinks = Array.from(
+        document.querySelectorAll(".nav-links a[href^='#']")
+      );
+      const sectionMap = new Map();
+
+      navLinks.forEach((link) => {
+        const id = link.getAttribute("href").slice(1);
+        const section = document.getElementById(id);
+        if (section) {
+          sectionMap.set(id, { link, section });
+        }
+      });
+
+      function setActiveLink(activeLink) {
+        navLinks.forEach((link) => {
+          const isActive = link === activeLink;
+          link.classList.toggle("active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      if (sectionMap.size) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const match = sectionMap.get(entry.target.id);
+                if (match) {
+                  setActiveLink(match.link);
+                }
+              }
+            });
+          },
+          {
+            rootMargin: "-35% 0px -55% 0px",
+            threshold: 0,
+          }
+        );
+
+        sectionMap.forEach(({ section }) => observer.observe(section));
+
+        const hashLink = navLinks.find(
+          (link) => link.getAttribute("href") === window.location.hash
+        );
+        if (hashLink) {
+          setActiveLink(hashLink);
+        }
+      }
+    </script>
+  </body>
+</html>
+
