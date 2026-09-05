@@ -2,64 +2,207 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UCCR | The Pit</title>
+    <meta name="description" content="Bot highlights, build notes, and past updates from inside the UC Combat Robotics pit." />
+    <meta name="theme-color" content="#b00720" />
+    <link rel="icon" href="images/uccr.png" />
+    <link rel="apple-touch-icon" href="images/uccr.png" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="stylesheet" href="base.css" />
-    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
   </head>
+
   <body>
-    <nav class="navbar">
-      <div class="nav-left">
-        <img src="UCCR.png" alt="UCCR Logo" />
-        <div class="nav-tagline">
-          <span>The University of Cincinnati's</span>
-          <span>Champion Combat robotics club</span>
-        </div>
-      </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#mission">About</a></li>
-        <li><a href="sponsor.html">Sponsor Us</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-        <li><a href="pits.html" class="active" aria-current="page">The Pit</a></li>
-      </ul>
-    </nav>
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav" aria-label="Primary">
+          <a class="brand" href="index.html">
+            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <span class="brand-text">
+              <b>UC Combat Robotics</b>
+              <span>University of Cincinnati</span>
+            </span>
+          </a>
 
-    <main>
-      <section class="news-section">
-        <div class="news-card">
-          <div class="news-image">
-            <img src="workincat.jpg" alt="The Pit page preview" />
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="Toggle navigation"
+          >
+            <span></span>
+          </button>
+
+          <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#mission">About</a></li>
+              <li><a href="pits.html" class="active" aria-current="page">The Pit</a></li>
+              <li><a href="index.html#contact">Contact</a></li>
+              <li><a href="resources-login.html">Resources</a></li>
+            </ul>
+            <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html">Sponsor Us</a>
           </div>
-          <div class="news-content">
-            <h2 class="news-title">The Pit</h2>
-            <p class="news-text">
-              This is the home for past news, updates, and bot highlights from inside the pit.
-              Use this space to archive team progress and showcase standout machines.
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-head">
+        <div class="container">
+          <span class="eyebrow">Inside the shop</span>
+          <h1 class="display">The Pit</h1>
+          <p class="lead">
+            Where the machines live. Build notes, bot highlights, and the running
+            archive of what the team has been up to between competitions.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Bot highlights</span>
+            <h2 class="section-title">The roster</h2>
+            <p class="lead">
+              Every machine here was designed, machined, and driven by students.
+              Pick one to see how it was built.
             </p>
+          </div>
+
+          <div class="bot-grid" data-reveal data-uccr="bots">
+            <a class="bot-card" href="bot.html?bot=robocat">
+              <div class="bot-card-media">
+                <img src="images/robocat-800.jpg" alt="Robocat" width="800" height="533" loading="lazy" />
+              </div>
+              <div class="bot-card-body">
+                <span class="tag">12 lb &middot; Vertical spinner</span>
+                <h3>Robocat</h3>
+                <p>Fast, reliable, and built for competition &mdash; the club's flagship machine.</p>
+              </div>
+            </a>
+
+            <a class="bot-card" href="bot.html?bot=secator">
+              <div class="bot-card-media">
+                <img src="images/secator-800.jpg" alt="Secator" width="800" height="533" loading="lazy" />
+              </div>
+              <div class="bot-card-body">
+                <span class="tag">Control &middot; Toughness</span>
+                <h3>Secator</h3>
+                <p>A study in control, durability, and smart design choices under weight.</p>
+              </div>
+            </a>
           </div>
         </div>
       </section>
 
-      <section class="bot-highlights-section">
-        <div class="section-heading">
-          <h2 class="section-title">Bot Highlights</h2>
-          <p class="section-subtitle">
-            Browse featured robots below. Each card opens a dedicated page for that bot.
-          </p>
-        </div>
+      <section class="section section--alt">
+        <div class="container">
+          <div class="pitch" data-reveal>
+            <div>
+              <span class="eyebrow">Archive</span>
+              <h2 class="section-title">Recent updates</h2>
+              <div class="timeline" style="margin-top: 30px" data-uccr="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">Spring Pro Tour</div>
+                  <h3>12 lb podium finish</h3>
+                  <p>
+                    The team took home a $3,500 purse in the 12 lb class &mdash; the
+                    club's strongest showing on the Pro Tour so far.
+                  </p>
+                </div>
 
-        <div class="bot-highlight-grid">
-          <a class="bot-highlight-card" href="bot-robocat.html">
-            <img src="Robocat.JPG" alt="Robocat" />
-            <div class="bot-highlight-info">
-              <h3>Robocat</h3>
-              <p>Fast, reliable, and built for competition.</p>
+                <div class="timeline-item">
+                  <div class="timeline-date">NHRL Worlds 2025</div>
+                  <h3>Cincinnati on the world stage</h3>
+                  <p>
+                    A full crew made the trip to Worlds with machines built entirely
+                    in the UC shop.
+                  </p>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-date">Ongoing</div>
+                  <h3>New builds in progress</h3>
+                  <p>
+                    More bots, build logs, and match write-ups are on the way as we
+                    fill out this archive.
+                  </p>
+                </div>
+              </div>
             </div>
-          </a>
+
+            <div class="pitch-media">
+              <picture>
+                <source media="(max-width: 700px)" srcset="images/thecat-800.jpg" />
+                <img src="images/thecat-1600.jpg" alt="A UCCR robot on the workbench" width="1600" height="1600" loading="lazy" />
+              </picture>
+            </div>
+          </div>
         </div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <p>
+              The University of Cincinnati's champion combat robotics club &mdash;
+              designing, building, and driving competition robots since day one.
+            </p>
+            <div class="footer-socials">
+              <a href="https://www.instagram.com/uc_crc/" target="_blank" rel="noopener" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#mission">About</a></li>
+              <li><a href="pits.html">The Pit</a></li>
+              <li><a href="sponsor.html">Sponsor Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="mailto:CombatRobotics@ucmail.uc.edu">CombatRobotics@ucmail.uc.edu</a></li>
+              <li><a href="index.html#contact">Contact the team</a></li>
+              <li><a href="resources-login.html">Member resources</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; <span data-year>2026</span> UC Combat Robotics Club</span>
+          <span>University of Cincinnati &middot; Cincinnati, OH</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="site.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="content.js" defer></script>
   </body>
 </html>

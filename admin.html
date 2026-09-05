@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>UCCR | Site editor</title>
+    <meta name="theme-color" content="#b00720" />
+    <link rel="icon" href="images/uccr.png" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- =============== NOT CONFIGURED =============== -->
+    <div class="login-shell is-hidden" id="view-setup">
+      <div class="login-box">
+        <img src="images/uccr.png" alt="UCCR" />
+        <h1>Almost there</h1>
+        <p class="sub">The editor is not connected to a database yet.</p>
+        <div class="notice">
+          Open <code>supabase-client.js</code> and replace
+          <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> with the
+          values from your Supabase project (Project Settings &rarr; API), then
+          reload this page. <code>supabase/SETUP.md</code> walks through it.
+        </div>
+      </div>
+    </div>
+
+    <!-- =============== LOGIN =============== -->
+    <div class="login-shell is-hidden" id="view-login">
+      <div class="login-box">
+        <img src="images/uccr.png" alt="UCCR" />
+        <h1>Site editor</h1>
+        <p class="sub">Officer sign-in. Members use the resources login instead.</p>
+
+        <form id="login-form" novalidate>
+          <label class="f">
+            <span class="f-label">Email</span>
+            <input class="input" type="email" name="email" autocomplete="email" required />
+          </label>
+          <label class="f">
+            <span class="f-label">Password</span>
+            <input class="input" type="password" name="password" autocomplete="current-password" required />
+          </label>
+          <button class="btn btn--primary" type="submit" id="login-submit">Sign in</button>
+        </form>
+
+        <p class="auth-message" id="login-message" aria-live="polite"></p>
+        <p class="f-hint" style="margin-top: 18px">
+          <a href="index.html">Back to the site</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- =============== NOT AN OFFICER =============== -->
+    <div class="login-shell is-hidden" id="view-denied">
+      <div class="login-box">
+        <img src="images/uccr.png" alt="UCCR" />
+        <h1>No editor access</h1>
+        <p class="sub" id="denied-email"></p>
+        <div class="notice">
+          This account is signed in, but it is not on the officer list. An
+          existing officer can add it in Supabase under
+          <code>site_admins</code>.
+        </div>
+        <div class="confirm-actions">
+          <button class="btn btn--ghost btn--sm" type="button" id="denied-logout">Sign out</button>
+          <a class="btn btn--ghost btn--sm" href="index.html">Back to the site</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============== EDITOR =============== -->
+    <div class="is-hidden" id="view-editor">
+      <header class="editor-header">
+        <div class="container">
+          <div class="editor-bar">
+            <a class="brand" href="index.html">
+              <img src="images/uccr.png" alt="UCCR" />
+            </a>
+            <span class="editor-title">Site editor</span>
+            <div class="editor-who">
+              <strong id="who"></strong>
+              <a class="btn btn--ghost btn--sm" href="index.html" target="_blank" rel="noopener">View site</a>
+              <button class="btn btn--ghost btn--sm" type="button" id="logout">Sign out</button>
+            </div>
+          </div>
+          <nav class="tabs" id="tabs" aria-label="Content sections"></nav>
+        </div>
+      </header>
+
+      <main class="section section--tight">
+        <div class="container">
+          <div class="panel-head">
+            <div>
+              <h2 id="panel-title">News</h2>
+              <p id="panel-desc"></p>
+            </div>
+            <button class="btn btn--primary" type="button" id="add-new">Add new</button>
+          </div>
+
+          <div class="record-list" id="records"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- =============== EDIT DRAWER =============== -->
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <h3 id="drawer-title">Edit</h3>
+        <button class="icon-btn" type="button" id="drawer-close" aria-label="Close" style="margin-left:auto">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-foot">
+        <button class="btn btn--ghost btn--sm" type="button" id="drawer-cancel">Cancel</button>
+        <span class="spacer"></span>
+        <button class="btn btn--primary" type="button" id="drawer-save">Save</button>
+      </div>
+    </aside>
+
+    <!-- =============== CONFIRM =============== -->
+    <div class="confirm" id="confirm">
+      <div class="confirm-box">
+        <h3 id="confirm-title">Delete</h3>
+        <p id="confirm-text"></p>
+        <div class="confirm-actions">
+          <button class="btn btn--primary" type="button" id="confirm-yes">Delete</button>
+          <button class="btn btn--ghost" type="button" id="confirm-no">Keep it</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

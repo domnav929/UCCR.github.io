@@ -2,116 +2,163 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UCCR | Member Login</title>
+    <meta name="description" content="Sign in with your UC email to reach internal UCCR guides, documentation, and team resources." />
+    <meta name="theme-color" content="#b00720" />
+    <link rel="icon" href="images/uccr.png" />
+    <link rel="apple-touch-icon" href="images/uccr.png" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="stylesheet" href="base.css" />
-    <link rel="stylesheet" href="resources.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
   </head>
 
   <body>
-    <nav class="navbar">
-      <div class="nav-left">
-        <img src="UCCR.png" alt="UCCR Logo" />
-        <div class="nav-tagline">
-          <span>The University of Cincinnati's</span>
-          <span>Champion Combat robotics club</span>
-        </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav" aria-label="Primary">
+          <a class="brand" href="index.html">
+            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <span class="brand-text">
+              <b>UC Combat Robotics</b>
+              <span>University of Cincinnati</span>
+            </span>
+          </a>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="Toggle navigation"
+          >
+            <span></span>
+          </button>
+
+          <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#mission">About</a></li>
+              <li><a href="pits.html">The Pit</a></li>
+              <li><a href="index.html#contact">Contact</a></li>
+              <li><a href="resources-login.html" class="active" aria-current="page">Resources</a></li>
+            </ul>
+            <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html">Sponsor Us</a>
+          </div>
+        </nav>
       </div>
+    </header>
 
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#mission">About</a></li>
-        <li><a href="sponsor.html">Sponsor Us</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-        <li><a href="pits.html">The Pit</a></li>
-      </ul>
-    </nav>
-
-    <main>
-      <section class="login-hero">
-        <div class="login-hero-inner">
-          <h1 class="login-title">Member Login</h1>
-          <p class="login-subtitle">
-            Access internal resources, guides, and team documentation.
+    <main id="main">
+      <section class="page-head">
+        <div class="container">
+          <span class="eyebrow">Members only</span>
+          <h1 class="display">Member Login</h1>
+          <p class="lead">
+            Access internal resources, build guides, and team documentation.
+            Accounts are limited to <strong>@mail.uc.edu</strong> addresses.
           </p>
         </div>
       </section>
 
-      <section class="login-section">
-        <div class="login-card">
-          <h2 class="login-card-title">Member Access</h2>
-          <p class="login-note">Only @mail.uc.edu emails can create accounts.</p>
-
-          <div class="auth-forms">
+      <section class="section">
+        <div class="container auth-wrap">
+          <div class="auth-grid">
             <form id="signup-form" class="auth-form" novalidate>
-              <h3 class="auth-title">Create Account</h3>
-              <label class="login-label">
-                UC Email
-                <input
-                  class="login-input"
-                  type="email"
-                  name="signup-email"
-                  autocomplete="email"
-                  required
-                />
+              <h3>Create account</h3>
+              <label class="field">
+                <span>UC email</span>
+                <input class="input" type="email" name="signup-email" autocomplete="email" required />
               </label>
-              <label class="login-label">
-                Password
-                <input
-                  class="login-input"
-                  type="password"
-                  name="signup-password"
-                  autocomplete="new-password"
-                  required
-                />
+              <label class="field">
+                <span>Password</span>
+                <input class="input" type="password" name="signup-password" autocomplete="new-password" required />
               </label>
-              <label class="login-label">
-                Confirm Password
-                <input
-                  class="login-input"
-                  type="password"
-                  name="signup-confirm"
-                  autocomplete="new-password"
-                  required
-                />
+              <label class="field">
+                <span>Confirm password</span>
+                <input class="input" type="password" name="signup-confirm" autocomplete="new-password" required />
               </label>
-              <button class="login-button" type="submit">Create Account</button>
+              <button class="btn btn--primary" type="submit">Create account</button>
             </form>
 
             <form id="signin-form" class="auth-form" novalidate>
-              <h3 class="auth-title">Sign In</h3>
-              <label class="login-label">
-                UC Email
-                <input
-                  class="login-input"
-                  type="email"
-                  name="signin-email"
-                  autocomplete="email"
-                  required
-                />
+              <h3>Sign in</h3>
+              <label class="field">
+                <span>UC email</span>
+                <input class="input" type="email" name="signin-email" autocomplete="email" required />
               </label>
-              <label class="login-label">
-                Password
-                <input
-                  class="login-input"
-                  type="password"
-                  name="signin-password"
-                  autocomplete="current-password"
-                  required
-                />
+              <label class="field">
+                <span>Password</span>
+                <input class="input" type="password" name="signin-password" autocomplete="current-password" required />
               </label>
-              <button class="login-button" type="submit">Sign In</button>
+              <button class="btn btn--primary" type="submit">Sign in</button>
             </form>
           </div>
 
-          <p class="login-hint">
+          <p class="auth-note">
             After signing up, verify your email before signing in.
           </p>
-          <p class="login-message" id="auth-message" aria-live="polite"></p>
+          <p class="auth-message" id="auth-message" aria-live="polite"></p>
         </div>
       </section>
     </main>
 
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <p>
+              The University of Cincinnati's champion combat robotics club &mdash;
+              designing, building, and driving competition robots since day one.
+            </p>
+            <div class="footer-socials">
+              <a href="https://www.instagram.com/uc_crc/" target="_blank" rel="noopener" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#mission">About</a></li>
+              <li><a href="pits.html">The Pit</a></li>
+              <li><a href="sponsor.html">Sponsor Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="mailto:CombatRobotics@ucmail.uc.edu">CombatRobotics@ucmail.uc.edu</a></li>
+              <li><a href="index.html#contact">Contact the team</a></li>
+              <li><a href="resources-login.html">Member resources</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; <span data-year>2026</span> UC Combat Robotics Club</span>
+          <span>University of Cincinnati &middot; Cincinnati, OH</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="site.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
     <script>

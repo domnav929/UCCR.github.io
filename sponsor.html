@@ -1,11 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UCCR | Sponsor Us</title>
+    <meta name="description" content="Partner with the University of Cincinnati Combat Robotics Club — sponsorship fuels our builds, our travel, and the next generation of engineers." />
+    <meta name="theme-color" content="#b00720" />
+    <link rel="icon" href="images/uccr.png" />
+    <link rel="apple-touch-icon" href="images/uccr.png" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="stylesheet" href="base.css" />
-    <link rel="stylesheet" href="sponsor.css" />
+    <link rel="stylesheet" href="page.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -13,130 +18,266 @@
   </head>
 
   <body>
-    <nav class="navbar">
-      <div class="nav-left">
-        <img src="UCCR.png" alt="UCCR Logo" />
-        <div class="nav-tagline">
-          <span>The University of Cincinnati's</span>
-          <span>Champion Combat robotics club</span>
-        </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav" aria-label="Primary">
+          <a class="brand" href="index.html">
+            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <span class="brand-text">
+              <b>UC Combat Robotics</b>
+              <span>University of Cincinnati</span>
+            </span>
+          </a>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="Toggle navigation"
+          >
+            <span></span>
+          </button>
+
+          <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#mission">About</a></li>
+              <li><a href="pits.html">The Pit</a></li>
+              <li><a href="index.html#contact">Contact</a></li>
+              <li><a href="resources-login.html">Resources</a></li>
+            </ul>
+            <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html" aria-current="page">Sponsor Us</a>
+          </div>
+        </nav>
       </div>
+    </header>
 
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#mission">About</a></li>
-        <li>
-          <a href="sponsor.html" class="active" aria-current="page">Sponsor Us</a>
-        </li>
-        <li><a href="index.html#contact">Contact</a></li>
-        <li><a href="pits.html">The Pit</a></li>
-      </ul>
-    </nav>
-
-    <main>
-      <section class="page-hero">
-        <div class="page-hero-inner">
-          <h1 class="page-title">Sponsor Us</h1>
-          <p class="page-subtitle">
-            Sponsors fuel this club's mission, and allow us to compete and learn at the highest levels
-            . Not only do sponsors help us build robots, but they also help us grow as engineers, spanning beyond monetary help,
-            but also through mentorship, guidance, and networking. We are always looking for new sponsors to help us grow and achieve our goals. 
-            If you are interested in sponsoring us, please reach out to us through the contact information below.
+    <main id="main">
+      <section class="page-head">
+        <div class="container">
+          <span class="eyebrow">Partner with us</span>
+          <h1 class="display">Sponsor Us</h1>
+          <p class="lead">
+            Sponsors fuel this club's mission and let us compete and learn at the
+            highest levels. Support goes well beyond funding &mdash; mentorship,
+            guidance, and industry networking shape our members as much as the
+            machines they build.
           </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="mailto:CombatRobotics@ucmail.uc.edu">Start a conversation</a>
+            <a class="btn btn--ghost" href="#partners">See our partners</a>
+          </div>
         </div>
       </section>
 
-      <section class="page-section">
-        <div class="page-grid">
-          <article class="page-card">
-            <h3>Support Students</h3>
-            <p>
-              Help fund materials, tools, and training so students can design and
-              build competition-ready robots.
-            </p>
-          </article>
-
-          <article class="page-card">
-            <h3>Grow the Team</h3>
-            <p>
-              Sponsorships enable travel and event fees, expanding opportunities
-              for more students to compete.
-            </p>
-          </article>
-
-          <article class="page-card">
-            <h3>Join the Community</h3>
-            <p>
-              Partners are featured across our events, media, and outreach as we
-              showcase engineering in action.
-            </p>
-          </article>
+      <section class="section">
+        <div class="container">
+          <div class="pitch" data-reveal>
+            <div>
+              <span class="eyebrow">Where it goes</span>
+              <h2 class="section-title">Every dollar becomes a part, a trip, or a lesson</h2>
+              <p class="lead">
+                We are a student organization. Raw stock, tooling, spare electronics,
+                entry fees, and travel all come out of what we raise &mdash; and every
+                one of those line items is also a teaching moment for a student who
+                has never machined a part or wired a drive system before.
+              </p>
+            </div>
+            <div class="pitch-media">
+              <picture>
+                <source media="(max-width: 700px)" srcset="images/ben-800.jpg" />
+                <img src="images/ben-1600.jpg" alt="A UCCR member fabricating robot parts" width="1600" height="1600" loading="lazy" />
+              </picture>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="sponsors-showcase">
-        <h2 class="sponsors-showcase-title">Current Sponsors</h2>
-        <div class="sponsors-showcase-image">
-          <img src="Ourpartners.png" alt="Current sponsors" />
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">What your support does</span>
+            <h2 class="section-title">Three ways sponsorship moves us forward</h2>
+          </div>
+
+          <div class="grid grid-3" data-reveal>
+            <article class="benefit">
+              <h3>Support students</h3>
+              <p>
+                Fund materials, tooling, and training so students can design and
+                build competition-ready robots from scratch.
+              </p>
+            </article>
+
+            <article class="benefit">
+              <h3>Grow the team</h3>
+              <p>
+                Cover travel and event fees so more members get to compete, not
+                just watch from the stands.
+              </p>
+            </article>
+
+            <article class="benefit">
+              <h3>Join the community</h3>
+              <p>
+                Partners are featured across our events, media, and outreach as we
+                showcase engineering in action.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section id="contact" class="contact-panel">
-        <h2 class="contact-panel-title">Contact Us</h2>
-        <div class="contact-people">
-          <div class="contact-person">
-            <div class="contact-name">Benjamin Haas</div>
-            <div class="contact-role">Treasurer</div>
-          </div>
-          <div class="contact-person">
-            <div class="contact-name">Janet Dong</div>
-            <div class="contact-role">Club Advisor</div>
-          </div>
-          <div class="contact-person">
-            <div class="contact-name">Caria Thacker</div>
-            <div class="contact-role">Club President</div>
+      <section class="section section--dark" id="partners">
+        <div class="container">
+          <div class="sponsor-layout" data-reveal>
+            <div>
+              <span class="eyebrow">Current partners</span>
+              <h2 class="section-title">In good company</h2>
+              <p class="lead">
+                These companies already back UC Combat Robotics. Their generosity
+                is the reason our bots make it to the arena floor &mdash; and we are
+                grateful for every bit of it.
+              </p>
+            </div>
+
+            <div class="sponsor-logos" data-uccr="sponsors">
+              <div class="sponsor-tile"><img src="images/sponsors/exair.png" alt="EXAIR" loading="lazy" /></div>
+              <div class="sponsor-tile"><img src="images/sponsors/cadenas.png" alt="CADENAS PARTsolutions" loading="lazy" /></div>
+              <div class="sponsor-tile"><img src="images/sponsors/3dfindit.png" alt="3Dfindit" loading="lazy" /></div>
+              <div class="sponsor-tile"><img src="images/sponsors/sensory.png" alt="Sensory Robotics" loading="lazy" /></div>
+            </div>
           </div>
         </div>
-        <div class="contact-panel-grid">
-          <div class="contact-info">
-            <div class="contact-block">
-              <span class="contact-label">Email</span>
-              <div class="contact-value">CombatRobotics@ucmail.uc.edu</div>
-            </div>
+      </section>
 
-            <div class="contact-block">
-              <span class="contact-label">Instagram</span>
-              <div class="contact-value">@uc_combat_robotics_club</div>
+      <section class="section section--tight">
+        <div class="container">
+          <div class="cta-band" data-reveal>
+            <div>
+              <h2>Ready to talk sponsorship?</h2>
+              <p>
+                Tell us a little about your company and we will send over our
+                sponsorship package and current needs.
+              </p>
             </div>
+            <a class="btn btn--light" href="mailto:CombatRobotics@ucmail.uc.edu">Email the team</a>
+          </div>
+        </div>
+      </section>
 
-            <div class="contact-block">
-              <span class="contact-label">LinkedIn</span>
-              <div class="contact-value">linkedin.com/in/yourprofile</div>
+      <section class="section section--alt" id="contact">
+        <div class="container">
+          <div class="section-head section-head--center" data-reveal>
+            <span class="eyebrow eyebrow--center">Contact</span>
+            <h2 class="section-title">Talk to the team</h2>
+          </div>
+
+          <div class="people-grid" data-reveal>
+            <div class="person">
+              <div class="person-name">Caria Thacker</div>
+              <div class="person-role">Club President</div>
+            </div>
+            <div class="person">
+              <div class="person-name">Benjamin Haas</div>
+              <div class="person-role">Treasurer</div>
+            </div>
+            <div class="person">
+              <div class="person-name">Janet Dong</div>
+              <div class="person-role">Club Advisor</div>
             </div>
           </div>
-          <div class="contact-image">
-            <img src="workincat.jpg" alt="Thecat" />
+
+          <div class="contact-layout" data-reveal>
+            <div class="contact-list">
+              <a class="contact-row" href="mailto:CombatRobotics@ucmail.uc.edu">
+                <span class="contact-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                <span>
+                  <span class="contact-label">Email</span>
+                  <span class="contact-value">CombatRobotics@ucmail.uc.edu</span>
+                </span>
+              </a>
+
+              <a class="contact-row" href="https://www.instagram.com/uc_crc/" target="_blank" rel="noopener">
+                <span class="contact-icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                <span>
+                  <span class="contact-label">Instagram</span>
+                  <span class="contact-value">@uc_crc</span>
+                </span>
+              </a>
+
+              <a class="contact-row" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+                <span class="contact-icon"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
+                <span>
+                  <span class="contact-label">LinkedIn</span>
+                  <span class="contact-value">UC Combat Robotics</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="contact-photo">
+              <img src="images/workshop-800.jpg" alt="A UCCR member working on a robot" width="800" height="1066" loading="lazy" />
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <div class="social-bar">
-      <a href="https://www.instagram.com/uc_crc/" target="_blank" aria-label="Instagram">
-        <i class="fab fa-instagram"></i>
-      </a>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <p>
+              The University of Cincinnati's champion combat robotics club &mdash;
+              designing, building, and driving competition robots since day one.
+            </p>
+            <div class="footer-socials">
+              <a href="https://www.instagram.com/uc_crc/" target="_blank" rel="noopener" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
 
-      <a href="https://youtube.com" target="_blank" aria-label="YouTube">
-        <i class="fab fa-youtube"></i>
-      </a>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#mission">About</a></li>
+              <li><a href="pits.html">The Pit</a></li>
+              <li><a href="sponsor.html">Sponsor Us</a></li>
+            </ul>
+          </div>
 
-      <a href="https://discord.com" target="_blank" aria-label="Discord">
-        <i class="fab fa-discord"></i>
-      </a>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="mailto:CombatRobotics@ucmail.uc.edu">CombatRobotics@ucmail.uc.edu</a></li>
+              <li><a href="index.html#contact">Contact the team</a></li>
+              <li><a href="resources-login.html">Member resources</a></li>
+            </ul>
+          </div>
+        </div>
 
-      <a href="https://tiktok.com" target="_blank" aria-label="TikTok">
-        <i class="fab fa-tiktok"></i>
-      </a>
-    </div>
+        <div class="footer-bottom">
+          <span>&copy; <span data-year>2026</span> UC Combat Robotics Club</span>
+          <span>University of Cincinnati &middot; Cincinnati, OH</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="site.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="content.js" defer></script>
   </body>
 </html>

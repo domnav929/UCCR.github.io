@@ -1,0 +1,41 @@
+# Supabase pauses free projects after a week with no traffic.
+# Over a quiet summer that would take the site's news, photos and
+# roster offline. This pings the database every few days so that
+# never happens.
+#
+# One-time setup, in this repo on GitHub:
+#   Settings -> Secrets and variables -> Actions -> Variables tab
+#   New repository variable  SUPABASE_URL       = https://xxxx.supabase.co
+#   New repository variable  SUPABASE_ANON_KEY  = your anon key
+#
+# (The anon key is safe to store as a plain variable — it is already
+# published in supabase-client.js. Access is controlled by the
+# database security rules, not by hiding this key.)
+
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "17 12 */3 * *" # every third day
+  workflow_dispatch: # or run it by hand from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the database
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "SUPABASE_URL / SUPABASE_ANON_KEY repository variables are not set."
+            echo "See the comments at the top of this file."
+            exit 1
+          fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: $KEY" \
+            -H "Authorization: Bearer $KEY" \
+            "$URL/rest/v1/news?select=id&limit=1")
+          echo "Supabase responded with HTTP $code"
+          [ "$code" = "200" ]

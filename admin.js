@@ -1,0 +1,652 @@
+/* =============================================================
+   UCCR — site editor
+   ============================================================= */
+(function () {
+  "use strict";
+
+  var UCCR = window.UCCR || {};
+  var db = UCCR.client;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------------------------------------------------------
+     What can be edited. Adding a section here is all it takes
+     for it to appear as a tab with a working editor.
+     --------------------------------------------------------- */
+  var COLLECTIONS = [
+    {
+      key: "news",
+      table: "news",
+      label: "News",
+      singular: "news post",
+      desc: "The Latest News block on the homepage. The top published post is the one shown.",
+      title: "title",
+      sub: "body",
+      image: "image_path",
+      folder: "news",
+      fields: [
+        { name: "title", label: "Headline", type: "text", required: true },
+        { name: "badge", label: "Small label above the headline", type: "text", placeholder: "Latest news" },
+        { name: "body", label: "Body text", type: "textarea" },
+        { name: "image_path", label: "Photo", type: "image" },
+        { name: "link_url", label: "Button link (optional)", type: "text", placeholder: "pits.html" },
+        { name: "link_label", label: "Button label", type: "text", placeholder: "The Pit" },
+        { name: "is_published", label: "Show this on the site", type: "toggle" }
+      ]
+    },
+    {
+      key: "bots",
+      table: "bots",
+      label: "The Pit — bots",
+      singular: "bot",
+      desc: "Every machine on the roster. Each one gets its own page.",
+      title: "name",
+      sub: "summary",
+      image: "image_path",
+      folder: "bots",
+      fields: [
+        { name: "name", label: "Name", type: "text", required: true },
+        { name: "slug", label: "Web address name", type: "text", required: true,
+          hint: "Lowercase, no spaces. The page becomes bot.html?bot=this", auto: "name" },
+        { name: "tag", label: "Small label", type: "text", placeholder: "12 lb · Vertical spinner" },
+        { name: "summary", label: "One-line summary (roster card)", type: "text" },
+        { name: "description", label: "Full description (bot page)", type: "textarea" },
+        { name: "image_path", label: "Main photo", type: "image" },
+        { name: "specs", label: "Specs", type: "kv",
+          hint: "Shown as a list on the bot's page. Leave a row blank to drop it." },
+        { name: "gallery", label: "Gallery photos", type: "medialist" },
+        { name: "is_published", label: "Show this on the site", type: "toggle" }
+      ]
+    },
+    {
+      key: "timeline",
+      table: "timeline",
+      label: "The Pit — updates",
+      singular: "update",
+      desc: "The Recent Updates timeline on The Pit page.",
+      title: "title",
+      sub: "body",
+      folder: "timeline",
+      fields: [
+        { name: "date_label", label: "When", type: "text", required: true, placeholder: "NHRL Worlds 2025" },
+        { name: "title", label: "Headline", type: "text", required: true },
+        { name: "body", label: "Body text", type: "textarea" },
+        { name: "is_published", label: "Show this on the site", type: "toggle" }
+      ]
+    },
+    {
+      key: "resources",
+      table: "resources",
+      label: "Resources",
+      singular: "resource",
+      desc: "The members-only resources area. Only signed-in members can see these.",
+      title: "title",
+      sub: "description",
+      folder: "resources",
+      fields: [
+        { name: "title", label: "Title", type: "text", required: true },
+        { name: "description", label: "Description", type: "textarea" },
+        { name: "icon", label: "Icon", type: "select", options: [
+          ["fa-solid fa-screwdriver-wrench", "Tools"],
+          ["fa-solid fa-flag-checkered", "Competition"],
+          ["fa-solid fa-graduation-cap", "Training"],
+          ["fa-solid fa-file-lines", "Document"],
+          ["fa-solid fa-cube", "CAD"],
+          ["fa-solid fa-bolt", "Electronics"],
+          ["fa-solid fa-shield-halved", "Safety"],
+          ["fa-solid fa-link", "Link"]
+        ] },
+        { name: "url", label: "Link (optional)", type: "text", placeholder: "https://..." },
+        { name: "file_path", label: "Or upload a file", type: "file", bucket: "FILE_BUCKET" },
+        { name: "is_published", label: "Show this to members", type: "toggle" }
+      ]
+    },
+    {
+      key: "gallery",
+      table: "gallery",
+      label: "Photos",
+      singular: "photo",
+      desc: "Hero photos rotate at the top of the homepage. Pillar photos are the three Teamwork / Education / Competition cards.",
+      title: "caption",
+      sub: "alt",
+      image: "image_path",
+      folder: "gallery",
+      fields: [
+        { name: "slot", label: "Where it appears", type: "select", options: [
+          ["hero", "Homepage hero (rotating)"],
+          ["pillar", "Homepage three cards"],
+          ["feature", "Not in use"]
+        ] },
+        { name: "image_path", label: "Photo", type: "image", required: true },
+        { name: "title", label: "Card heading", type: "text", hint: "Used by the three cards only, e.g. Teamwork" },
+        { name: "caption", label: "Caption", type: "text" },
+        { name: "alt", label: "Description for screen readers", type: "text" },
+        { name: "is_published", label: "Show this on the site", type: "toggle" }
+      ]
+    },
+    {
+      key: "sponsors",
+      table: "sponsors",
+      label: "Sponsors",
+      singular: "sponsor",
+      desc: "Logos shown on the homepage and the Sponsor Us page. Logos look best as PNGs with a transparent or black background.",
+      title: "name",
+      sub: "url",
+      image: "logo_path",
+      folder: "sponsors",
+      fields: [
+        { name: "name", label: "Company name", type: "text", required: true },
+        { name: "logo_path", label: "Logo", type: "image" },
+        { name: "url", label: "Website (optional)", type: "text", placeholder: "https://..." },
+        { name: "is_published", label: "Show this on the site", type: "toggle" }
+      ]
+    }
+  ];
+
+  var state = { collection: COLLECTIONS[0], rows: [], editing: null, draft: {} };
+
+  /* ---------------------------------------------------------- helpers */
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function slugify(s) {
+    return String(s || "").toLowerCase().trim()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  }
+
+  var toastTimer;
+  function toast(msg, isError) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.toggle("is-error", Boolean(isError));
+    el.classList.add("is-open");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.classList.remove("is-open"); }, 3200);
+  }
+
+  function confirmAsk(title, text, confirmLabel) {
+    return new Promise(function (resolve) {
+      var box = $("confirm");
+      $("confirm-title").textContent = title;
+      $("confirm-text").textContent = text;
+      $("confirm-yes").textContent = confirmLabel || "Delete";
+      box.classList.add("is-open");
+      var done = function (v) {
+        box.classList.remove("is-open");
+        $("confirm-yes").onclick = null;
+        $("confirm-no").onclick = null;
+        resolve(v);
+      };
+      $("confirm-yes").onclick = function () { done(true); };
+      $("confirm-no").onclick = function () { done(false); };
+    });
+  }
+
+  function show(view) {
+    ["view-setup", "view-login", "view-denied", "view-editor"].forEach(function (id) {
+      $(id).classList.toggle("is-hidden", id !== view);
+    });
+  }
+
+  /* Shrink big phone photos before upload — keeps the site fast and
+     stays well inside the free storage allowance. */
+  function shrink(file, maxSide) {
+    return new Promise(function (resolve) {
+      if (!/^image\//.test(file.type) || /svg/.test(file.type)) return resolve(file);
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () {
+        var scale = Math.min(1, maxSide / Math.max(im.width, im.height));
+        if (scale === 1 && file.size < 900000) { URL.revokeObjectURL(url); return resolve(file); }
+        var c = document.createElement("canvas");
+        c.width = Math.round(im.width * scale);
+        c.height = Math.round(im.height * scale);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        c.toBlob(function (blob) {
+          URL.revokeObjectURL(url);
+          resolve(blob && blob.size < file.size ? blob : file);
+        }, "image/jpeg", 0.82);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+      im.src = url;
+    });
+  }
+
+  async function uploadTo(bucket, folder, file) {
+    var payload = bucket === UCCR.MEDIA_BUCKET ? await shrink(file, 1600) : file;
+    var ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+    if (payload !== file && bucket === UCCR.MEDIA_BUCKET) ext = "jpg";
+    var base = slugify(file.name.replace(/\.[^.]+$/, "")) || "file";
+    var path = folder + "/" + Date.now() + "-" + base + "." + ext;
+    var res = await db.storage.from(bucket).upload(path, payload, { cacheControl: "31536000" });
+    if (res.error) throw res.error;
+    return path;
+  }
+
+  /* ---------------------------------------------------------- tabs */
+
+  function renderTabs() {
+    $("tabs").innerHTML = COLLECTIONS.map(function (c) {
+      return '<button class="tab' + (c.key === state.collection.key ? " is-active" : "") +
+        '" type="button" data-key="' + c.key + '">' + esc(c.label) + "</button>";
+    }).join("");
+  }
+
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".tab");
+    if (!b) return;
+    state.collection = COLLECTIONS.filter(function (c) { return c.key === b.dataset.key; })[0];
+    renderTabs();
+    loadRows();
+  });
+
+  /* ---------------------------------------------------------- list */
+
+  async function loadRows() {
+    var c = state.collection;
+    $("panel-title").textContent = c.label;
+    $("panel-desc").textContent = c.desc;
+    $("add-new").textContent = "Add " + c.singular;
+    $("records").innerHTML = '<div class="empty">Loading…</div>';
+
+    var res = await db.from(c.table).select("*").order("sort_order", { ascending: true });
+    if (res.error) {
+      $("records").innerHTML = '<div class="notice">' + esc(res.error.message) + "</div>";
+      return;
+    }
+    state.rows = res.data || [];
+    renderRows();
+  }
+
+  function renderRows() {
+    var c = state.collection;
+    if (!state.rows.length) {
+      $("records").innerHTML =
+        '<div class="empty">Nothing here yet. Use <strong>Add ' + esc(c.singular) + "</strong> to make the first one.</div>";
+      return;
+    }
+
+    $("records").innerHTML = state.rows.map(function (r, i) {
+      var img = c.image && r[c.image] ? UCCR.mediaUrl(r[c.image]) : "";
+      var thumb = img
+        ? '<img src="' + esc(img) + '" alt="" />'
+        : '<i class="fa-regular fa-image" aria-hidden="true"></i>';
+      var live = r.is_published
+        ? '<span class="pill pill--live">Live</span>'
+        : '<span class="pill pill--draft">Draft</span>';
+      return (
+        '<article class="record" data-id="' + esc(r.id) + '">' +
+        '<div class="record-thumb">' + thumb + "</div>" +
+        "<div><div class=\"record-title\">" + esc(r[c.title] || "(untitled)") + live + "</div>" +
+        '<div class="record-sub">' + esc(r[c.sub] || "") + "</div></div>" +
+        '<div class="record-actions">' +
+        '<button class="icon-btn" type="button" data-act="up" ' + (i === 0 ? "disabled" : "") + ' aria-label="Move up"><i class="fa-solid fa-arrow-up"></i></button>' +
+        '<button class="icon-btn" type="button" data-act="down" ' + (i === state.rows.length - 1 ? "disabled" : "") + ' aria-label="Move down"><i class="fa-solid fa-arrow-down"></i></button>' +
+        '<button class="icon-btn" type="button" data-act="edit" aria-label="Edit"><i class="fa-solid fa-pen"></i></button>' +
+        '<button class="icon-btn icon-btn--danger" type="button" data-act="del" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>' +
+        "</div></article>"
+      );
+    }).join("");
+  }
+
+  $("records").addEventListener("click", async function (e) {
+    var btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    var id = btn.closest(".record").dataset.id;
+    var idx = state.rows.findIndex(function (r) { return String(r.id) === id; });
+    var row = state.rows[idx];
+    var act = btn.dataset.act;
+
+    if (act === "edit") return openDrawer(row);
+
+    if (act === "del") {
+      var ok = await confirmAsk(
+        "Delete this " + state.collection.singular + "?",
+        "“" + (row[state.collection.title] || "Untitled") + "” will be removed from the site. This cannot be undone.");
+      if (!ok) return;
+      var res = await db.from(state.collection.table).delete().eq("id", row.id);
+      if (res.error) return toast(res.error.message, true);
+      state.rows.splice(idx, 1);
+      renderRows();
+      return toast("Deleted.");
+    }
+
+    var swapWith = act === "up" ? idx - 1 : idx + 1;
+    if (swapWith < 0 || swapWith >= state.rows.length) return;
+    var a = state.rows[idx], b = state.rows[swapWith];
+    state.rows[idx] = b; state.rows[swapWith] = a;
+    renderRows();
+    await Promise.all(state.rows.map(function (r, i) {
+      return db.from(state.collection.table).update({ sort_order: i }).eq("id", r.id);
+    }));
+    state.rows.forEach(function (r, i) { r.sort_order = i; });
+    toast("Order saved.");
+  });
+
+  /* ---------------------------------------------------------- drawer */
+
+  function fieldHtml(f, value) {
+    var id = "f_" + f.name;
+    var hint = f.hint ? '<span class="f-hint">' + esc(f.hint) + "</span>" : "";
+
+    if (f.type === "toggle") {
+      return '<label class="toggle"><input type="checkbox" id="' + id + '" data-field="' + f.name + '"' +
+        (value === false ? "" : " checked") + ' /><span>' + esc(f.label) + "</span></label>";
+    }
+
+    if (f.type === "select") {
+      return '<div class="f"><span class="f-label">' + esc(f.label) + "</span>" +
+        '<select class="input" id="' + id + '" data-field="' + f.name + '">' +
+        f.options.map(function (o) {
+          return '<option value="' + esc(o[0]) + '"' + (o[0] === value ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+        }).join("") + "</select>" + hint + "</div>";
+    }
+
+    if (f.type === "textarea") {
+      return '<div class="f"><label class="f-label" for="' + id + '">' + esc(f.label) + "</label>" +
+        '<textarea class="input" id="' + id + '" data-field="' + f.name + '">' + esc(value || "") + "</textarea>" + hint + "</div>";
+    }
+
+    if (f.type === "image" || f.type === "file") {
+      var preview = value && f.type === "image"
+        ? '<img src="' + esc(UCCR.mediaUrl(value)) + '" alt="" />'
+        : (value ? '<i class="fa-solid fa-paperclip"></i>' : '<i class="fa-regular fa-image"></i>');
+      return '<div class="f"><span class="f-label">' + esc(f.label) + "</span>" +
+        '<div class="picker" data-picker="' + f.name + '" data-bucket="' + (f.bucket || "MEDIA_BUCKET") + '">' +
+        '<div class="picker-preview">' + preview + "</div>" +
+        '<div class="picker-actions">' +
+        '<input type="file" accept="' + (f.type === "image" ? "image/*" : "*/*") + '" />' +
+        '<button class="btn btn--ghost btn--sm" type="button" data-pick>' + (value ? "Replace" : "Choose file") + "</button>" +
+        (value ? '<button class="btn btn--ghost btn--sm" type="button" data-clear>Remove</button>' : "") +
+        '<span class="f-hint" data-name>' + esc(value ? String(value).split("/").pop() : "No file yet") + "</span>" +
+        "</div></div>" + hint + "</div>";
+    }
+
+    if (f.type === "kv") {
+      var pairs = Array.isArray(value) && value.length ? value : [{ key: "", value: "" }];
+      return '<div class="f"><span class="f-label">' + esc(f.label) + "</span>" +
+        '<div class="rows" data-kv="' + f.name + '">' +
+        pairs.map(kvRow).join("") + "</div>" +
+        '<button class="btn btn--ghost btn--sm" type="button" data-kv-add="' + f.name + '">Add row</button>' +
+        hint + "</div>";
+    }
+
+    if (f.type === "medialist") {
+      var items = Array.isArray(value) ? value : [];
+      return '<div class="f"><span class="f-label">' + esc(f.label) + "</span>" +
+        '<div class="rows" data-media="' + f.name + '">' +
+        items.map(mediaRow).join("") + "</div>" +
+        '<input type="file" accept="image/*" data-media-input="' + f.name + '" style="display:none" />' +
+        '<button class="btn btn--ghost btn--sm" type="button" data-media-add="' + f.name + '">Add photo</button>' +
+        hint + "</div>";
+    }
+
+    return '<div class="f"><label class="f-label" for="' + id + '">' + esc(f.label) + "</label>" +
+      '<input class="input" type="text" id="' + id + '" data-field="' + f.name + '" value="' + esc(value || "") +
+      '" placeholder="' + esc(f.placeholder || "") + '" />' + hint + "</div>";
+  }
+
+  function kvRow(p) {
+    return '<div class="row-item">' +
+      '<input class="input" data-kv-key placeholder="Weight class" value="' + esc(p.key || "") + '" />' +
+      '<input class="input" data-kv-val placeholder="12 lb" value="' + esc(p.value || "") + '" />' +
+      '<button class="icon-btn icon-btn--danger" type="button" data-row-del aria-label="Remove"><i class="fa-solid fa-xmark"></i></button>' +
+      "</div>";
+  }
+
+  function mediaRow(g) {
+    return '<div class="row-item row-item--media" data-path="' + esc(g.path || "") + '">' +
+      '<div class="row-thumb"><img src="' + esc(UCCR.mediaUrl(g.path)) + '" alt="" /></div>' +
+      '<input class="input" data-media-alt placeholder="Describe the photo" value="' + esc(g.alt || "") + '" />' +
+      '<button class="icon-btn icon-btn--danger" type="button" data-row-del aria-label="Remove"><i class="fa-solid fa-xmark"></i></button>' +
+      "</div>";
+  }
+
+  function openDrawer(row) {
+    var c = state.collection;
+    state.editing = row || null;
+    state.draft = {};
+
+    $("drawer-title").textContent = (row ? "Edit " : "New ") + c.singular;
+    $("drawer-body").innerHTML = c.fields.map(function (f) {
+      var v = row ? row[f.name] : (f.type === "toggle" ? true : (f.type === "select" ? f.options[0][0] : ""));
+      return fieldHtml(f, v);
+    }).join("");
+
+    $("scrim").classList.add("is-open");
+    $("drawer").classList.add("is-open");
+    var first = $("drawer-body").querySelector("input, textarea, select");
+    if (first) first.focus();
+  }
+
+  function closeDrawer() {
+    $("scrim").classList.remove("is-open");
+    $("drawer").classList.remove("is-open");
+    state.editing = null;
+  }
+
+  $("drawer-close").onclick = closeDrawer;
+  $("drawer-cancel").onclick = closeDrawer;
+  $("scrim").onclick = closeDrawer;
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && $("drawer").classList.contains("is-open")) closeDrawer();
+  });
+
+  /* drawer interactions: file pickers, repeatable rows */
+  $("drawer-body").addEventListener("click", async function (e) {
+    var t = e.target;
+
+    var pick = t.closest("[data-pick]");
+    if (pick) return pick.closest(".picker").querySelector('input[type="file"]').click();
+
+    var clear = t.closest("[data-clear]");
+    if (clear) {
+      var picker = clear.closest(".picker");
+      picker.dataset.value = "";
+      state.draft[picker.dataset.picker] = null;
+      picker.querySelector(".picker-preview").innerHTML = '<i class="fa-regular fa-image"></i>';
+      picker.querySelector("[data-name]").textContent = "No file yet";
+      clear.remove();
+      return;
+    }
+
+    var kvAdd = t.closest("[data-kv-add]");
+    if (kvAdd) {
+      var host = $("drawer-body").querySelector('[data-kv="' + kvAdd.dataset.kvAdd + '"]');
+      host.insertAdjacentHTML("beforeend", kvRow({}));
+      return;
+    }
+
+    var mediaAdd = t.closest("[data-media-add]");
+    if (mediaAdd) {
+      return $("drawer-body")
+        .querySelector('[data-media-input="' + mediaAdd.dataset.mediaAdd + '"]').click();
+    }
+
+    var del = t.closest("[data-row-del]");
+    if (del) return del.closest(".row-item").remove();
+  });
+
+  $("drawer-body").addEventListener("change", async function (e) {
+    var input = e.target;
+    if (input.type !== "file" || !input.files || !input.files[0]) return;
+    var file = input.files[0];
+
+    var picker = input.closest(".picker");
+    if (picker) {
+      var bucket = UCCR[picker.dataset.bucket] || UCCR.MEDIA_BUCKET;
+      picker.querySelector("[data-name]").textContent = "Uploading…";
+      try {
+        var path = await uploadTo(bucket, state.collection.folder, file);
+        state.draft[picker.dataset.picker] = path;
+        picker.querySelector(".picker-preview").innerHTML =
+          bucket === UCCR.MEDIA_BUCKET
+            ? '<img src="' + esc(UCCR.mediaUrl(path)) + '" alt="" />'
+            : '<i class="fa-solid fa-paperclip"></i>';
+        picker.querySelector("[data-name]").textContent = path.split("/").pop();
+        toast("Uploaded.");
+      } catch (err) {
+        picker.querySelector("[data-name]").textContent = "Upload failed";
+        toast(err.message || "Upload failed", true);
+      }
+      input.value = "";
+      return;
+    }
+
+    var listName = input.dataset.mediaInput;
+    if (listName) {
+      try {
+        var p = await uploadTo(UCCR.MEDIA_BUCKET, state.collection.folder, file);
+        $("drawer-body").querySelector('[data-media="' + listName + '"]')
+          .insertAdjacentHTML("beforeend", mediaRow({ path: p, alt: "" }));
+        toast("Uploaded.");
+      } catch (err) {
+        toast(err.message || "Upload failed", true);
+      }
+      input.value = "";
+    }
+  });
+
+  /* auto-fill slug from name */
+  $("drawer-body").addEventListener("input", function (e) {
+    var f = e.target.dataset.field;
+    if (!f) return;
+    var auto = state.collection.fields.filter(function (x) { return x.auto === f; })[0];
+    if (!auto) return;
+    var target = $("drawer-body").querySelector('[data-field="' + auto.name + '"]');
+    if (target && !target.dataset.touched) target.value = slugify(e.target.value);
+  });
+  $("drawer-body").addEventListener("input", function (e) {
+    if (e.target.dataset.field && state.collection.fields.some(function (x) { return x.auto && x.name === e.target.dataset.field; })) {
+      e.target.dataset.touched = "1";
+    }
+  });
+
+  function collect() {
+    var c = state.collection;
+    var out = {};
+    c.fields.forEach(function (f) {
+      if (f.type === "image" || f.type === "file") {
+        var picker = $("drawer-body").querySelector('[data-picker="' + f.name + '"]');
+        if (Object.prototype.hasOwnProperty.call(state.draft, f.name)) out[f.name] = state.draft[f.name];
+        else if (state.editing) out[f.name] = state.editing[f.name];
+        else out[f.name] = null;
+        if (picker && picker.dataset.value === "") out[f.name] = out[f.name] || null;
+        return;
+      }
+      if (f.type === "kv") {
+        out[f.name] = Array.prototype.map.call(
+          $("drawer-body").querySelectorAll('[data-kv="' + f.name + '"] .row-item'),
+          function (r) {
+            return { key: r.querySelector("[data-kv-key]").value.trim(),
+                     value: r.querySelector("[data-kv-val]").value.trim() };
+          }).filter(function (p) { return p.key || p.value; });
+        return;
+      }
+      if (f.type === "medialist") {
+        out[f.name] = Array.prototype.map.call(
+          $("drawer-body").querySelectorAll('[data-media="' + f.name + '"] .row-item'),
+          function (r) {
+            return { path: r.dataset.path, alt: r.querySelector("[data-media-alt]").value.trim() };
+          });
+        return;
+      }
+      var el = $("drawer-body").querySelector('[data-field="' + f.name + '"]');
+      if (!el) return;
+      out[f.name] = f.type === "toggle" ? el.checked : el.value.trim();
+    });
+    return out;
+  }
+
+  $("drawer-save").onclick = async function () {
+    var c = state.collection;
+    var data = collect();
+
+    var missing = c.fields.filter(function (f) {
+      return f.required && !String(data[f.name] || "").trim();
+    });
+    if (missing.length) return toast("Please fill in: " + missing[0].label, true);
+
+    if (data.slug) data.slug = slugify(data.slug);
+
+    var btn = $("drawer-save");
+    btn.disabled = true;
+    btn.textContent = "Saving…";
+
+    var res;
+    if (state.editing) {
+      res = await db.from(c.table).update(data).eq("id", state.editing.id).select();
+    } else {
+      data.sort_order = state.rows.length;
+      res = await db.from(c.table).insert(data).select();
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Save";
+
+    if (res.error) return toast(res.error.message, true);
+    closeDrawer();
+    toast("Saved. Refresh the site to see it.");
+    loadRows();
+  };
+
+  $("add-new").onclick = function () { openDrawer(null); };
+
+  /* ---------------------------------------------------------- auth */
+
+  $("login-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var msg = $("login-message");
+    var btn = $("login-submit");
+    msg.textContent = "";
+    msg.classList.remove("is-error");
+    btn.disabled = true;
+    btn.textContent = "Signing in…";
+
+    var fd = new FormData(e.target);
+    var res = await db.auth.signInWithPassword({
+      email: String(fd.get("email") || "").trim(),
+      password: String(fd.get("password") || "")
+    });
+
+    btn.disabled = false;
+    btn.textContent = "Sign in";
+
+    if (res.error) {
+      msg.textContent = res.error.message;
+      msg.classList.add("is-error");
+      return;
+    }
+    boot();
+  });
+
+  async function signOut() {
+    await db.auth.signOut();
+    show("view-login");
+  }
+  $("logout").onclick = signOut;
+  $("denied-logout").onclick = signOut;
+
+  async function boot() {
+    if (!UCCR.configured || !db) return show("view-setup");
+
+    var session = (await db.auth.getSession()).data.session;
+    if (!session) return show("view-login");
+
+    var isAdmin = await db.rpc("is_site_admin");
+    if (isAdmin.error || !isAdmin.data) {
+      $("denied-email").textContent = "Signed in as " + (session.user.email || "");
+      return show("view-denied");
+    }
+
+    $("who").textContent = session.user.email || "";
+    show("view-editor");
+    renderTabs();
+    loadRows();
+  }
+
+  boot();
+})();
