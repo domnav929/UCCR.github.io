@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UCCR | The Pit</title>
     <meta name="description" content="Bot highlights, build notes, and past updates from inside the UC Combat Robotics pit." />
-    <meta name="theme-color" content="#b00720" />
+    <meta name="theme-color" content="#871621" />
     <link rel="icon" href="images/uccr.png" />
     <link rel="apple-touch-icon" href="images/uccr.png" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -15,7 +15,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-  </head>
+  <link rel="stylesheet" href="directory.css" />
+</head>
 
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -48,6 +49,7 @@
               <li><a href="pits.html" class="active" aria-current="page">The Pit</a></li>
               <li><a href="index.html#contact">Contact</a></li>
               <li><a href="resources-login.html">Resources</a></li>
+              <li><a href="members.html">Members</a></li>
             </ul>
             <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html">Sponsor Us</a>
           </div>
@@ -56,7 +58,7 @@
     </header>
 
     <main id="main">
-      <section class="page-head">
+      <section class="page-head brand-circuit">
         <div class="container">
           <span class="eyebrow">Inside the shop</span>
           <h1 class="display">The Pit</h1>
@@ -71,7 +73,7 @@
         <div class="container">
           <div class="section-head" data-reveal>
             <span class="eyebrow">Bot highlights</span>
-            <h2 class="section-title">The roster</h2>
+            <h2 class="section-title">Featured machines</h2>
             <p class="lead">
               Every machine here was designed, machined, and driven by students.
               Pick one to see how it was built.
@@ -104,6 +106,7 @@
         </div>
       </section>
 
+<section class="section section--alt" id="plants"><div class="container"><div class="section-head"><span class="eyebrow">Internal competition</span><h2 class="section-title">Plants roster</h2><p class="lead">Current 1 lb plastic antweights. Robots appear here when they have a recorded fight in the last six calendar months.</p></div><div class="directory-nav"><a class="btn btn--primary" href="plants-rankings.html">View rankings</a><a class="btn btn--ghost" href="members.html">Meet the builders</a></div><div id="plants-roster" class="directory-grid"><p>Loading active robots…</p><noscript>Enable JavaScript to view current Plants robots.</noscript></div></div></section>
       <section class="section section--alt">
         <div class="container">
           <div class="pitch" data-reveal>
@@ -179,6 +182,7 @@
               <li><a href="index.html">Home</a></li>
               <li><a href="index.html#mission">About</a></li>
               <li><a href="pits.html">The Pit</a></li>
+              <li><a href="members.html">Members</a></li>
               <li><a href="sponsor.html">Sponsor Us</a></li>
             </ul>
           </div>
@@ -203,6 +207,10 @@
     <script src="site.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
-    <script src="content.js" defer></script>
+    <script src="plants-engine.js" defer></script>
+<script src="plants-data.js" defer></script>
+<script src="members-data.js" defer></script>
+<script src="directory.js" defer></script>
+<script src="content.js" defer></script>
   </body>
 </html>

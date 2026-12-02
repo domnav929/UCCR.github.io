@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UCCR | The Pit</title>
     <meta name="description" content="A robot from the University of Cincinnati Combat Robotics Club pit." />
-    <meta name="theme-color" content="#b00720" />
+    <meta name="theme-color" content="#871621" />
     <link rel="icon" href="images/uccr.png" />
     <link rel="apple-touch-icon" href="images/uccr.png" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -15,7 +15,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-  </head>
+  <link rel="stylesheet" href="directory.css" />
+</head>
 
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -48,6 +49,7 @@
               <li><a href="pits.html" class="active" aria-current="page">The Pit</a></li>
               <li><a href="index.html#contact">Contact</a></li>
               <li><a href="resources-login.html">Resources</a></li>
+              <li><a href="members.html">Members</a></li>
             </ul>
             <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html">Sponsor Us</a>
           </div>
@@ -83,7 +85,7 @@
           </div>
         </div>
       </section>
-    </main>
+    <section class="section" id="site-bot-builders" hidden><div class="container"><h2 class="section-title">Builders</h2><div id="site-bot-members"></div></div></section></main>
 
     <footer class="site-footer">
       <div class="container">
@@ -113,6 +115,7 @@
               <li><a href="index.html">Home</a></li>
               <li><a href="index.html#mission">About</a></li>
               <li><a href="pits.html">The Pit</a></li>
+              <li><a href="members.html">Members</a></li>
               <li><a href="sponsor.html">Sponsor Us</a></li>
             </ul>
           </div>
@@ -138,5 +141,9 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
     <script src="content.js" defer></script>
-  </body>
+  <script src="plants-engine.js" defer></script>
+<script src="plants-data.js" defer></script>
+<script src="members-data.js" defer></script>
+<script src="directory.js" defer></script>
+</body>
 </html>

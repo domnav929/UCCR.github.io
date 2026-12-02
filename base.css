@@ -1,36 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap');
 /* =========================================================
    UCCR — Design system
    Tokens, typography, layout primitives, nav, footer.
    ========================================================= */
 
-@font-face {
-  font-family: 'Nidus Sans';
-  src: local('Nidus Sans'), local('NidusSans'),
-       url('nidsans-webfont.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* Orbitron and Manrope are loaded via Google Fonts. Neulis Sans requires a verified web license before deployment. */
 
 :root {
   /* Surfaces */
   --bg:        #ffffff;
-  --bg-alt:    #f4f4f6;
-  --bg-dark:   #0d0e11;
-  --bg-dark-2: #16181c;
+  --bg-alt:    #f5f5f5;
+  --bg-dark:   #000000;
+  --bg-dark-2: #212121;
 
   /* Ink */
-  --ink:    #101215;
-  --ink-2:  #474b52;
-  --ink-3:  #767b83;
+  --ink:    #212121;
+  --ink-2:  #454545;
+  --ink-3:  #696969;
   --on-dark:    #ffffff;
   --on-dark-2:  #b6bac1;
 
   /* Accent — sampled from the UCCR mark */
-  --accent:       #b00720;
-  --accent-hover: #8a0519;
-  --accent-soft:  #fdf1f3;
-  --accent-line:  #f2d3d8;
+  --accent:       #871621;
+  --accent-hover: #690f19;
+  --accent-soft:  #fff1f2;
+  --accent-line:  #e9c4c8;
 
   /* Lines & shadows */
   --line:       #e4e5e9;
@@ -48,8 +42,8 @@
   --section-y: clamp(64px, 9vw, 128px);
 
   /* Type */
-  --font-display: 'Nidus Sans', 'Arial Narrow', system-ui, sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Orbitron', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Neulis Sans', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -745,3 +739,13 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 340px) {
   .sponsor-logos { grid-template-columns: 1fr; }
 }
+
+/* 2026–27 UCCR brand system */
+:root{--brand-black:#000000;--brand-charcoal:#212121;--brand-gray:#696969;--brand-maroon:#871621;--brand-red:#E00122;--brand-white:#FFFFFF;}
+body{font-weight:600;}
+.display,.section-title{font-weight:900;letter-spacing:.005em;overflow-wrap:anywhere;}
+.brand-text b{font-weight:800;}
+.brand-circuit{position:relative;isolation:isolate;overflow:hidden;}
+.brand-circuit:after{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:min(50%,520px);height:100%;opacity:.12;pointer-events:none;background:no-repeat right bottom/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='210' viewBox='0 0 420 210'%3E%3Cg stroke='%23871621' stroke-width='3' fill='none'%3E%3Cpath d='M420 22H320L275 67H145L115 97H28M420 69H354L320 103H216L181 138H75M420 116H354L316 154H245L195 204H130M420 166H367L340 193H295'/%3E%3C/g%3E%3Cg fill='%23871621'%3E%3Ccircle cx='28' cy='97' r='6'/%3E%3Ccircle cx='75' cy='138' r='6'/%3E%3Ccircle cx='130' cy='204' r='6'/%3E%3Ccircle cx='295' cy='193' r='6'/%3E%3C/g%3E%3C/svg%3E");}
+.brand-outline{-webkit-text-stroke:1.5px var(--brand-maroon);color:transparent;}
+@media(max-width:1100px){.nav-links{gap:clamp(8px,1.2vw,18px)}}

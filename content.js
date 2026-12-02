@@ -232,7 +232,7 @@
   if (slot("news"))      load("news").then(function (r) { render("news", r.slice(0, 1), newsHtml); });
   if (slot("pillars"))   load("gallery").then(function (r) { render("pillars", r.filter(function (x) { return x.slot === "pillar"; }), pillarHtml); });
   if (slot("sponsors"))  load("sponsors").then(function (r) { render("sponsors", r, sponsorHtml); });
-  if (slot("bots"))      load("bots").then(function (r) { render("bots", r, botCardHtml); });
+  if (slot("bots"))      load("bots").then(function (r) { if(window.UCCRDirectory) r=r.filter(function(x){return !window.UCCRDirectory.isPlant(x.name);}); render("bots", r, botCardHtml); });
   if (slot("timeline"))  load("timeline").then(function (r) { render("timeline", r, timelineHtml); });
   if (slot("resources")) load("resources").then(function (r) { render("resources", r, resourceHtml); });
   renderBotPage();
