@@ -22,7 +22,8 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 - [ ] Import 15 selected Plants photos into existing public media storage; collect remaining photos. Preserve existing non-Plants image paths.
 
 ## 3. Website integration
-- [ ] Shared database loader; explicit staging/production cutover, no silent stale-data fallback.
+- [x] Implement pure public Plants snapshot loader; six fixture tests, no silent fallback.
+- [ ] Test snapshot RPC in PostgreSQL, review security-definer owner/grants and public historical identity rules; wire shared loader into actual frontend and stage cutover.
 - [x] Implement and fixture-test pure UUID replay adapter; preserves ratings and records on rename (12 tests).
 - [ ] Integrate UUID-based data into the actual frontend and stable links; test alias resolution and exact-tie policy.
 - [ ] One canonical robot profile/record/image per bot; cross-links from members, Pit and rankings.

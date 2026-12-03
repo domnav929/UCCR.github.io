@@ -1,0 +1,7 @@
+# Public Plants snapshot — draft contract
+
+The website will make one read-only RPC request for published rated history. It returns a versioned snapshot with explicit row counts, stable IDs and explicit event/match order. The client rejects missing references, unsupported schema versions, mismatched counts, draft matches and errors; it never substitutes stale prototype data. A successful empty response remains empty.
+
+The draft SQL returns only published event information, rated results and the minimum historical robot identity (ID, name, slug, class). It does not return member profiles, hidden robot descriptions, photos, authentication or storage data. Historic competitor identity remains visible after roster archival or profile unlisting; this is deliberate for competition history and must be approved before release. A security-definer function bypasses ordinary RLS for that limited projection; its owner, grants and output must be tested in staging. Publication and correction guards are still required so officers cannot accidentally remove or change public history through ordinary edits. Published events with zero rated matches have no Glicko rating period under the existing engine; review display behavior before release.
+
+The existing prototype is not connected to this interface. No production SQL has been executed. Six loader fixture tests passed; they do not establish SQL execution or real Supabase authorization.
