@@ -42,7 +42,8 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 - [x] Implement staging-gated builder association editor with atomic saves; SQL smoke test passed.
 - [ ] Browser test builder editor, including conflict/error states.
 - [x] Implement gated tournament editor with draft/manual result entry, review and correction actions; eight request validation tests passed.
-- [ ] Browser and SQL end-to-end test tournament editor; implement CSV/Challonge import preview and alias handling.
+- [x] Implement normalized single-event CSV preview with unknown/ambiguous name review and duplicate detection; seven tests passed.
+- [ ] Browser end-to-end test editor; implement persistent alias mapping and verify actual Challonge export/API format before direct integration.
 - [ ] Publish reviewed results atomically; correction workflow with history replay and audit.
 - [ ] Protect historical foreign keys; archive/unlist instead of destructive deletes.
 - [ ] Verify existing login, resources, photos, sponsors, timeline and admin allowlist functionality.
