@@ -16,7 +16,7 @@ window.UCCRCompetitionUI=(()=>{
   host.replaceChildren(root);
   const active=()=>root.isConnected;
   try{
-   const [events,bots]=await Promise.all([all(db,"uccr_plant_events","rating_order"),all(db,"bots","name",["competition_class","plants"])]);
+   const [events,bots,aliases]=await Promise.all([all(db,"uccr_plant_events","rating_order"),all(db,"bots","name",["competition_class","plants"]),all(db,"uccr_bot_aliases","id")]);
    if(!active())return;
    const eventSelect='<label class="f">Tournament<select class="input" data-event>'+opts([["","New tournament"],...events.map(e=>[e.id,e.name+(e.is_published?" · Published":" · Draft")])],"")+'</select></label>';
    root.innerHTML=eventSelect+'<div data-form></div><p class="auth-message" data-message role="status"></p>';
@@ -50,7 +50,7 @@ window.UCCRCompetitionUI=(()=>{
     if(t.hasAttribute("data-preview-csv")){
      try{
       const existing=Array.from(form.querySelectorAll("[data-match]"),tr=>Object.fromEntries(Array.from(tr.querySelectorAll("[data-k]"),x=>[x.dataset.k,x.value])));
-      const parsed=UCCRMatchCSV.preview(form.querySelector("[data-csv]").value,bots,existing,form.querySelector('[data-ev="name"]').value);
+      const parsed=UCCRMatchCSV.preview(form.querySelector("[data-csv]").value,bots,existing,form.querySelector('[data-ev="name"]').value,aliases);
       form.querySelector("[data-rows]").insertAdjacentHTML("beforeend",parsed.rows.map(row).join(""));
       form.querySelector("[data-csv]").value="";
       msg.textContent=parsed.rows.length+" unreviewed matches added to editor only. "+parsed.issues.length+" unresolved participant names require manual selection.";
