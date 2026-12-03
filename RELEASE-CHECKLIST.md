@@ -74,3 +74,6 @@ No direct database connector authorization; the supplied exports are enough for 
 - [ ] Confirm API schemas exclude uccr_internal and review production rollout, real HTTP authorization and concurrency.
 
 - [x] Test atomic builder associations, stable member URLs, shared builders, unpublished privacy and nonofficer denial on staging PostgreSQL.
+
+- [x] Install and test unified public directory/rankings snapshot against actual staging database and JS parser; verify drafts and associations hidden.
+- [ ] Connect public page renderers and stable links; browser and HTTP verification.

@@ -15,9 +15,11 @@ Use a new empty Supabase project or local Supabase CLI environment. Do not reuse
 6. SECURITY-HARDENING.sql
 7. MEMBER-MANAGEMENT.sql
 8. BOT-ALIASES.sql
-9. PLANTS-STAGING-SMOKE.sql
-10. MEMBER-MANAGEMENT-SMOKE.sql
-11. BOT-ALIASES-SMOKE.sql (transaction rolls back fixture writes)
+9. PUBLIC-SITE-SNAPSHOT.sql
+10. PLANTS-STAGING-SMOKE.sql
+11. MEMBER-MANAGEMENT-SMOKE.sql
+12. BOT-ALIASES-SMOKE.sql
+13. PUBLIC-SITE-SNAPSHOT-SMOKE.sql (transaction rolls back fixture writes)
 
 The smoke file tests anonymous and non-officer permissions, draft visibility, reviewed publication, stale revisions, omitted matches, correction and audit identity, profile hiding/renaming, and historical class protection. These are prepared tests, not executed results. They simulate JWT roles; actual HTTP auth, concurrency, backups, restore, UI, and deployment still require tests.
 
