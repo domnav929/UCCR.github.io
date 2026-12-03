@@ -62,3 +62,8 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 
 ## Current blockers
 No direct database connector authorization; the supplied exports are enough for design, not a full constraint or storage audit. Actual PostgreSQL execution and staging access remain unavailable. Do not treat draft scripts as release-ready. Roster confirmation, photo coverage and historical forfeit review are outstanding. The production database has not been changed.
+
+## Staging checkpoint — Dec 3, 2026
+- [x] Install baseline schema and draft migrations in isolated UCCR Development project; import 48 bots / 116 matches / 4 events as drafts.
+- [x] Run SQL smoke tests after security hardening.
+- [ ] Confirm API schemas exclude uccr_internal and review production rollout, real HTTP authorization and concurrency.
