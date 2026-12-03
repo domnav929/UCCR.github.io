@@ -16,9 +16,14 @@
    by the security rules in supabase/schema.sql, not by this key.
    ============================================================= */
 
-const SUPABASE_URL = "https://llglhuqhybukamkpjthb.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_-sPBZsHkaQZveoMf6YxfMg_MG6JGthy";
+const LEGACY_SUPABASE_URL = "https://llglhuqhybukamkpjthb.supabase.co";
+const LEGACY_SUPABASE_ANON_KEY = "sb_publishable_-sPBZsHkaQZveoMf6YxfMg_MG6JGthy";
 
+// V2 staging mode cannot fall back to production.
+const release = window.UCCR_RELEASE || {};
+const stageOK = release.databaseV2 === true && release.environment === "staging" && ["localhost","127.0.0.1","[::1]"].includes(location.hostname) && release.supabaseUrl === "https://wbxlizkygiyckmlrjkjh.supabase.co" && typeof release.supabaseKey === "string" && release.supabaseKey.startsWith("sb_publishable_");
+const SUPABASE_URL = release.databaseV2 === true ? (stageOK?release.supabaseUrl:"YOUR_PROJECT") : LEGACY_SUPABASE_URL;
+const SUPABASE_ANON_KEY = release.databaseV2 === true ? (stageOK?release.supabaseKey:"YOUR_SUPABASE") : LEGACY_SUPABASE_ANON_KEY;
 window.UCCR = (function () {
   const configured =
     SUPABASE_URL.indexOf("YOUR_PROJECT") === -1 &&

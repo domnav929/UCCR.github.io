@@ -1,6 +1,7 @@
 /* Shared member, robot, and photo directory. A private preview may supply additional data before this script runs. */
 (function(){
 "use strict";
+if(window.UCCR_RELEASE?.databaseV2===true){window.UCCRDirectoryReady=window.UCCRDirectoryV2.start();return;}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const enc=encodeURIComponent;
 const result=Plants.run(window.UCCR_PLANTS_MATCHES);
