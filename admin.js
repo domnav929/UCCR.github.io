@@ -36,7 +36,7 @@
     {
       key: "bots",
       table: "bots",
-      label: "The Pit — bots",
+      label: "Robots",
       singular: "bot",
       desc: "Every machine on the roster. Each one gets its own page.",
       title: "name",
@@ -60,7 +60,7 @@
     {
       key: "timeline",
       table: "timeline",
-      label: "The Pit — updates",
+      label: "Updates",
       singular: "update",
       desc: "The Recent Updates timeline on The Pit page.",
       title: "title",
@@ -103,15 +103,15 @@
     {
       key: "gallery",
       table: "gallery",
-      label: "Photos",
+      label: "Galleries",
       singular: "photo",
-      desc: "Hero photos rotate at the top of the homepage. Pillar photos are the three Teamwork / Education / Competition cards.",
+      desc: "Manage homepage galleries and named photo albums. Upload multiple photos together, then edit captions and visibility.",
       title: "caption",
       sub: "alt",
       image: "image_path",
       folder: "gallery",
       fields: [
-        { name: "slot", label: "Where it appears", type: "select", options: [
+        { name: "slot", label: "Gallery / placement", type: "select", options: [
           ["hero", "Homepage hero (rotating)"],
           ["pillar", "Homepage three cards"],
           ["feature", "Not in use"]
@@ -170,7 +170,7 @@
     ]});
     COLLECTIONS.push({key:"builders",label:"Builder assignments",singular:"assignment",desc:"Manage links between member and robot IDs.",custom:true});
   }
-  var state = { collection: COLLECTIONS[0], rows: [], editing: null, draft: {} };
+  var state = { collection: COLLECTIONS[0], rows: [], editing: null, draft: {}, botFilters:{search:"",classFilter:"all",sort:"name",group:true}, gallery:"hero", extraAlbums:[], uploading:false, loadToken:0 };
 
   /* ---------------------------------------------------------- helpers */
 
@@ -248,7 +248,7 @@
     var ext = (file.name.split(".").pop() || "jpg").toLowerCase();
     if (payload !== file && bucket === UCCR.MEDIA_BUCKET) ext = "jpg";
     var base = slugify(file.name.replace(/\.[^.]+$/, "")) || "file";
-    var path = folder + "/" + Date.now() + "-" + base + "." + ext;
+    var path = folder + "/" + Date.now() + "-" + crypto.randomUUID().slice(0,8) + "-" + base + "." + ext;
     var res = await db.storage.from(bucket).upload(path, payload, { cacheControl: "31536000" });
     if (res.error) throw res.error;
     return path;
@@ -256,25 +256,95 @@
 
   /* ---------------------------------------------------------- tabs */
 
+  const teamKeys=["members","leadership","builders"];
+  const isTeam=c=>teamKeys.includes(c.key);
+  function activate(key){
+    if(state.uploading||$("drawer").classList.contains("is-open"))return;
+    const c=COLLECTIONS.find(x=>x.key===key);if(!c)return;
+    state.collection=c;renderTabs();loadRows();
+  }
   function renderTabs() {
-    $("tabs").innerHTML = COLLECTIONS.map(function (c) {
-      return '<button class="tab' + (c.key === state.collection.key ? " is-active" : "") +
-        '" type="button" data-key="' + c.key + '">' + esc(c.label) + "</button>";
+    $("tabs").innerHTML = COLLECTIONS.filter(c=>!["leadership","builders"].includes(c.key)).map(function (c) {
+      const selected=c.key==="members"?isTeam(state.collection):c.key===state.collection.key;
+      return '<button class="tab'+(selected?" is-active":"")+'" type="button" data-key="'+c.key+'" aria-pressed="'+selected+'">'+esc(c.key==="members"?"Team":c.label)+'</button>';
     }).join("");
+    const sub=$("team-tabs");sub.hidden=!isTeam(state.collection);
+    sub.innerHTML=isTeam(state.collection)?[["members","Members"],["leadership","Leadership"],["builders","Builder assignments"]].map(([key,label])=>'<button type="button" class="tab'+(key===state.collection.key?" is-active":"")+'" data-key="'+key+'" aria-pressed="'+(key===state.collection.key)+'">'+label+'</button>').join(""):"";
   }
 
   $("tabs").addEventListener("click", function (e) {
     var b = e.target.closest(".tab");
     if (!b) return;
-    state.collection = COLLECTIONS.filter(function (c) { return c.key === b.dataset.key; })[0];
-    renderTabs();
-    loadRows();
+    activate(b.dataset.key);
+  });
+
+  $("team-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-key]");if(b)activate(b.dataset.key)});
+  const options=(items,value)=>items.map(([v,l])=>'<option value="'+esc(v)+'"'+(v===value?" selected":"")+'>'+esc(l)+'</option>').join("");
+  function galleryOptions(){
+    const groups=UCCRAdminLists.galleryGroups(state.rows);
+    for(const key of state.extraAlbums)if(!groups.some(g=>g.key===key))groups.push({key,label:UCCRAdminLists.galleryLabel(key),rows:[]});
+    return groups;
+  }
+  function refreshGalleryFields(){
+    const field=state.collection.fields.find(f=>f.name==="slot");
+    field.options=galleryOptions().map(g=>[g.key,g.label]);
+  }
+  function renderToolbar(){
+    const host=$("list-tools"),c=state.collection;
+    host.innerHTML="";host.hidden=!["bots","gallery"].includes(c.key);
+    if(c.key==="bots"){
+      const f=state.botFilters,classes=[...new Set(state.rows.map(UCCRAdminLists.botClass))].sort(UCCRAdminLists.compareClass);
+      if(f.classFilter!=="all"&&!classes.includes(f.classFilter))f.classFilter="all";
+      host.innerHTML='<div class="admin-filters"><label class="f">Search robots<input class="input" data-filter="search" type="search" placeholder="Name, class, tag…" value="'+esc(f.search)+'"></label><label class="f">Weight class<select class="input" data-filter="classFilter">'+options([["all","All classes"],...classes.map(k=>[k,UCCRAdminLists.label(k)])],f.classFilter)+'</select></label><label class="f">Sort<select class="input" data-filter="sort">'+options([["name","Name A–Z"],["name-desc","Name Z–A"],["site","Website order"]],f.sort)+'</select></label><label class="admin-group"><input type="checkbox" data-filter="group"'+(f.group?" checked":"")+'> Group by class</label></div><p class="f-hint" data-list-count></p>';
+    }else if(c.key==="gallery"){
+      const groups=galleryOptions();if(!groups.some(g=>g.key===state.gallery))state.gallery="hero";
+      refreshGalleryFields();
+      host.innerHTML='<div class="gallery-picker">'+groups.map(g=>'<button type="button" class="gallery-choice'+(g.key===state.gallery?" selected":"")+'" data-gallery="'+esc(g.key)+'" aria-pressed="'+(g.key===state.gallery)+'">'+(g.rows[0]?.image_path?'<img src="'+esc(UCCR.mediaUrl(g.rows[0].image_path))+'" alt="">':'<span class="gallery-empty-thumb"><i class="fa-regular fa-images"></i></span>')+'<span><strong>'+esc(g.label)+'</strong><small>'+g.rows.length+' photo'+(g.rows.length===1?"":"s")+'</small></span></button>').join("")+'</div><div class="gallery-tools"><label class="f">New album name<input class="input" data-album-name placeholder="e.g. Fall competition 2026"></label><button class="btn btn--ghost btn--sm" type="button" data-new-album>Create album</button><input type="file" accept="image/*" multiple data-batch-files hidden><button class="btn btn--primary btn--sm" type="button" data-batch-upload'+(state.gallery==="pillar"?" disabled":"")+'>Upload multiple photos</button></div><p class="f-hint" data-gallery-hint>'+esc(state.gallery==="pillar"?"Mission cards need individual headings and captions. Add them using Add photo.":state.gallery.startsWith("album:")?"Named albums are organized here; they are not automatically displayed on the public site.":"Upload several photos together. New photos are saved as drafts.")+'</p><p role="status" data-upload-status></p>';
+    }
+  }
+  function handleFilter(e){const k=e.target.dataset.filter;if(!k||state.collection.key!=="bots")return;state.botFilters[k]=k==="group"?e.target.checked:e.target.value;renderRows();}
+  $("list-tools").addEventListener("input",handleFilter);
+  $("list-tools").addEventListener("change",handleFilter);
+  $("list-tools").addEventListener("click",e=>{
+    if(state.collection.key!=="gallery"||state.uploading)return;
+    const g=e.target.closest("[data-gallery]");if(g){state.gallery=g.dataset.gallery;renderToolbar();renderRows();return}
+    if(e.target.closest("[data-new-album]")){
+      try{const k=UCCRAdminLists.albumKey($("list-tools").querySelector("[data-album-name]").value);const existing=galleryOptions().find(g=>g.key.toLowerCase()===k.toLowerCase());state.gallery=existing?.key||k;if(!existing)state.extraAlbums.push(k);renderToolbar();renderRows();toast("Album selected. Add photos to save it.");}catch(err){toast(err.message,true)}
+      return;
+    }
+    if(e.target.closest("[data-batch-upload]"))$("list-tools").querySelector("[data-batch-files]").click();
+  });
+  $("list-tools").addEventListener("change",async e=>{
+    if(!e.target.matches("[data-batch-files]")||state.collection.key!=="gallery"||state.uploading)return;
+    const files=Array.from(e.target.files||[]);if(!files.length)return;
+    const slot=state.gallery;if(slot==="pillar")return;
+    if(files.length>50)return toast("Select at most 50 images per batch.",true);
+    if(files.some(f=>!/^image\//.test(f.type)||/svg/i.test(f.type)))return toast("Choose raster image files (JPEG, PNG, WebP, etc.).",true);
+    state.uploading=true;$("add-new").disabled=true;
+    const controls=$("list-tools").querySelectorAll("button,input");controls.forEach(x=>x.disabled=true);
+    const status=$("list-tools").querySelector("[data-upload-status]");let saved=0;const errors=[];
+    let order=Math.max(-1,...state.rows.map(r=>Number(r.sort_order)||0))+1;
+    try{
+      for(const file of files){
+        status.textContent="Uploading "+(saved+errors.length+1)+" of "+files.length+"…";
+        try{const path=await uploadTo(UCCR.MEDIA_BUCKET,"gallery",file);
+          const res=await db.from("gallery").insert({slot,image_path:path,title:null,caption:"",alt:"",is_published:false,sort_order:order++}).select();
+          if(res.error||!Array.isArray(res.data)||res.data.length!==1)throw Error(res.error?.message||"No confirmed record");
+          saved++;
+        }catch(err){errors.push(file.name+": "+(err.message||"Upload failed"))}
+      }
+    }finally{state.uploading=false;$("add-new").disabled=false;await loadRows();}
+    const output=$("list-tools").querySelector("[data-upload-status]");
+    if(output)output.textContent=saved+" of "+files.length+" photos saved as drafts."+(errors.length?" Failed: "+errors.join("; "):"");
+    toast(saved+" photos saved"+(errors.length?"; "+errors.length+" failed.":".") ,errors.length>0);
   });
 
   /* ---------------------------------------------------------- list */
 
   async function loadRows() {
     var c = state.collection;
+    const token=++state.loadToken;
+    $("list-tools").hidden=true;$("list-tools").innerHTML="";
     $("panel-title").textContent = c.label;
     $("panel-desc").textContent = c.desc;
     $("add-new").hidden = Boolean(c.custom);
@@ -289,25 +359,29 @@
         c.fields.find(f=>f.name==="member_id").options=[["","Select a member"],...members.sort((a,b)=>a.name.localeCompare(b.name)).map(m=>[m.id,m.name+" · "+m.slug])];
       }catch(err){if(state.collection===c)$("records").textContent=err.message;return;}
     }
-    var res = await db.from(c.table).select("*").order("sort_order", { ascending: true });
-    if(state.collection!==c)return;
+    let res;
+    try{res={data:await window.UCCRBuilderUI.all(db,c.table,"*","id")};res.data.sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)||String(a.id).localeCompare(String(b.id)));}catch(err){res={error:err};}
+    if(state.collection!==c||token!==state.loadToken)return;
     if (res.error) {
       $("records").innerHTML = '<div class="notice">' + esc(res.error.message) + "</div>";
       return;
     }
     state.rows = res.data || [];
-    renderRows();
+    renderToolbar();renderRows();
   }
 
   function renderRows() {
     var c = state.collection;
-    if (!state.rows.length) {
+    const groups=c.key==="bots"?UCCRAdminLists.botList(state.rows,state.botFilters):c.key==="gallery"?galleryOptions().filter(g=>g.key===state.gallery):[{key:"all",label:"",rows:state.rows}];
+    const count=groups.reduce((n,g)=>n+g.rows.length,0);const counter=$("list-tools").querySelector("[data-list-count]");if(counter)counter.textContent=count+" of "+state.rows.length+" robots";
+    const reorder=c.key!=="bots"||(state.botFilters.sort==="site"&&!state.botFilters.group&&state.botFilters.classFilter==="all"&&!state.botFilters.search.trim());
+    if (!count) {
       $("records").innerHTML =
-        '<div class="empty">Nothing here yet. Use <strong>Add ' + esc(c.singular) + "</strong> to make the first one.</div>";
+        '<div class="empty">'+(state.rows.length&&c.key==="bots"?"No robots match these filters.":"Nothing here yet. Use Add "+esc(c.singular)+" to add an item.")+"</div>";
       return;
     }
 
-    $("records").innerHTML = state.rows.map(function (r, i) {
+    $("records").innerHTML = groups.map(g=>(c.key==="bots"&&state.botFilters.group?'<h3 class="admin-group-title">'+esc(g.label)+' <span>'+g.rows.length+'</span></h3>':c.key==="gallery"?'<h3 class="admin-group-title">'+esc(g.label)+' <span>'+g.rows.length+'</span></h3>':"")+g.rows.map(function (r, i) {
       var img = c.image && r[c.image] ? UCCR.mediaUrl(r[c.image]) : "";
       var thumb = img
         ? '<img src="' + esc(img) + '" alt="" />'
@@ -318,20 +392,20 @@
       return (
         '<article class="record" data-id="' + esc(r.id) + '">' +
         '<div class="record-thumb">' + thumb + "</div>" +
-        "<div><div class=\"record-title\">" + esc(r[c.title] || "(untitled)") + live + "</div>" +
+        "<div><div class=\"record-title\">" + esc(r[c.title] || (c.key==="gallery"?r.image_path?.split("/").pop():"") || "(untitled)") + live+(c.key==="bots"?'<span class="class-label">'+esc(UCCRAdminLists.label(UCCRAdminLists.botClass(r)))+'</span>':"") + "</div>" +
         '<div class="record-sub">' + esc(c.key==="leadership"?String(r.academic_start_year)+"–"+String(r.academic_start_year+1)+" · "+(c.fields.find(f=>f.name==="member_id").options.find(o=>o[0]===r.member_id)?.[1]||"Member not listed"):r[c.sub] || "") + "</div></div>" +
         '<div class="record-actions">' +
-        '<button class="icon-btn" type="button" data-act="up" ' + (i === 0 ? "disabled" : "") + ' aria-label="Move up"><i class="fa-solid fa-arrow-up"></i></button>' +
-        '<button class="icon-btn" type="button" data-act="down" ' + (i === state.rows.length - 1 ? "disabled" : "") + ' aria-label="Move down"><i class="fa-solid fa-arrow-down"></i></button>' +
+        (reorder?('<button class="icon-btn" type="button" data-act="up" ' + (i === 0 ? "disabled" : "") + ' aria-label="Move up"><i class="fa-solid fa-arrow-up"></i></button>' +
+        '<button class="icon-btn" type="button" data-act="down" ' + (i === g.rows.length - 1 ? "disabled" : "") + ' aria-label="Move down"><i class="fa-solid fa-arrow-down"></i></button>'):"") +
         '<button class="icon-btn" type="button" data-act="edit" aria-label="Edit"><i class="fa-solid fa-pen"></i></button>' +
         (c.noDelete?"":'<button class="icon-btn icon-btn--danger" type="button" data-act="del" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>') +
         "</div></article>"
       );
-    }).join("");
+    }).join("")).join("");
   }
 
   $("records").addEventListener("click", async function (e) {
-    if(state.collection.custom)return;
+    if(state.collection.custom||state.uploading)return;
     var btn = e.target.closest("[data-act]");
     if (!btn) return;
     var id = btn.closest(".record").dataset.id;
@@ -354,16 +428,21 @@
       return toast("Deleted.");
     }
 
-    var swapWith = act === "up" ? idx - 1 : idx + 1;
-    if (swapWith < 0 || swapWith >= state.rows.length) return;
-    var a = state.rows[idx], b = state.rows[swapWith];
-    state.rows[idx] = b; state.rows[swapWith] = a;
-    renderRows();
-    await Promise.all(state.rows.map(function (r, i) {
-      return db.from(state.collection.table).update({ sort_order: i }).eq("id", r.id);
-    }));
-    state.rows.forEach(function (r, i) { r.sort_order = i; });
-    toast("Order saved.");
+    if(!["up","down"].includes(act))return;
+    const collection=state.collection;
+    if(collection.key==="bots"&&(state.botFilters.sort!=="site"||state.botFilters.group||state.botFilters.classFilter!=="all"||state.botFilters.search.trim()))return;
+    const ordered=collection.key==="gallery"?state.rows.filter(r=>(r.slot||"feature")===state.gallery):[...state.rows];
+    const pos=ordered.findIndex(r=>r.id===row.id),next=pos+(act==="up"?-1:1);
+    if(next<0||next>=ordered.length)return;
+    [ordered[pos],ordered[next]]=[ordered[next],ordered[pos]];
+    state.uploading=true;$("add-new").disabled=true;
+    try{
+      const results=await Promise.all(ordered.map((r,i)=>db.from(collection.table).update({sort_order:i}).eq("id",r.id).select("id")));
+      if(results.some(r=>r.error||r.data?.length!==1))throw Error("One or more order updates failed; reload the actual order.");
+      toast("Order saved.");
+    }catch(err){toast(err.message,true)}
+    finally{state.uploading=false;$("add-new").disabled=false;await loadRows();}
+
   });
 
   /* ---------------------------------------------------------- drawer */
@@ -448,12 +527,14 @@
 
   function openDrawer(row) {
     var c = state.collection;
+    if(state.uploading)return;
+    if(c.key==="gallery")refreshGalleryFields();
     state.editing = row || null;
     state.draft = {};
 
     $("drawer-title").textContent = (row ? "Edit " : "New ") + c.singular;
     $("drawer-body").innerHTML = c.fields.map(function (f) {
-      var v = row ? row[f.name] : (f.type === "toggle" ? (f.default??true) : (f.type === "select" ? f.options[0][0] : ""));
+      var v = row ? row[f.name] : (c.key==="gallery"&&f.name==="slot"?state.gallery:c.key==="gallery"&&f.name==="is_published"?false:(f.type === "toggle" ? (f.default??true) : (f.type === "select" ? f.options[0][0] : "")));
       return fieldHtml(f, v);
     }).join("");
 
@@ -624,7 +705,7 @@
     if (state.editing) {
       res = await db.from(c.table).update(data).eq("id", state.editing.id).select();
     } else {
-      data.sort_order = state.rows.length;
+      data.sort_order = Math.max(-1,...state.rows.map(r=>Number(r.sort_order)||0))+1;
       res = await db.from(c.table).insert(data).select();
     }
 
@@ -632,6 +713,7 @@
     btn.textContent = "Save";
 
     if (res.error || !Array.isArray(res.data) || res.data.length!==1) return toast(res.error?.message||"No confirmed save response.", true);
+    if(c.key==="gallery")state.gallery=data.slot;
     closeDrawer();
     toast("Saved. Refresh the site to see it.");
     loadRows();

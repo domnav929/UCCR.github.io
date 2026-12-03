@@ -83,3 +83,5 @@ Development database is connected and SQL smoke tests passed. Production access 
 
 - [x] Distinguish resource placeholders from actionable links; add officer-only dashboard navigation and private-bucket signed downloads. Simulated auth/render/download/logout checks passed with URL test double.
 - [ ] Real-browser resource and logout checks with an uploaded test file.
+
+- [x] Group admin robots by weight class, searchable/filterable/sortable lists; merge team sections; gallery organization and draft bulk uploads. 13 pure list tests passed; browser upload/reorder QA pending.
