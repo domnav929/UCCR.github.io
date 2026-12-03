@@ -362,3 +362,5 @@
 @media (max-width: 720px) {
   .auth-grid { grid-template-columns: 1fr; }
 }
+
+.resource-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}.resource-actions [hidden]{display:none!important}.resource-card--pending:hover{transform:none;box-shadow:none}.resource-availability{margin-top:14px;font-size:.8rem!important;color:var(--ink-3);font-weight:600}.resource-card--pending{cursor:default}#resource-status{margin-bottom:16px}#resource-status:empty{display:none}

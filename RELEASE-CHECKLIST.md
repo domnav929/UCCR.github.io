@@ -80,3 +80,6 @@ Development database is connected and SQL smoke tests passed. Production access 
 - [x] Replay all 116 preliminary rows from real PostgreSQL within rollback transaction; 45 historical, 26 current, no numerical rating/record/provisional differences.
 - [ ] Browser and HTTP verification of populated staging pages; check old links and exact-tie behavior.
 - [ ] Synthetic QA browser fixtures are not production data. Remove from disposable staging before repeating original draft-only smoke test.
+
+- [x] Distinguish resource placeholders from actionable links; add officer-only dashboard navigation and private-bucket signed downloads. Simulated auth/render/download/logout checks passed with URL test double.
+- [ ] Real-browser resource and logout checks with an uploaded test file.

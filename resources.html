@@ -65,32 +65,15 @@
               <h1 class="display">Resources</h1>
               <p class="lead">Internal guides, documentation, and team playbooks.</p>
             </div>
-            <button class="btn btn--ghost" id="logout-button" type="button">Log out</button>
+            <div class="resource-actions"><a class="btn btn--primary" id="officer-dashboard" href="admin.html" hidden>Admin dashboard</a><button class="btn btn--ghost" id="logout-button" type="button">Log out</button></div>
           </div>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <div class="grid grid-3" data-reveal data-uccr="resources">
-            <article class="resource-card">
-              <div class="resource-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
-              <h3>Build guides</h3>
-              <p>CAD standards, assembly checklists, and design review templates.</p>
-            </article>
-
-            <article class="resource-card">
-              <div class="resource-icon"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i></div>
-              <h3>Competition prep</h3>
-              <p>Safety checklists, pit flow, and match readiness steps.</p>
-            </article>
-
-            <article class="resource-card">
-              <div class="resource-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
-              <h3>Training library</h3>
-              <p>Onboarding docs, skills training, and workshop resources.</p>
-            </article>
-          </div>
+          <p id="resource-status" role="status"></p>
+          <div class="grid grid-3" id="resource-list"><p>Verifying your session…</p></div>
         </div>
       </section>
     </main>
@@ -146,48 +129,9 @@
     </footer>
 
     <script src="site.js" defer></script>
-    <script src="content.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="release-config.js"></script>
 <script src="supabase-client.js"></script>
-    <script>
-      const supabaseClient = window.uccrSupabase;
-      const logoutButton = document.getElementById("logout-button");
-
-      const requireConfirmedSession = async () => {
-        if (!supabaseClient) {
-          window.location.href = "resources-login.html";
-          return;
-        }
-
-        const {
-          data: { session },
-        } = await supabaseClient.auth.getSession();
-
-        if (!session) {
-          window.location.href = "resources-login.html";
-          return;
-        }
-
-        const {
-          data: { user },
-        } = await supabaseClient.auth.getUser();
-        const confirmed = Boolean(user?.email_confirmed_at || user?.confirmed_at);
-
-        if (!confirmed) {
-          await supabaseClient.auth.signOut();
-          window.location.href = "resources-login.html";
-        }
-      };
-
-      requireConfirmedSession();
-
-      logoutButton.addEventListener("click", async () => {
-        if (supabaseClient) {
-          await supabaseClient.auth.signOut();
-        }
-        window.location.href = "resources-login.html";
-      });
-    </script>
+    <script src="resources-library.js" defer></script>
   </body>
 </html>
