@@ -773,3 +773,11 @@ body{font-weight:600;}
 
 /* Sponsor art supplied for dark display. */
 .sponsor-section .sponsor-tile,.sponsor-section .sponsor-tile[data-logo-theme="dark"]{background:#000;border-color:#454545}.sponsor-section .sponsor-tile .sponsor-name,.sponsor-section .sponsor-tile[data-logo-theme="dark"] .sponsor-name{color:#fff}.sponsor-section .sponsor-tile:hover{border-color:#aaa}
+
+/* Navigation and sponsor polish. Keep anchors accessible, without link underlines on logo cards. */
+.sponsor-section a.sponsor-tile,.sponsor-section a.sponsor-tile:hover,.sponsor-section a.sponsor-tile:visited,.sponsor-section .sponsor-tile .sponsor-name{text-decoration:none;color:#fff}
+.sponsor-section a.sponsor-tile:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.sponsor-section .sponsor-tile{grid-template-rows:minmax(100px,1fr) auto;align-items:center}
+.sponsor-section .sponsor-name{line-height:1.35;overflow-wrap:anywhere}
+.officer-contact{overflow-wrap:anywhere}
+@media(min-width:941px){.nav-links{gap:2px}.nav-links a{padding-inline:clamp(7px,1vw,14px)}}
