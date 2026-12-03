@@ -33,3 +33,5 @@
 .member-robot a{display:block;text-decoration:none;color:var(--ink)}
 .member-robot span{display:block;padding:7px 0;overflow-wrap:anywhere}
 .member-robot a:hover span{color:var(--brand-maroon)}
+
+.member-card-heading h3 a{color:var(--ink);text-decoration:none}.member-card-heading h3 a:hover,.member-card-heading h3 a:focus-visible{color:var(--brand-maroon);text-decoration:underline}.member-directory>.back-link{display:inline-block;margin-bottom:12px}.directory-search[hidden],label[hidden]{display:none!important}

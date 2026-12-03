@@ -770,3 +770,6 @@ body{font-weight:600;}
 .contact-layout{grid-template-columns:1fr}
 .contact-list{max-width:none}
 @media(max-width:640px){.brand img{height:44px;max-width:96px}.footer-brand img{width:185px}.sponsor-section .sponsor-tile{min-height:120px}.sponsor-section .sponsor-tile img{max-height:80px}}
+
+/* Sponsor art supplied for dark display. */
+.sponsor-section .sponsor-tile,.sponsor-section .sponsor-tile[data-logo-theme="dark"]{background:#000;border-color:#454545}.sponsor-section .sponsor-tile .sponsor-name,.sponsor-section .sponsor-tile[data-logo-theme="dark"] .sponsor-name{color:#fff}.sponsor-section .sponsor-tile:hover{border-color:#aaa}
