@@ -1,0 +1,59 @@
+# UCCR pre-launch release checklist
+
+Status: development only. Branch `plants-rankings`. Main auto-deploys; do not merge or execute production SQL before explicit owner approval. Maintain this checklist with evidence rather than marking a feature complete because its UI exists.
+
+## 1. Existing architecture
+- [x] Inspect original website, database schema and admin editor.
+- [x] Review production CSV snapshot; preserve six existing bot profiles, UUIDs, image paths, specs and galleries.
+- [x] Confirm existing site uses shared Supabase client, media bucket and officer allowlist.
+- [ ] Verify actual constraints, grants, function definitions, RLS flags and storage policies (read-only audit).
+- [ ] Compare current main and development branch; resolve upstream changes without overwriting existing features.
+- [ ] Keep Supabase keep-alive workflow unchanged.
+
+## 2. Schema and import
+- [x] Draft additive member, builder, leadership, Plants event/match schema and staging import.
+- [ ] Separate profile visibility/roster activity from historical rating inclusion; prevent accidental truncation of history.
+- [ ] Design atomic review/publish/correct workflow with class validation, duplicate protection, stable UUIDs, event order and audit trail.
+- [ ] Confirm historical brackets including possible forfeits and duplicate names. Baseline: 116 preliminary fights, 45 ranked bots, 26 current as of 2026-12-03, plus three registration-only robots.
+- [ ] Test SQL and rollback against a disposable database with representative legacy content.
+- [ ] Prepare reviewed mapping and import for existing and new bots without replacing existing profiles.
+- [ ] Collect missing member consent, membership status, builder/team links and role transition details.
+- [ ] Import approved member profiles and leadership terms; do not publish unconfirmed assignments.
+- [ ] Import 15 selected Plants photos into existing public media storage; collect remaining photos. Preserve existing non-Plants image paths.
+
+## 3. Website integration
+- [ ] Shared database loader; explicit staging/production cutover, no silent stale-data fallback.
+- [ ] Adapt Glicko engine input to stable robot and event UUIDs, preserve chronology and ratings, use names only for presentation.
+- [ ] One canonical robot profile/record/image per bot; cross-links from members, Pit and rankings.
+- [ ] Keep non-Plants activity manually controlled, Plants six-calendar-month activity based on recorded fights; alumni eligibility independent.
+- [ ] Handle unranked, archived and missing-data cases, published/empty/error states.
+- [ ] Keep original site and sponsor page; verify sponsor table (website logo check for all tiers), contact links, all navigation and mobile menu.
+- [ ] Verify font licensing (use Manrope fallback until licensed Neulis available); check final logo asset and contrast.
+
+## 4. Existing admin dashboard
+- [ ] Extend robot collection without duplicating existing editor.
+- [ ] Member and leadership editor with year selection and published status.
+- [ ] Builder association editor with multi-robot / multi-builder support.
+- [ ] Competition creation, manual result entry, CSV/Challonge import preview, explicit duplicate and alias handling.
+- [ ] Publish reviewed results atomically; correction workflow with history replay and audit.
+- [ ] Protect historical foreign keys; archive/unlist instead of destructive deletes.
+- [ ] Verify existing login, resources, photos, sponsors, timeline and admin allowlist functionality.
+
+## 5. Release QA
+- [x] Add and execute repeatable historical Glicko-2 regression checks (16 tests); fixture results recorded for initial baseline.
+- [ ] Run regression suite against database-adapted data and document any reviewed result changes.
+- [ ] Test SQL with real PostgreSQL; RLS denial for anonymous/non-admin writes, drafts hidden, resources restricted, admin rights intact.
+- [ ] End-to-end tests for event publish/correction, member/bot edit, images, records, duplicate imports, stale-data prevention and renames.
+- [ ] Browser testing with full native site/assets and representative data: desktop/mobile, keyboard, links, fonts and contrast.
+- [ ] User and media-team visual review; verify public content accuracy and consent.
+- [ ] Final PR review, owner signs off on database and website changes.
+
+## 6. Deployment
+- [ ] Owner-approved database and relevant storage backup; verify restore and rollback process (free plan).
+- [ ] Apply reviewed additive migration and import only after staging passes and owner approves.
+- [ ] Verify production DB readiness before enabling new frontend data source.
+- [ ] Owner merges PR; smoke-test live site, existing admin, resources and keep-alive job.
+- [ ] Document maintenance workflow and handoff to future officers.
+
+## Current blockers
+No direct database connector authorization; the supplied exports are enough for design, not a full constraint or storage audit. Actual PostgreSQL execution and staging access remain unavailable. Do not treat draft scripts as release-ready. Roster confirmation, photo coverage and historical forfeit review are outstanding. The production database has not been changed.
