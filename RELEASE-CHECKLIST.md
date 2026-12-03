@@ -66,7 +66,7 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 - [ ] Document maintenance workflow and handoff to future officers.
 
 ## Current blockers
-No direct database connector authorization; the supplied exports are enough for design, not a full constraint or storage audit. Actual PostgreSQL execution and staging access remain unavailable. Do not treat draft scripts as release-ready. Roster confirmation, photo coverage and historical forfeit review are outstanding. The production database has not been changed.
+Development database is connected and SQL smoke tests passed. Production access remains restricted; supplied exports require final compatibility review. Do not treat draft scripts as release-ready. Roster confirmation, photo coverage and historical forfeit review are outstanding. The production database has not been changed.
 
 ## Staging checkpoint — Dec 3, 2026
 - [x] Install baseline schema and draft migrations in isolated UCCR Development project; import 48 bots / 116 matches / 4 events as drafts.
@@ -76,4 +76,7 @@ No direct database connector authorization; the supplied exports are enough for 
 - [x] Test atomic builder associations, stable member URLs, shared builders, unpublished privacy and nonofficer denial on staging PostgreSQL.
 
 - [x] Install and test unified public directory/rankings snapshot against actual staging database and JS parser; verify drafts and associations hidden.
-- [ ] Connect public page renderers and stable links; browser and HTTP verification.
+- [x] Wire public rankings, tournament, Pit, member, robot and homepage renderers to shared snapshot, behind explicit staging-only flag; ten simulated page tests passed.
+- [x] Replay all 116 preliminary rows from real PostgreSQL within rollback transaction; 45 historical, 26 current, no numerical rating/record/provisional differences.
+- [ ] Browser and HTTP verification of populated staging pages; check old links and exact-tie behavior.
+- [ ] Synthetic QA browser fixtures are not production data. Remove from disposable staging before repeating original draft-only smoke test.
