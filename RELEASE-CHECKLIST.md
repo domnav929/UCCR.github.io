@@ -23,7 +23,8 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 
 ## 3. Website integration
 - [ ] Shared database loader; explicit staging/production cutover, no silent stale-data fallback.
-- [ ] Adapt Glicko engine input to stable robot and event UUIDs, preserve chronology and ratings, use names only for presentation.
+- [x] Implement and fixture-test pure UUID replay adapter; preserves ratings and records on rename (12 tests).
+- [ ] Integrate UUID-based data into the actual frontend and stable links; test alias resolution and exact-tie policy.
 - [ ] One canonical robot profile/record/image per bot; cross-links from members, Pit and rankings.
 - [ ] Keep non-Plants activity manually controlled, Plants six-calendar-month activity based on recorded fights; alumni eligibility independent.
 - [ ] Handle unranked, archived and missing-data cases, published/empty/error states.

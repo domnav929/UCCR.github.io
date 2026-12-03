@@ -1,0 +1,7 @@
+# UUID replay adapter
+
+Implemented pure replay of database-shaped robot/event/match records in plants-replay.js. The existing Glicko-2 engine receives UUIDs as identity keys; display_name, winner_name, loser_name and event_name are separate presentation fields. Match order comes from explicit rating_order and display_order, not API response order. Profile visibility and roster activity do not filter historical rated matches. All published events must contain no unreviewed matches. Excluded matches and draft events do not affect ratings.
+
+The adapter assumes a complete, coherent snapshot. It does not query Supabase or implement RLS. The current public match policy can hide matches for hidden bots, so do not connect this adapter to production until that visibility issue is resolved through a safe public snapshot interface and publication controls. The legacy prototype is unchanged. Names and legacy aliases need migration and old-link resolution before frontend cutover. Exact ties currently break by UUID, not display name; this is stable on rename, but exact tie ordering may differ from the legacy alphabetical ordering. No changes to numerical Glicko calculations.
+
+Tests: node tests/plants-regression.cjs and node tests/uuid-replay.cjs. 12 UUID adapter tests passed against a synthetic database-shaped snapshot of all 116 preliminary fights. No database execution or browser integration has been tested. Next: snapshot RPC and history-safe publication guards, then wire the frontend and admin editor.
