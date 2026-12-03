@@ -146,6 +146,30 @@
   if (window.UCCR_RELEASE?.databaseV2 === true && window.UCCRCompetitionUI) {
     COLLECTIONS.push({key:"competitions",label:"Competitions",singular:"tournament",desc:"Review and publish internal Plants matches.",custom:true});
   }
+  if(window.UCCR_RELEASE?.databaseV2===true){
+    const bot=COLLECTIONS.find(c=>c.key==="bots");
+    bot.noDelete=true;
+    bot.fields.splice(3,0,
+      {name:"competition_class",label:"Competition class",type:"select",options:[["","Not specified"],["plants","Plants"],["1lb","1 lb (non-Plants)"],["3lb","3 lb"],["12lb","12 lb"],["other","Other"]],nullable:true},
+      {name:"roster_status",label:"Roster activity",type:"select",options:[["unconfirmed","Unconfirmed"],["active","Active"],["inactive","Inactive"]],hint:"Plants ranking activity comes from match dates. This field is for roster management."});
+    COLLECTIONS.push({key:"members",table:"uccr_members",label:"Members",singular:"member",desc:"Public member profiles. Leave as a draft until consent and details are confirmed.",title:"name",sub:"membership_status",image:"image_path",folder:"members",noDelete:true,fields:[
+      {name:"name",label:"Display name",type:"text",required:true},
+      {name:"slug",label:"Profile URL name",type:"text",required:true,auto:"name",hint:"Permanent once created."},
+      {name:"membership_status",label:"Membership status",type:"select",options:[["unconfirmed","Unconfirmed"],["current","Current"],["alumni","Alumni"]]},
+      {name:"major",label:"Major (optional)",type:"text",nullable:true},
+      {name:"graduation_year",label:"Graduation year (optional)",type:"number",nullable:true,min:1900,max:2200},
+      {name:"bio",label:"Biography",type:"textarea"},
+      {name:"image_path",label:"Profile photo",type:"image"},
+      {name:"is_published",label:"Publish confirmed, consented profile",type:"toggle",default:false}
+    ]});
+    COLLECTIONS.push({key:"leadership",table:"uccr_leadership_terms",label:"Leadership",singular:"leadership term",desc:"Officer positions by academic year. These do not grant administrator access.",title:"position",sub:"academic_start_year",folder:"members",noDelete:true,fields:[
+      {name:"member_id",label:"Member",type:"select",options:[["","Select a member"]],required:true},
+      {name:"academic_start_year",label:"Academic start year",type:"number",min:1900,max:2200,required:true},
+      {name:"position",label:"Officer position",type:"text",required:true},
+      {name:"is_published",label:"Show this term publicly",type:"toggle",default:false}
+    ]});
+    COLLECTIONS.push({key:"builders",label:"Builder assignments",singular:"assignment",desc:"Manage links between member and robot IDs.",custom:true});
+  }
   var state = { collection: COLLECTIONS[0], rows: [], editing: null, draft: {} };
 
   /* ---------------------------------------------------------- helpers */
@@ -254,10 +278,17 @@
     $("panel-title").textContent = c.label;
     $("panel-desc").textContent = c.desc;
     $("add-new").hidden = Boolean(c.custom);
-    if(c.custom){state.rows=[];await window.UCCRCompetitionUI.mount($("records"),db);return;}
+    if(c.custom){state.rows=[];await (c.key==="builders"?window.UCCRBuilderUI:window.UCCRCompetitionUI).mount($("records"),db);return;}
     $("add-new").textContent = "Add " + c.singular;
     $("records").innerHTML = '<div class="empty">Loading…</div>';
 
+    if(c.key==="leadership"){
+      try{
+        const members=await window.UCCRBuilderUI.all(db,"uccr_members","id,name,slug","id");
+        if(state.collection!==c)return;
+        c.fields.find(f=>f.name==="member_id").options=[["","Select a member"],...members.sort((a,b)=>a.name.localeCompare(b.name)).map(m=>[m.id,m.name+" · "+m.slug])];
+      }catch(err){if(state.collection===c)$("records").textContent=err.message;return;}
+    }
     var res = await db.from(c.table).select("*").order("sort_order", { ascending: true });
     if(state.collection!==c)return;
     if (res.error) {
@@ -288,12 +319,12 @@
         '<article class="record" data-id="' + esc(r.id) + '">' +
         '<div class="record-thumb">' + thumb + "</div>" +
         "<div><div class=\"record-title\">" + esc(r[c.title] || "(untitled)") + live + "</div>" +
-        '<div class="record-sub">' + esc(r[c.sub] || "") + "</div></div>" +
+        '<div class="record-sub">' + esc(c.key==="leadership"?String(r.academic_start_year)+"–"+String(r.academic_start_year+1)+" · "+(c.fields.find(f=>f.name==="member_id").options.find(o=>o[0]===r.member_id)?.[1]||"Member not listed"):r[c.sub] || "") + "</div></div>" +
         '<div class="record-actions">' +
         '<button class="icon-btn" type="button" data-act="up" ' + (i === 0 ? "disabled" : "") + ' aria-label="Move up"><i class="fa-solid fa-arrow-up"></i></button>' +
         '<button class="icon-btn" type="button" data-act="down" ' + (i === state.rows.length - 1 ? "disabled" : "") + ' aria-label="Move down"><i class="fa-solid fa-arrow-down"></i></button>' +
         '<button class="icon-btn" type="button" data-act="edit" aria-label="Edit"><i class="fa-solid fa-pen"></i></button>' +
-        '<button class="icon-btn icon-btn--danger" type="button" data-act="del" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>' +
+        (c.noDelete?"":'<button class="icon-btn icon-btn--danger" type="button" data-act="del" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>') +
         "</div></article>"
       );
     }).join("");
@@ -311,6 +342,7 @@
     if (act === "edit") return openDrawer(row);
 
     if (act === "del") {
+      if(state.collection.noDelete)return toast("Unpublish or archive this record instead.",true);
       var ok = await confirmAsk(
         "Delete this " + state.collection.singular + "?",
         "“" + (row[state.collection.title] || "Untitled") + "” will be removed from the site. This cannot be undone.");
@@ -345,11 +377,12 @@
         (value === false ? "" : " checked") + ' /><span>' + esc(f.label) + "</span></label>";
     }
 
+    if(f.type==="number")return '<label class="f"><span class="f-label">'+esc(f.label)+'</span><input class="input" type="number" min="'+esc(f.min??0)+'" max="'+esc(f.max??9999)+'" id="'+id+'" data-field="'+f.name+'" value="'+esc(value??"")+'"></label>';
     if (f.type === "select") {
       return '<div class="f"><span class="f-label">' + esc(f.label) + "</span>" +
         '<select class="input" id="' + id + '" data-field="' + f.name + '">' +
         f.options.map(function (o) {
-          return '<option value="' + esc(o[0]) + '"' + (o[0] === value ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+          return '<option value="' + esc(o[0]) + '"' + (o[0] === (value??"") ? " selected" : "") + ">" + esc(o[1]) + "</option>";
         }).join("") + "</select>" + hint + "</div>";
     }
 
@@ -420,10 +453,11 @@
 
     $("drawer-title").textContent = (row ? "Edit " : "New ") + c.singular;
     $("drawer-body").innerHTML = c.fields.map(function (f) {
-      var v = row ? row[f.name] : (f.type === "toggle" ? true : (f.type === "select" ? f.options[0][0] : ""));
+      var v = row ? row[f.name] : (f.type === "toggle" ? (f.default??true) : (f.type === "select" ? f.options[0][0] : ""));
       return fieldHtml(f, v);
     }).join("");
 
+    if(row){const slug=$("drawer-body").querySelector('[data-field="slug"]');if(slug){slug.dataset.touched="1";if(window.UCCR_RELEASE?.databaseV2===true)slug.readOnly=true;}}
     $("scrim").classList.add("is-open");
     $("drawer").classList.add("is-open");
     var first = $("drawer-body").querySelector("input, textarea, select");
@@ -564,7 +598,7 @@
       }
       var el = $("drawer-body").querySelector('[data-field="' + f.name + '"]');
       if (!el) return;
-      out[f.name] = f.type === "toggle" ? el.checked : el.value.trim();
+      out[f.name] = f.type === "toggle" ? el.checked : f.type==="number" ? (el.value.trim()===""?null:Number(el.value)) : f.nullable&&el.value.trim()==="" ? null : el.value.trim();
     });
     return out;
   }
@@ -578,7 +612,9 @@
     });
     if (missing.length) return toast("Please fill in: " + missing[0].label, true);
 
-    if (data.slug) data.slug = slugify(data.slug);
+    const invalid=c.fields.find(f=>f.type==="number"&&data[f.name]!==null&&(!Number.isInteger(data[f.name])||data[f.name]<f.min||data[f.name]>f.max));
+    if(invalid)return toast("Invalid "+invalid.label,true);
+    if (data.slug && !state.editing) data.slug = slugify(data.slug);
 
     var btn = $("drawer-save");
     btn.disabled = true;
@@ -595,7 +631,7 @@
     btn.disabled = false;
     btn.textContent = "Save";
 
-    if (res.error) return toast(res.error.message, true);
+    if (res.error || !Array.isArray(res.data) || res.data.length!==1) return toast(res.error?.message||"No confirmed save response.", true);
     closeDrawer();
     toast("Saved. Refresh the site to see it.");
     loadRows();

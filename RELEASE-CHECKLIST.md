@@ -35,9 +35,12 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 - [ ] Verify font licensing (use Manrope fallback until licensed Neulis available); check final logo asset and contrast.
 
 ## 4. Existing admin dashboard
-- [ ] Extend robot collection without duplicating existing editor.
-- [ ] Member and leadership editor with year selection and published status.
-- [ ] Builder association editor with multi-robot / multi-builder support.
+- [x] Extend existing robot editor behind databaseV2 flag; stable URLs and non-destructive roster editing.
+- [ ] Browser test robot editor.
+- [x] Implement member and leadership editor with year selection and draft-by-default publication; staging-gated.
+- [ ] Browser test member/leadership editor and photo upload.
+- [x] Implement staging-gated builder association editor with atomic saves; SQL smoke test passed.
+- [ ] Browser test builder editor, including conflict/error states.
 - [x] Implement gated tournament editor with draft/manual result entry, review and correction actions; eight request validation tests passed.
 - [ ] Browser and SQL end-to-end test tournament editor; implement CSV/Challonge import preview and alias handling.
 - [ ] Publish reviewed results atomically; correction workflow with history replay and audit.
