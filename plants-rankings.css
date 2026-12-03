@@ -8,3 +8,11 @@
 @media(max-width:640px){.plants-module{padding-block:32px!important}.plants-module .two{grid-template-columns:1fr}.plants-module .panel{padding:14px}.plants-module td,.plants-module th{padding:11px 8px}.plants-module .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0}.plants-module .stats .stat{padding:15px}.plants-module .stats .stat:nth-child(2){border-right:0}.plants-module .stats .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.plants-module .stat strong{font-size:29px}.plants-module #plants-tabs{gap:2px}.plants-module #plants-tabs button{padding:7px 9px;font-size:13px}.plants-module #plants-app>h1{font-size:39px}.plants-module .toolbar select{min-width:0}.plants-module .toolbar input{flex-basis:100%}.plants-module .tag{display:inline-block}}
 
 .plants-module #plants-app>h1{font-weight:900;font-size:clamp(28px,5vw,58px);overflow-wrap:anywhere}.plants-module .stat strong{font-size:clamp(20px,3vw,33px);overflow-wrap:anywhere}.plants-module .tablewrap{max-width:100%;overflow-x:auto}.plants-module .robot{border:none;background:none;padding:0;border-radius:0}.plants-module .panel .ranking-guide p{margin:0}.plants-module .panel h2{font-weight:900}.plants-module .eyebrow:before{display:none}.plants-module .muted{color:#696969}.plants-module .tag{white-space:normal}.plants-module .stats{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.plants-module .stats .stat{min-width:0}.plants-module .profile-links{margin:12px 0 20px}.plants-module .profile-links a{margin-right:16px}
+
+.plants-module .rank-robot-cell{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
+.plants-module .directory-visual--rank{width:54px;height:36px;flex:none;border-radius:6px}
+.plants-module .directory-visual--rank.directory-placeholder span{font-size:7px;letter-spacing:0}
+.plants-module .directory-visual--matchup{margin-inline:auto}
+.plants-module .profile-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px}
+.plants-module .profile-links a{margin:0}
+.plants-module .tag{margin-left:8px}

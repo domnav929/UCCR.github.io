@@ -122,22 +122,19 @@
 
   /* ---------------------------------------------- pillars */
   function pillarHtml(r) {
-    return (
-      '<article class="pillar"><div class="pillar-media">' +
-      '<img src="' + esc(img(r.image_path)) + '" alt="' + esc(r.alt) + '" loading="lazy" />' +
-      "<h3>" + esc(r.title) + "</h3></div>" +
-      '<div class="pillar-body">' + esc(r.caption) + "</div></article>"
-    );
+    var mission = {
+      teamwork: "Work across experience levels and majors, share design and manufacturing knowledge, and help one another troubleshoot and improve every build.",
+      education: "Develop hands-on skills in CAD, fabrication, electronics, and testing. Experienced members mentor new builders from their first concept through their first competition.",
+      competition: "Put designs to the test in internal, regional, and national competitions, learn from each match, and represent Cincinnati engineering with good sportsmanship."
+    };
+    return '<article class="pillar"><h3 class="pillar-heading">' + esc(r.title) + '</h3><div class="pillar-media"><img src="' + esc(img(r.image_path)) + '" alt="' + esc(r.alt) + '" loading="lazy" /></div><div class="pillar-body">' + esc(mission[String(r.title).toLowerCase()] || r.caption) + '</div></article>';
   }
 
   /* ---------------------------------------------- sponsors */
   function sponsorHtml(r) {
-    var logo =
-      '<img src="' + esc(img(r.logo_path)) + '" alt="' + esc(r.name) + '" loading="lazy" />';
-    return r.url
-      ? '<a class="sponsor-tile" href="' + esc(r.url) +
-        '" target="_blank" rel="noopener">' + logo + "</a>"
-      : '<div class="sponsor-tile">' + logo + "</div>";
+    var logo = '<img src="' + esc(img(r.logo_path)) + '" alt="' + esc(r.name) + '" loading="lazy" /><span class="sponsor-name">' + esc(r.name) + '</span>';
+    var theme = r.logo_theme === "dark" ? ' data-logo-theme="dark"' : '';
+    return r.url ? '<a class="sponsor-tile"' + theme + ' href="' + esc(r.url) + '" target="_blank" rel="noopener">' + logo + '</a>' : '<div class="sponsor-tile"' + theme + '>' + logo + '</div>';
   }
 
   /* ---------------------------------------------- the pit */

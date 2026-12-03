@@ -1,4 +1,4 @@
-/* Shared read-only member and robot directory. */
+/* Shared member, robot, and photo directory. A private preview may supply additional data before this script runs. */
 (function(){
 "use strict";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -6,20 +6,27 @@ const enc=encodeURIComponent;
 const result=Plants.run(window.UCCR_PLANTS_MATCHES);
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const current=()=>Plants.currentRankings(result.rankings,today());
-const canonical=s=>s==="Lil Riot"?"Mini Riot":s;
+const key=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const canonical=s=>key(s)==="lilriot"?"Mini Riot":(result.rankings.find(b=>key(b.name)===key(s))?.name||s);
 const isPlant=s=>result.rankings.some(b=>b.name===canonical(s));
-const members=(window.UCCR_MEMBERS||[]).filter(m=>m&&m.id&&m.name&&m.published===true);
+const members=(window.UCCR_REVIEW_MEMBERS||window.UCCR_MEMBERS||[]).filter(m=>m&&m.id&&m.name&&m.published===true);
 const bots=m=>Array.isArray(m.bots)?m.bots:[];
-const owners=(type,id)=>members.filter(m=>bots(m).some(b=>b.type===type&&(type==="plants"?canonical(b.name)===canonical(id):b.slug===id)));
+const owners=(type,id)=>members.filter(m=>bots(m).some(b=>b.type===type&&(type==="plants"?canonical(b.name)===canonical(id):key(b.slug)===key(id))));
 const anchor=n=>"plant-"+enc(n);
 const memberLink=m=>'<a href="members.html#member-'+enc(m.id)+'">'+esc(m.name)+'</a>';
 const ownersText=(type,id)=>{const o=owners(type,id);return o.length?o.map(memberLink).join(", "):"Builder not listed"};
 const rankLink=n=>"plants-rankings.html#profile/"+enc(n);
+const photos=Object.assign({robocat:"images/robocat-800.jpg",secator:"images/secator-800.jpg"},window.UCCR_BOT_PHOTOS||{},window.UCCR_REVIEW_PHOTOS||{});
+const photo=(name,kind="card")=>{const s=photos[key(name)],cl="directory-visual directory-visual--"+kind;return s?'<div class="'+cl+'"><img src="'+esc(s)+'" alt="'+esc(name)+'" loading="lazy"></div>':'<div class="'+cl+' directory-placeholder" role="img" aria-label="No photo available for '+esc(name)+'"><span>PHOTO PENDING</span></div>'};
 const profileLinks=(name,active)=>'<div class="profile-links"><strong>Builders:</strong> '+ownersText("plants",name)+(active?' · <a href="pits.html#'+anchor(name)+'">View in the Pit</a>':'')+' · <a href="members.html">Member directory</a></div>';
-window.UCCRDirectory={isPlant,profileLinks};
+window.UCCRDirectory={isPlant,profileLinks,photo,ownersText};
 const roster=document.getElementById("plants-roster");
-if(roster){const all=current();roster.innerHTML=all.map(b=>'<article id="'+esc(anchor(b.name))+'" class="directory-card"><div class="directory-label">Current rank</div><div class="directory-rank">#'+b.rank+'</div><h3><a href="'+rankLink(b.name)+'">'+esc(b.name)+'</a></h3><p>'+b.w+'–'+b.l+' record · '+(b.provisional?'Provisional':'Established')+'</p><p>'+ownersText("plants",b.name)+'</p><a class="directory-action" href="'+rankLink(b.name)+'">Robot profile →</a></article>').join("")||'<p class="directory-empty">No robots have a recorded fight in the current activity window.</p>';const decoded=location.hash.slice(1);const target=document.getElementById(decoded);if(target)requestAnimationFrame(()=>target.scrollIntoView());}
+if(roster){const all=current();roster.innerHTML=all.map(b=>'<article id="'+esc(anchor(b.name))+'" class="directory-card plant-card"><a class="directory-photo-link" href="'+rankLink(b.name)+'">'+photo(b.name)+'</a><div class="directory-card-body"><div class="directory-label">Current rank #'+b.rank+'</div><h3><a href="'+rankLink(b.name)+'">'+esc(b.name)+'</a></h3><p>'+b.w+'–'+b.l+' record · '+(b.provisional?'Provisional':'Established')+'</p><p>'+ownersText("plants",b.name)+'</p><a class="directory-action" href="'+rankLink(b.name)+'">Robot profile →</a></div></article>').join("")||'<p class="directory-empty">No robots have a recorded fight in the current activity window.</p>';const target=document.getElementById(location.hash.slice(1))||document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target)requestAnimationFrame(()=>target.scrollIntoView());}
 const host=document.getElementById("member-directory");
-if(host){const input=document.getElementById("member-search");const show=()=>{const q=input.value.trim().toLowerCase();const filtered=members.filter(m=>[m.name,m.role,...bots(m).map(b=>b.name||b.slug)].join(" ").toLowerCase().includes(q));host.innerHTML=filtered.map(m=>'<article id="member-'+esc(enc(m.id))+'" class="directory-card"><h3>'+esc(m.name)+'</h3>'+(m.role?'<p class="directory-label">'+esc(m.role)+'</p>':'')+(m.bio?'<p>'+esc(m.bio)+'</p>':'')+'<h4>Robots</h4><ul>'+bots(m).filter(b=>b.type==="plants"?isPlant(b.name):b.type==="site"&&b.slug).map(b=>'<li><a href="'+(b.type==="plants"?rankLink(canonical(b.name)):"bot.html?bot="+enc(b.slug))+'">'+esc(b.name||b.slug)+'</a></li>').join("")+'</ul></article>').join("")||'<p class="directory-empty">'+(members.length?'No matching members.':'Member profiles and builder assignments have not been published yet.')+'</p>';};input.addEventListener("input",show);show();}
+if(host){const input=document.getElementById("member-search");
+const robotTile=b=>{const label=b.name||b.slug;const url=b.type==="plants"&&isPlant(label)?rankLink(canonical(label)):b.type==="site"?"bot.html?bot="+enc(b.slug):null;return '<div class="member-robot">'+(url?'<a href="'+url+'">':'')+photo(label,"thumb")+'<span>'+esc(label)+'</span>'+(url?'</a>':'')+'</div>'};
+const card=m=>'<article id="member-'+esc(enc(m.id))+'" class="directory-card member-card"><div class="member-card-heading"><div class="member-avatar">'+esc(m.name.split(/\s+/).slice(0,2).map(n=>n[0]).join(""))+'</div><div><h3>'+esc(m.name)+'</h3>'+(m.role?'<p class="directory-label">'+esc(m.role)+' · 2027–28</p>':'')+'</div></div>'+(m.bio?'<p>'+esc(m.bio)+'</p>':'')+'<h4>Robots</h4>'+(bots(m).length?'<div class="member-robot-grid">'+bots(m).map(robotTile).join("")+'</div>':'<p class="muted">No robots listed.</p>')+'</article>';
+const section=(heading,list)=>list.length?'<section class="member-group"><h2 class="section-title">'+esc(heading)+'</h2><div class="directory-grid">'+list.map(card).join("")+'</div></section>':'';
+const show=()=>{const q=input.value.trim().toLowerCase();const filtered=members.filter(m=>[m.name,m.role,...bots(m).map(b=>b.name||b.slug)].join(" ").toLowerCase().includes(q));const alpha=(a,b)=>a.name.localeCompare(b.name);const officers=filtered.filter(m=>m.role&&m.status!=="Alumni");const others=filtered.filter(m=>!m.role&&m.status==="Current member").sort(alpha);const alumni=filtered.filter(m=>m.status==="Alumni").sort(alpha);const unknown=filtered.filter(m=>m.status!=="Current member"&&m.status!=="Alumni"&&!m.role).sort(alpha);host.innerHTML=section("2027–28 Leadership",officers)+section("Current Members",others)+section("Alumni",alumni)+section("Builders — membership status pending",unknown)||'<p class="directory-empty">'+(members.length?'No matching members.':'Member profiles and builder assignments have not been published yet.')+'</p>';};input.addEventListener("input",show);show();const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());}
 const site=document.getElementById("site-bot-members");if(site){const slug=new URLSearchParams(location.search).get("bot");const matched=owners("site",slug);if(matched.length){site.innerHTML=matched.map(memberLink).join(", ");document.getElementById("site-bot-builders").hidden=false;}}
 })();
