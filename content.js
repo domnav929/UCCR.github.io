@@ -12,7 +12,8 @@
   "use strict";
 
   var UCCR = window.UCCR;
-  if (!UCCR || !UCCR.configured) return;
+  var v2=window.UCCR_RELEASE?.databaseV2===true;
+  if (!UCCR || !UCCR.configured) { if(v2)for(const key of ["bots","bot"]){const el=document.querySelector('[data-uccr="'+key+'"]');if(el)el.textContent="Robot data unavailable.";} return; }
   var db = UCCR.client;
 
   var esc = function (s) {
@@ -180,7 +181,8 @@
     var wanted = new URLSearchParams(location.search).get("bot");
     if (!wanted) return;
 
-    db.from("bots").select("*").eq("slug", wanted).limit(1).then(function (res) {
+    (v2?UCCRSiteData.shared(db).then(d=>({data:[...d.botMap.values()].filter(b=>b.slug===wanted),shared:d})):db.from("bots").select("*").eq("is_published",true).eq("slug", wanted).limit(1)).then(function (res) {
+      if(res.error)throw Error(res.error.message);
       var r = res.data && res.data[0];
       if (!r) {
         host.innerHTML =
@@ -198,7 +200,9 @@
         );
       }).join("");
 
-      var storedRecord = window.UCCRRobotRecords && window.UCCRRobotRecords.record(r);
+      var rank=res.shared?.result.rankings.find(b=>b.bot_id===r.id);
+      if(rank){specs=(r.specs||[]).filter(s=>!window.UCCRRobotRecords?.recordSpec({specs:[s]})).map(s=>'<li><span class="spec-key">'+esc(s.key)+'</span><span class="spec-val">'+esc(s.value)+'</span></li>').join("");specs+='<li><span class="spec-key">Record</span><span class="spec-val">'+rank.w+'–'+rank.l+'</span></li>';}
+      var storedRecord = !rank && window.UCCRRobotRecords && window.UCCRRobotRecords.record(r);
       if (storedRecord && !window.UCCRRobotRecords.recordSpec(r)) {
         specs += '<li><span class="spec-key">Record</span><span class="spec-val">' + esc(storedRecord) + '</span></li>';
       }
@@ -216,17 +220,17 @@
         (r.tag ? '<span class="tag">' + esc(r.tag) + "</span>" : "") +
         '<h1 class="display" style="font-size: clamp(2.4rem, 5.4vw, 4rem)">' + esc(r.name) + "</h1>" +
         '<p class="lead">' + esc(r.description) + "</p>" +
+        (rank?'<p><a href="plants-rankings.html#profile/'+encodeURIComponent(r.id)+'">View rankings and fight history</a></p>':'') +
         (specs ? '<ul class="spec-list">' + specs + "</ul>" : "") +
         "</div>" +
-        '<div class="bot-hero-media"><img src="' + esc(img(r.image_path)) +
-        '" alt="' + esc(r.name) + '" /></div></div>' +
+        (r.image_path?'<div class="bot-hero-media"><img src="' + esc(img(r.image_path)) + '" alt="' + esc(r.name) + '" /></div>':'<div class="bot-hero-media directory-placeholder">Photo pending</div>')+'</div>' +
         (gallery
           ? '<div class="bot-gallery"><div class="section-head" style="margin-top:56px">' +
             '<span class="eyebrow">Gallery</span>' +
             '<h2 class="section-title">On the bench and in the box</h2></div>' +
             '<div class="grid grid-2">' + gallery + "</div></div>"
           : "");
-    });
+    }).catch(err=>{host.textContent="Robot profile unavailable. Refresh to retry.";console.warn("[UCCR]",err);});
   }
 
   /* ---------------------------------------------- go */
@@ -234,7 +238,7 @@
   if (slot("news"))      load("news").then(function (r) { render("news", r.slice(0, 1), newsHtml); });
   if (slot("pillars"))   load("gallery").then(function (r) { render("pillars", r.filter(function (x) { return x.slot === "pillar"; }), pillarHtml); });
   if (slot("sponsors"))  load("sponsors").then(function (r) { render("sponsors", r, sponsorHtml); });
-  if (slot("bots"))      load("bots").then(function (r) { if(window.UCCRDirectory) r=r.filter(function(x){return !window.UCCRDirectory.isPlant(x.name);}); render("bots", r, botCardHtml); });
+  if (slot("bots")) { if(v2){const host=slot("bots");host.textContent="Loading robots…";UCCRSiteData.shared(db).then(d=>{const r=[...d.botMap.values()].filter(b=>b.competition_class!=="plants"&&b.roster_status!=="inactive");if(r.length)render("bots",r,botCardHtml);else host.textContent="No published robots listed.";}).catch(()=>{host.textContent="Robot roster unavailable. Refresh to retry.";});}else load("bots").then(function(r){if(window.UCCRDirectory)r=r.filter(x=>!window.UCCRDirectory.isPlant(x.name));render("bots",r,botCardHtml);}); }
   if (slot("timeline"))  load("timeline").then(function (r) { render("timeline", r, timelineHtml); });
   if (slot("resources")) load("resources").then(function (r) { render("resources", r, resourceHtml); });
   renderBotPage();
