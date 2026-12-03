@@ -13,7 +13,8 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 ## 2. Schema and import
 - [x] Draft additive member, builder, leadership, Plants event/match schema and staging import.
 - [ ] Separate profile visibility/roster activity from historical rating inclusion; prevent accidental truncation of history.
-- [ ] Design atomic review/publish/correct workflow with class validation, duplicate protection, stable UUIDs, event order and audit trail.
+- [x] Draft transactional publication/correction RPC, revision checks, audit trail and identity guards.
+- [ ] Execute and verify publication SQL, RLS, concurrent writes, rollback and full event corrections in staging.
 - [ ] Confirm historical brackets including possible forfeits and duplicate names. Baseline: 116 preliminary fights, 45 ranked bots, 26 current as of 2026-12-03, plus three registration-only robots.
 - [ ] Test SQL and rollback against a disposable database with representative legacy content.
 - [ ] Prepare reviewed mapping and import for existing and new bots without replacing existing profiles.
