@@ -8,7 +8,7 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 - [x] Confirm existing site uses shared Supabase client, media bucket and officer allowlist.
 - [ ] Verify actual constraints, grants, function definitions, RLS flags and storage policies (read-only audit).
 - [ ] Compare current main and development branch; resolve upstream changes without overwriting existing features.
-- [ ] Keep Supabase keep-alive workflow unchanged.
+- [x] Verify Supabase keep-alive workflow identical to main.
 
 ## 2. Schema and import
 - [x] Draft additive member, builder, leadership, Plants event/match schema and staging import.
@@ -16,7 +16,8 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 - [x] Draft transactional publication/correction RPC, revision checks, audit trail and identity guards.
 - [ ] Execute and verify publication SQL, RLS, concurrent writes, rollback and full event corrections in staging.
 - [ ] Confirm historical brackets including possible forfeits and duplicate names. Baseline: 116 preliminary fights, 45 ranked bots, 26 current as of 2026-12-03, plus three registration-only robots.
-- [ ] Test SQL and rollback against a disposable database with representative legacy content.
+- [x] Prepare disposable staging instructions and rollback-only SQL smoke checks.
+- [ ] Execute SQL and rollback against a disposable database with representative legacy content.
 - [ ] Prepare reviewed mapping and import for existing and new bots without replacing existing profiles.
 - [ ] Collect missing member consent, membership status, builder/team links and role transition details.
 - [ ] Import approved member profiles and leadership terms; do not publish unconfirmed assignments.
