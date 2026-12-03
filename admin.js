@@ -142,6 +142,10 @@
     }
   ];
 
+  // Explicit staging flag; legacy collections and production behavior remain unchanged.
+  if (window.UCCR_RELEASE?.databaseV2 === true && window.UCCRCompetitionUI) {
+    COLLECTIONS.push({key:"competitions",label:"Competitions",singular:"tournament",desc:"Review and publish internal Plants matches.",custom:true});
+  }
   var state = { collection: COLLECTIONS[0], rows: [], editing: null, draft: {} };
 
   /* ---------------------------------------------------------- helpers */
@@ -249,10 +253,13 @@
     var c = state.collection;
     $("panel-title").textContent = c.label;
     $("panel-desc").textContent = c.desc;
+    $("add-new").hidden = Boolean(c.custom);
+    if(c.custom){state.rows=[];await window.UCCRCompetitionUI.mount($("records"),db);return;}
     $("add-new").textContent = "Add " + c.singular;
     $("records").innerHTML = '<div class="empty">Loading…</div>';
 
     var res = await db.from(c.table).select("*").order("sort_order", { ascending: true });
+    if(state.collection!==c)return;
     if (res.error) {
       $("records").innerHTML = '<div class="notice">' + esc(res.error.message) + "</div>";
       return;
@@ -293,6 +300,7 @@
   }
 
   $("records").addEventListener("click", async function (e) {
+    if(state.collection.custom)return;
     var btn = e.target.closest("[data-act]");
     if (!btn) return;
     var id = btn.closest(".record").dataset.id;

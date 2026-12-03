@@ -419,3 +419,5 @@ select.input { appearance: none; background-image: none; }
   .row-item { grid-template-columns: minmax(0, 1fr) auto; }
   .row-item--media { grid-template-columns: 56px minmax(0, 1fr) auto; }
 }
+
+.competition-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.competition-scroll{overflow-x:auto;margin:16px 0}.competition-scroll table{width:100%;min-width:1050px;border-collapse:collapse}.competition-scroll th,.competition-scroll td{padding:8px;text-align:left;border-bottom:1px solid var(--line)}.competition-scroll input,.competition-scroll select{min-width:90px}.competition-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.competition-admin>div[data-form]{margin-top:20px}

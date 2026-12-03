@@ -37,7 +37,8 @@ Status: development only. Branch `plants-rankings`. Main auto-deploys; do not me
 - [ ] Extend robot collection without duplicating existing editor.
 - [ ] Member and leadership editor with year selection and published status.
 - [ ] Builder association editor with multi-robot / multi-builder support.
-- [ ] Competition creation, manual result entry, CSV/Challonge import preview, explicit duplicate and alias handling.
+- [x] Implement gated tournament editor with draft/manual result entry, review and correction actions; eight request validation tests passed.
+- [ ] Browser and SQL end-to-end test tournament editor; implement CSV/Challonge import preview and alias handling.
 - [ ] Publish reviewed results atomically; correction workflow with history replay and audit.
 - [ ] Protect historical foreign keys; archive/unlist instead of destructive deletes.
 - [ ] Verify existing login, resources, photos, sponsors, timeline and admin allowlist functionality.
