@@ -198,6 +198,11 @@
         );
       }).join("");
 
+      var storedRecord = window.UCCRRobotRecords && window.UCCRRobotRecords.record(r);
+      if (storedRecord && !window.UCCRRobotRecords.recordSpec(r)) {
+        specs += '<li><span class="spec-key">Record</span><span class="spec-val">' + esc(storedRecord) + '</span></li>';
+      }
+
       var gallery = (r.gallery || []).map(function (g) {
         return (
           '<div class="media" style="aspect-ratio: 3 / 2">' +

@@ -35,3 +35,13 @@
 .member-robot a:hover span{color:var(--brand-maroon)}
 
 .member-card-heading h3 a{color:var(--ink);text-decoration:none}.member-card-heading h3 a:hover,.member-card-heading h3 a:focus-visible{color:var(--brand-maroon);text-decoration:underline}.member-directory>.back-link{display:inline-block;margin-bottom:12px}.directory-search[hidden],label[hidden]{display:none!important}
+
+/* Member profiles: place the back link in the heading and keep About close to it. */
+.member-profile .page-head{padding-block:clamp(32px,5vw,60px)}
+.member-profile .member-profile-back{margin-bottom:18px;color:var(--brand-maroon)}
+.member-profile #main>.section{padding-block:clamp(20px,3.5vw,40px) clamp(48px,6vw,76px)}
+.member-profile .member-group{margin:0 0 34px}
+.member-profile .member-group:last-child{margin-bottom:0}
+.member-profile .member-group>.section-title{margin-bottom:14px}
+.member-profile .member-bot-record{margin-top:9px;font-variant-numeric:tabular-nums}
+.member-profile .member-bot-rank{font-size:.9rem;color:var(--ink-3)}
