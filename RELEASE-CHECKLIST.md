@@ -67,3 +67,5 @@ No direct database connector authorization; the supplied exports are enough for 
 - [x] Install baseline schema and draft migrations in isolated UCCR Development project; import 48 bots / 116 matches / 4 events as drafts.
 - [x] Run SQL smoke tests after security hardening.
 - [ ] Confirm API schemas exclude uccr_internal and review production rollout, real HTTP authorization and concurrency.
+
+- [x] Test atomic builder associations, stable member URLs, shared builders, unpublished privacy and nonofficer denial on staging PostgreSQL.
