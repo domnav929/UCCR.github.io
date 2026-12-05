@@ -1,0 +1,26 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const Plants=require("../plants-engine.js"),Lab=require("../plants-rating-lab.js");
+const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,"..","plants-data.js"),"utf8"),sandbox);
+const raw=sandbox.window.UCCR_PLANTS_MATCHES;
+const report=Lab.evaluate(raw,Plants);
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,a+" differs from "+b);
+assert.equal(report.rows.length,116);assert.equal(report.events.length,4);
+assert.deepEqual(report.coverage.map(c=>c.n),[69,34,13]);
+near(report.models.find(m=>m.id==="glicko").brier,0.2525046749909487);
+near(report.models.find(m=>m.id==="glicko").logloss,0.7012333331680216);
+near(report.models.find(m=>m.id==="elo32").brier,0.2471451834599686);
+near(report.models.find(m=>m.id==="glicko-rd100").brier,0.2470106418481884);
+near(report.models.find(m=>m.id==="win-rate").brier,0.24651822367355816);
+near(report.models.find(m=>m.id==="recent-form").brier,0.24644017314602773);
+near(report.models.find(m=>m.id==="coin").allFightAccuracy,.5);
+assert.ok(report.rows.filter(r=>r.event===report.events[0].event).every(r=>Object.values(r.prob).every(p=>p===.5)));
+const cutoff=report.events[2].event,short=Lab.evaluate(raw.filter(r=>r.event!==report.events[3].event),Plants);
+assert.deepEqual(short.rows,report.rows.slice(0,short.rows.length));assert.deepEqual(short.events,report.events.slice(0,3));
+const empty=Lab.evaluate([],Plants);assert.equal(empty.rows.length,0);assert.equal(empty.last,null);assert.ok(empty.models.every(m=>m.brier===null&&m.coverage===null));
+for(const model of report.models){assert.equal(model.correct+model.wrong+model.ties,116);assert.ok(model.brier>=0&&model.brier<=1);}
+const reversed=raw.map(r=>r.event===report.events[3].event?{...r,winner:r.loser,loser:r.winner}:r);
+const changed=Lab.evaluate(reversed,Plants);
+assert.equal(changed.events[3].chosen,report.events[3].chosen);
+const final=report.rows.filter(r=>r.event===report.events[3].event),flipped=changed.rows.filter(r=>r.event===report.events[3].event);
+for(let i=0;i<final.length;i++)for(const id of Object.keys(final[i].prob))near(final[i].prob[id]+flipped[i].prob[id],1);
+console.log("Rating Lab: historical parity, coverage, prefix invariance, outcome reversal, empty data and metric checks passed");

@@ -89,3 +89,5 @@ Development database is connected and SQL smoke tests passed. Production access 
 - [x] Add KOdex-inspired compact leaderboard, profile overview, event cards and independent methodology page. Engine unchanged; visual QA pending.
 
 - [x] Rankings primary navigation opens methodology first; six accessible explanatory SVG figures, continuous reading without section jump links, and primary button contrast fix. Browser visual review pending.
+
+- [x] Prediction research v1: fixed candidate comparison, per-event rolling selection, cold-start coverage and chronology checks. Official standings and matchup unchanged; browser QA and prospective forecast persistence pending.

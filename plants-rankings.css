@@ -55,3 +55,5 @@
 .method-figure figcaption{font-size:13px;line-height:1.5;color:#595959;margin:10px 0 0;padding-top:12px;border-top:1px solid #e4e4e4}
 .method-section{padding-block:34px}
 @media(max-width:600px){.method-figure{padding:9px;margin-block:14px 20px}.method-figure figcaption{font-size:12px}.method-section{padding-block:24px}}
+
+.plants-module .lab-coverage{display:grid;grid-template-columns:minmax(140px,1fr) minmax(80px,2fr) 40px;align-items:center;gap:12px;margin:12px 0;font-size:13px}.plants-module .lab-bar{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}.plants-module .lab-bar>div{height:100%;background:var(--red);border-radius:999px}.plants-module .lab-coverage strong{text-align:right;font-variant-numeric:tabular-nums}
