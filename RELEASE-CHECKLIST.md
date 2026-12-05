@@ -87,3 +87,5 @@ Development database is connected and SQL smoke tests passed. Production access 
 - [x] Group admin robots by weight class, searchable/filterable/sortable lists; merge team sections; gallery organization and draft bulk uploads. 13 pure list tests passed; browser upload/reorder QA pending.
 
 - [x] Add KOdex-inspired compact leaderboard, profile overview, event cards and independent methodology page. Engine unchanged; visual QA pending.
+
+- [x] Rankings primary navigation opens methodology first; six accessible explanatory SVG figures, continuous reading without section jump links, and primary button contrast fix. Browser visual review pending.
