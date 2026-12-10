@@ -27,7 +27,7 @@ const UCCRAdminLists=(()=>{
  }
  const galleryLabel=k=>({hero:"Homepage hero",pillar:"Homepage mission cards",feature:"Other photos"})[k]||(k.startsWith("album:")?k.slice(6):k);
  function galleryGroups(rows){
-  const m=new Map([["hero",[]],["pillar",[]],["feature",[]]]);
+  const m=new Map([["album:Club photos",[]],["hero",[]],["pillar",[]],["feature",[]]]);
   for(const r of rows){const k=r.slot||"feature";if(!m.has(k))m.set(k,[]);m.get(k).push(r)}
   return [...m].map(([key,rows])=>({key,label:galleryLabel(key),rows}));
  }

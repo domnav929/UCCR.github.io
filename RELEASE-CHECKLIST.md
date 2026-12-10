@@ -91,3 +91,6 @@ Development database is connected and SQL smoke tests passed. Production access 
 - [x] Rankings primary navigation opens methodology first; six accessible explanatory SVG figures, continuous reading without section jump links, and primary button contrast fix. Browser visual review pending.
 
 - [x] Prediction research v1: fixed candidate comparison, per-event rolling selection, cold-start coverage and chronology checks. Official standings and matchup unchanged; browser QA and prospective forecast persistence pending.
+
+- [x] Historical collection closed: retain confirmed builder links, leave remaining builders unknown and use placeholders for missing robot photos. No further historical photo or builder collection required. Existing supplied assets still require integration; unreviewed results still require review.
+- [x] Gallery: default Club photos album, optional captions, drag/drop up to 100 images, batch publish, public gallery with lazy thumbnails and lightbox. Existing homepage slots preserved. Staging gallery schema allows named slots and nullable titles; real file upload/browser verification pending.

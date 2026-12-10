@@ -443,3 +443,5 @@ select.input { appearance: none; background-image: none; }
 .gallery-choice span{min-width:0;overflow-wrap:anywhere}.gallery-choice small{display:block;color:var(--ink-3)}
 .gallery-tools{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}.gallery-tools .f{flex:1;min-width:180px}
 @media(max-width:760px){.admin-filters{grid-template-columns:1fr 1fr}.admin-filters .f:first-child{grid-column:1/-1}.editor-bar{flex-wrap:wrap;padding:10px 0}.editor-who{flex-wrap:wrap;justify-content:flex-end;min-width:0}.editor-who strong{overflow-wrap:anywhere}.tabs .tab{padding:9px 10px;font-size:13px}}
+
+.gallery-drop{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;padding:28px 15px;border:2px dashed var(--line);border-radius:12px;background:var(--bg-alt);margin:12px 0}.gallery-drop.dragging{border-color:var(--accent);background:var(--accent-soft)}.gallery-drop>i{font-size:28px;color:var(--accent)}.gallery-drop>span{font-size:13px;color:var(--ink-3)}.gallery-drop .admin-group{margin-top:6px}.gallery-drop .btn--primary{color:#fff}.gallery-tools .btn--primary{color:#fff}

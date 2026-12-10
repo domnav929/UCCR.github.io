@@ -105,7 +105,7 @@
       table: "gallery",
       label: "Galleries",
       singular: "photo",
-      desc: "Manage homepage galleries and named photo albums. Upload multiple photos together, then edit captions and visibility.",
+      desc: "Drop photos into an album, upload in one batch, and publish together. Captions are optional. Homepage images are managed separately.",
       title: "caption",
       sub: "alt",
       image: "image_path",
@@ -117,9 +117,9 @@
           ["feature", "Not in use"]
         ] },
         { name: "image_path", label: "Photo", type: "image", required: true },
-        { name: "title", label: "Card heading", type: "text", hint: "Used by the three cards only, e.g. Teamwork" },
-        { name: "caption", label: "Caption", type: "text" },
-        { name: "alt", label: "Description for screen readers", type: "text" },
+        { name: "title", label: "Card heading (optional)", type: "text", hint: "Used by the homepage mission cards only" },
+        { name: "caption", label: "Caption (optional)", type: "text" },
+        { name: "alt", label: "Description for screen readers (optional)", type: "text" },
         { name: "is_published", label: "Show this on the site", type: "toggle" }
       ]
     },
@@ -170,7 +170,7 @@
     ]});
     COLLECTIONS.push({key:"builders",label:"Builder assignments",singular:"assignment",desc:"Manage links between member and robot IDs.",custom:true});
   }
-  var state = { collection: COLLECTIONS[0], rows: [], editing: null, draft: {}, botFilters:{search:"",classFilter:"all",sort:"name",group:true}, gallery:"hero", extraAlbums:[], uploading:false, loadToken:0 };
+  var state = { collection: COLLECTIONS[0], rows: [], editing: null, draft: {}, botFilters:{search:"",classFilter:"all",sort:"name",group:true}, gallery:"album:Club photos", extraAlbums:[], uploading:false, loadToken:0 };
 
   /* ---------------------------------------------------------- helpers */
 
@@ -297,15 +297,17 @@
       if(f.classFilter!=="all"&&!classes.includes(f.classFilter))f.classFilter="all";
       host.innerHTML='<div class="admin-filters"><label class="f">Search robots<input class="input" data-filter="search" type="search" placeholder="Name, class, tag…" value="'+esc(f.search)+'"></label><label class="f">Weight class<select class="input" data-filter="classFilter">'+options([["all","All classes"],...classes.map(k=>[k,UCCRAdminLists.label(k)])],f.classFilter)+'</select></label><label class="f">Sort<select class="input" data-filter="sort">'+options([["name","Name A–Z"],["name-desc","Name Z–A"],["site","Website order"]],f.sort)+'</select></label><label class="admin-group"><input type="checkbox" data-filter="group"'+(f.group?" checked":"")+'> Group by class</label></div><p class="f-hint" data-list-count></p>';
     }else if(c.key==="gallery"){
-      const groups=galleryOptions();if(!groups.some(g=>g.key===state.gallery))state.gallery="hero";
+      const groups=galleryOptions();if(!groups.some(g=>g.key===state.gallery))state.gallery="album:Club photos";
       refreshGalleryFields();
-      host.innerHTML='<div class="gallery-picker">'+groups.map(g=>'<button type="button" class="gallery-choice'+(g.key===state.gallery?" selected":"")+'" data-gallery="'+esc(g.key)+'" aria-pressed="'+(g.key===state.gallery)+'">'+(g.rows[0]?.image_path?'<img src="'+esc(UCCR.mediaUrl(g.rows[0].image_path))+'" alt="">':'<span class="gallery-empty-thumb"><i class="fa-regular fa-images"></i></span>')+'<span><strong>'+esc(g.label)+'</strong><small>'+g.rows.length+' photo'+(g.rows.length===1?"":"s")+'</small></span></button>').join("")+'</div><div class="gallery-tools"><label class="f">New album name<input class="input" data-album-name placeholder="e.g. Fall competition 2026"></label><button class="btn btn--ghost btn--sm" type="button" data-new-album>Create album</button><input type="file" accept="image/*" multiple data-batch-files hidden><button class="btn btn--primary btn--sm" type="button" data-batch-upload'+(state.gallery==="pillar"?" disabled":"")+'>Upload multiple photos</button></div><p class="f-hint" data-gallery-hint>'+esc(state.gallery==="pillar"?"Mission cards need individual headings and captions. Add them using Add photo.":state.gallery.startsWith("album:")?"Named albums are organized here; they are not automatically displayed on the public site.":"Upload several photos together. New photos are saved as drafts.")+'</p><p role="status" data-upload-status></p>';
+      const selected=groups.find(g=>g.key===state.gallery),drafts=selected.rows.filter(r=>!r.is_published).length,album=state.gallery.startsWith("album:");
+      host.innerHTML='<div class="gallery-picker">'+groups.map(g=>'<button type="button" class="gallery-choice'+(g.key===state.gallery?" selected":"")+'" data-gallery="'+esc(g.key)+'" aria-pressed="'+(g.key===state.gallery)+'">'+(g.rows[0]?.image_path?'<img src="'+esc(UCCR.mediaUrl(g.rows[0].image_path))+'" alt="">':'<span class="gallery-empty-thumb"><i class="fa-regular fa-images" aria-hidden="true"></i></span>')+'<span><strong>'+esc(g.label)+'</strong><small>'+g.rows.length+' photos · '+g.rows.filter(r=>!r.is_published).length+' drafts</small></span></button>').join("")+'</div><div class="gallery-tools"><label class="f">New album name<input class="input" data-album-name placeholder="e.g. Fall competition 2026"></label><button class="btn btn--ghost btn--sm" type="button" data-new-album>Create album</button></div>'+
+        (state.gallery==="pillar"?'<p class="f-hint">Mission cards are individual homepage items. Use Add photo to configure a card.</p>':'<div class="gallery-drop" data-gallery-drop><i class="fa-regular fa-images" aria-hidden="true"></i><strong>Drop photos here</strong><span>or choose up to 100 JPEG, PNG, WebP, GIF or AVIF images</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple data-batch-files hidden><button class="btn btn--primary btn--sm" type="button" data-batch-upload>Choose photos</button><label class="admin-group"><input type="checkbox" data-upload-publish> Publish this batch immediately</label></div><div class="gallery-tools">'+(drafts?'<button class="btn btn--primary btn--sm" type="button" data-publish-album>Publish '+drafts+' draft photo'+(drafts===1?'':'s')+'</button>':'')+(album?'<a href="gallery.html" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">View public gallery</a>':'')+'</div><p class="f-hint">'+(album?'No caption or title required. Drafts are hidden from the gallery page, but uploaded files live in a public media bucket.':'These images are used by the existing homepage or feature placement.')+'</p>')+'<p role="status" aria-live="polite" data-upload-status></p>';
     }
   }
   function handleFilter(e){const k=e.target.dataset.filter;if(!k||state.collection.key!=="bots")return;state.botFilters[k]=k==="group"?e.target.checked:e.target.value;renderRows();}
   $("list-tools").addEventListener("input",handleFilter);
   $("list-tools").addEventListener("change",handleFilter);
-  $("list-tools").addEventListener("click",e=>{
+  $("list-tools").addEventListener("click",async e=>{
     if(state.collection.key!=="gallery"||state.uploading)return;
     const g=e.target.closest("[data-gallery]");if(g){state.gallery=g.dataset.gallery;renderToolbar();renderRows();return}
     if(e.target.closest("[data-new-album]")){
@@ -313,30 +315,64 @@
       return;
     }
     if(e.target.closest("[data-batch-upload]"))$("list-tools").querySelector("[data-batch-files]").click();
+    if(e.target.closest("[data-publish-album]")){
+      const slot=state.gallery;
+      const ids=state.rows.filter(r=>r.slot===slot&&!r.is_published).map(r=>r.id);
+      if(!ids.length)return;
+      if(!await confirmAsk("Publish "+ids.length+" photos?","All selected album drafts will become visible on the site."))return;
+      if(state.collection.key!=="gallery"||state.gallery!==slot||state.uploading)return;
+      state.uploading=true; $("add-new").disabled=true;
+      $("list-tools").querySelectorAll("button,input").forEach(x=>x.disabled=true);
+      let done=0,failed="";
+      try{
+        for(let i=0;i<ids.length;i+=100){
+          const batch=ids.slice(i,i+100);
+          const res=await db.from("gallery").update({is_published:true}).eq("slot",slot).in("id",batch).select("id");
+          if(res.error)throw Error(res.error.message);
+          const actual=new Set((res.data||[]).map(r=>r.id));done+=batch.filter(id=>actual.has(id)).length;
+          if(batch.some(id=>!actual.has(id)))throw Error("Some rows were not confirmed; refresh before retrying.");
+        }
+      }catch(err){failed=err.message||"Publish failed";}
+      finally{state.uploading=false;$("add-new").disabled=false;await loadRows();}
+      toast(done+" photos published."+(failed?" "+failed:""),!!failed);
+    }
   });
-  $("list-tools").addEventListener("change",async e=>{
-    if(!e.target.matches("[data-batch-files]")||state.collection.key!=="gallery"||state.uploading)return;
-    const files=Array.from(e.target.files||[]);if(!files.length)return;
-    const slot=state.gallery;if(slot==="pillar")return;
-    if(files.length>50)return toast("Select at most 50 images per batch.",true);
-    if(files.some(f=>!/^image\//.test(f.type)||/svg/i.test(f.type)))return toast("Choose raster image files (JPEG, PNG, WebP, etc.).",true);
+  async function processGalleryFiles(inputFiles){
+    if(state.collection.key!=="gallery"||state.uploading||state.gallery==="pillar")return;
+    const files=Array.from(inputFiles||[]);
+    if(!files.length)return;
+    if(files.length>100)return toast("Select at most 100 images per batch.",true);
+    if(files.some(f=>!/^image\/(?:jpeg|png|webp|gif|avif)$/i.test(f.type)))return toast("Use JPEG, PNG, WebP, GIF or AVIF image files.",true);
+    if(files.some(f=>f.size>25*1024*1024))return toast("Each selected image must be 25 MB or smaller.",true);
+    const slot=state.gallery,publish=Boolean($("list-tools").querySelector("[data-upload-publish]")?.checked);
     state.uploading=true;$("add-new").disabled=true;
     const controls=$("list-tools").querySelectorAll("button,input");controls.forEach(x=>x.disabled=true);
     const status=$("list-tools").querySelector("[data-upload-status]");let saved=0;const errors=[];
     let order=Math.max(-1,...state.rows.map(r=>Number(r.sort_order)||0))+1;
     try{
       for(const file of files){
-        status.textContent="Uploading "+(saved+errors.length+1)+" of "+files.length+"…";
-        try{const path=await uploadTo(UCCR.MEDIA_BUCKET,"gallery",file);
-          const res=await db.from("gallery").insert({slot,image_path:path,title:null,caption:"",alt:"",is_published:false,sort_order:order++}).select();
+        status.textContent="Uploading "+(saved+errors.length+1)+" of "+files.length+" · "+file.name;
+        try{
+          const path=await uploadTo(UCCR.MEDIA_BUCKET,"gallery",file);
+          const res=await db.from("gallery").insert({slot,image_path:path,title:null,caption:"",alt:"",is_published:publish,sort_order:order++}).select("id");
           if(res.error||!Array.isArray(res.data)||res.data.length!==1)throw Error(res.error?.message||"No confirmed record");
           saved++;
         }catch(err){errors.push(file.name+": "+(err.message||"Upload failed"))}
       }
     }finally{state.uploading=false;$("add-new").disabled=false;await loadRows();}
     const output=$("list-tools").querySelector("[data-upload-status]");
-    if(output)output.textContent=saved+" of "+files.length+" photos saved as drafts."+(errors.length?" Failed: "+errors.join("; "):"");
-    toast(saved+" photos saved"+(errors.length?"; "+errors.length+" failed.":".") ,errors.length>0);
+    if(output)output.textContent=saved+" of "+files.length+" photos "+(publish?"published.":"saved as drafts.")+(errors.length?" Failed: "+errors.join("; "):"");
+    toast(saved+" photos "+(publish?"published":"saved")+(errors.length?"; "+errors.length+" failed.":"."),errors.length>0);
+  }
+  $("list-tools").addEventListener("change",e=>{if(e.target.matches("[data-batch-files]"))processGalleryFiles(e.target.files)});
+  $("list-tools").addEventListener("dragover",e=>{
+    const zone=e.target.closest("[data-gallery-drop]");if(!zone)return;
+    e.preventDefault();if(!state.uploading)zone.classList.add("dragging");
+  });
+  $("list-tools").addEventListener("dragleave",e=>{const zone=e.target.closest("[data-gallery-drop]");if(zone&&!zone.contains(e.relatedTarget))zone.classList.remove("dragging")});
+  $("list-tools").addEventListener("drop",e=>{
+    const zone=e.target.closest("[data-gallery-drop]");if(!zone)return;
+    e.preventDefault();zone.classList.remove("dragging");processGalleryFiles(e.dataTransfer.files);
   });
 
   /* ---------------------------------------------------------- list */
