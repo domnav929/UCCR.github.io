@@ -94,3 +94,9 @@ Development database is connected and SQL smoke tests passed. Production access 
 
 - [x] Historical collection closed: retain confirmed builder links, leave remaining builders unknown and use placeholders for missing robot photos. No further historical photo or builder collection required. Existing supplied assets still require integration; unreviewed results still require review.
 - [x] Gallery: default Club photos album, optional captions, drag/drop up to 100 images, batch publish, public gallery with lazy thumbnails and lightbox. Existing homepage slots preserved. Staging gallery schema allows named slots and nullable titles; real file upload/browser verification pending.
+
+## Handoff checkpoint — Dec 9, 2026
+- [x] Add AGENTS.md, PROJECT-STATUS.md, ARCHITECTURE.md, TOURNAMENT-ROADMAP.md and CODEX-START.md to guide continued development. See dated PROJECT-STATUS.md for superseding decisions and verified staging progress; older unchecked entries may have partial implementation but remain release QA gates.
+- [x] Close historical builder/photo collection (unknowns and placeholders accepted). Three final links stored as unpublished development records; keep consent and import review separate.
+- [ ] Implement and test live tournament lifecycle, registration CSV, round-robin and playoffs, public/operator UI, frozen forecasts and atomic finalization. Run 16-bot mock event before relying on it at a competition.
+- [ ] Actual browser QA, production metadata audit and owner-approved deployment remain outstanding.

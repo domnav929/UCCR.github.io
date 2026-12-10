@@ -1,0 +1,20 @@
+# UCCR development instructions
+
+## Mission
+Build the University of Cincinnati Combat Robotics website into a reliable, self-contained club and competition platform. The next major milestone is a complete mock 16-robot tournament: registration CSV, groups, qualification, single-elimination playoffs, live results, final reviewed Glicko-2 publication. Read PROJECT-STATUS.md, ARCHITECTURE.md, TOURNAMENT-ROADMAP.md, RELEASE-CHECKLIST.md, PREDICTION-RESEARCH.md and supabase/STAGING-PREVIEW.md before changing code. The dated status file supersedes older planning documents when they disagree.
+
+## Hard safety boundaries
+- Repository domnav929/UCCR.github.io; work on plants-rankings or a feature branch based on it. Never merge into main, force-push, deploy production, enable live V2, change DNS, or execute production SQL without explicit repository-owner approval. Main auto-deploys. Verify branch and project before writing.
+- Existing production URL is uccombatrobotics.com. The isolated development Supabase project ref is wbxlizkygiyckmlrjkjh. Only this exact development project or an independently created disposable local database may receive development writes. The legacy production project is NOT a test database.
+- release-config.js must remain databaseV2:false in committed files until an owner-approved release. A local override is described in supabase/STAGING-PREVIEW.md; V2 only accepts local hostnames and the dev project. Do not disable that guard for convenience. Do not use default legacy admin to test writes.
+- Never commit passwords, personal records, service-role keys, secret keys, raw registrations, unconsented profiles, or private photo files. Use the dev publishable key locally and authorized officer login; do not invent credentials. Verify storage and RLS. Draft images in public media storage are not private.
+- Preserve legacy robot UUIDs/slugs, URLs, image paths, galleries, specs, records and existing site features. Archive/unlist rather than delete history. Use additive migrations, review backups and rollback, and maintain explicit publication, revision/conflict checks, audit history and officer-only mutation authorization.
+- Do not treat an implementation, synthetic DOM test, SQL transaction, or unverified screenshot as successful real-browser testing. Report actual commands, outputs, limitations and branch/commit. Never claim background execution or results not obtained.
+
+## Working style
+- Work through the roadmap in coherent milestones; keep going on reversible engineering tasks without repeatedly asking for approval. Ask only for a genuine blocker, product decision with meaningful consequences, credentials/consent, or production authorization. Do not invent historical data.
+- Prefer small testable plain-JS modules and additive PostgreSQL schema changes over a framework rewrite. Follow existing styles, accessibility, responsive layouts, and design conventions. Preserve navigation order; avoid buttons that merely jump farther down the page unless accessibility requires it.
+- Keep official Glicko-2 event-batched ranking parameters (1500, RD350, volatility .06, tau .5), rank score rating - 2*RD, and current/all-time logic unchanged. Research predictors are separate. Do not use builder metadata, archetypes or future outcomes to alter official ratings. Do not claim tuned backtests are future validation.
+- Historical collection is closed: accept unknown builders and missing bot photos; no requests for more old data. Use placeholders and collect verified new data prospectively. Existing supplied assets and review of recorded results still need integration.
+- Gallery must remain a quick bulk dump, with optional titles/captions and batch publishing. Preserve homepage hero/pillar slots. Do not require a per-photo form.
+- For new code, run all tests (see ARCHITECTURE.md); add focused tests and documented real staging/browser checks. For changes touching database/auth, inspect actual schema/permissions first, use rollback tests and test anon/nonofficer/officer access. Update PROJECT-STATUS.md and RELEASE-CHECKLIST.md with dated evidence and next step.
