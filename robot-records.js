@@ -11,8 +11,8 @@ const restoredCovers=[
  ["1795557188944-junkyarddawg-1775243607.jpg","scrap-cat.png"]
 ];
 const restoredCoverPaths=new Map(restoredCovers.flatMap(([stored,file])=>[
- ["bots/"+stored,"images/robot-covers/"+file.replace(/\\.[^.]+$/,"-1280.jpg")],
- ["images/review-robots/"+file,"images/robot-covers/"+file.replace(/\\.[^.]+$/,"-1280.jpg")]
+ ["bots/"+stored,"images/robot-covers/"+file.split(".")[0]+"-1280.jpg"],
+ ["images/review-robots/"+file,"images/robot-covers/"+file.split(".")[0]+"-1280.jpg"]
 ]));
 function coverPath(path){
  if(typeof path!=="string")return path;
