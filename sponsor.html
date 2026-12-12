@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UCCR | Sponsor Us</title>
     <meta name="description" content="Partner with the University of Cincinnati Combat Robotics Club — sponsorship fuels our builds, our travel, and the next generation of engineers." />
-    <meta name="theme-color" content="#b00720" />
+    <meta name="theme-color" content="#871621" />
     <link rel="icon" href="images/uccr.png" />
     <link rel="apple-touch-icon" href="images/uccr.png" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="sponsor.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -24,7 +25,7 @@
       <div class="container">
         <nav class="nav" aria-label="Primary">
           <a class="brand" href="index.html">
-            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <span class="logo-mark"><img src="images/uccr.png" alt="UCCR" width="446" height="274" /></span>
             <span class="brand-text">
               <b>UC Combat Robotics</b>
               <span>University of Cincinnati</span>
@@ -44,19 +45,17 @@
           <div class="nav-menu" id="nav-menu">
             <ul class="nav-links">
               <li><a href="index.html">Home</a></li>
-              <li><a href="index.html#mission">About</a></li>
               <li><a href="pits.html">The Pit</a></li>
-              <li><a href="index.html#contact">Contact</a></li>
               <li><a href="resources-login.html">Resources</a></li>
+              <li><a href="sponsor.html" class="active" aria-current="page">Sponsorship</a></li>
             </ul>
-            <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html" aria-current="page">Sponsor Us</a>
           </div>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="page-head">
+      <section class="page-head brand-circuit">
         <div class="container">
           <span class="eyebrow">Partner with us</span>
           <h1 class="display">Sponsor Us</h1>
@@ -68,12 +67,11 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn--primary" href="mailto:CombatRobotics@ucmail.uc.edu">Start a conversation</a>
-            <a class="btn btn--ghost" href="#partners">See our partners</a>
           </div>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section sponsor-use">
         <div class="container">
           <div class="pitch" data-reveal>
             <div>
@@ -86,7 +84,7 @@
                 has never machined a part or wired a drive system before.
               </p>
             </div>
-            <div class="pitch-media">
+            <div class="pitch-media" data-site-photo="sponsor-pitch">
               <picture>
                 <source media="(max-width: 700px)" srcset="images/ben-800.jpg" />
                 <img src="images/ben-1600.jpg" alt="A UCCR member fabricating robot parts" width="1600" height="1600" loading="lazy" />
@@ -96,7 +94,63 @@
         </div>
       </section>
 
-      <section class="section section--alt">
+      <section class="section section--alt" id="sponsorship-tiers" aria-labelledby="tier-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Sponsorship packages</span>
+            <h2 id="tier-title" class="section-title">Sponsorship tiers</h2>
+            <p class="lead">Compare our four sponsorship levels and find the right way to support UC Combat Robotics.</p>
+          </div>
+          <p class="tier-scroll-hint" id="tier-scroll-hint">Scroll horizontally to compare all four tiers.</p>
+          <div class="tier-scroll" role="region" aria-label="Sponsorship benefit comparison" tabindex="0">
+            <table class="tier-table">
+              <caption class="tier-sr">UCCR sponsorship benefits by tier</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Sponsorship benefits</th>
+                  <th scope="col" class="tier-heading tier-bronze"><span>Bronze</span><strong>$500</strong></th>
+                  <th scope="col" class="tier-heading tier-silver"><span>Silver</span><strong>$1,000</strong></th>
+                  <th scope="col" class="tier-heading tier-gold"><span>Gold</span><strong>$2,500</strong></th>
+                  <th scope="col" class="tier-heading tier-platinum"><span>Platinum</span><strong>$5,000</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tier-group"><th scope="rowgroup" colspan="5">Digital exposure</th></tr>
+                <tr><th scope="row">Company logo on UCCR website</th><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+                <tr><th scope="row">General social media recognition</th><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+                <tr><th scope="row">Dedicated social media sponsor spotlight</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+                <tr><th scope="row">Branding on UCCR livestreams</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+                <tr><th scope="row">Dedicated sponsor feature video</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="tier-group"><th scope="rowgroup" colspan="5">Physical branding</th></tr>
+                <tr><th scope="row">Company logo on team jerseys</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td class="tier-detail">Sleeve</td><td class="tier-detail">Back</td><td class="tier-detail">Large / Premier</td></tr>
+                <tr><th scope="row">Company logo on 12 lb robots</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td class="tier-detail">Premier</td></tr>
+                <tr><th scope="row">Company logo on 3 lb robots</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td class="tier-detail">Premier</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="tier-group"><th scope="rowgroup" colspan="5">Recruitment &amp; engagement</th></tr>
+                <tr><th scope="row">Invitations to UCCR events</th><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+                <tr><th scope="row">Meet the Team &amp; Recruitment Event</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+                <tr><th scope="row">Access to opt-in member résumé book</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="tier-group"><th scope="rowgroup" colspan="5">Sponsor appreciation</th></tr>
+                <tr><th scope="row">Handwritten thank-you letter</th><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+                <tr><th scope="row">Signed UCCR team photo</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+                <tr><th scope="row">Personalized UCCR jersey</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+                <tr><th scope="row">Signed competition-used robot component</th><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-dash" aria-hidden="true">—</span><span class="tier-sr">Not included</span></td><td><span class="tier-check" aria-hidden="true">✓</span><span class="tier-sr">Included</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tier-legend"><span class="tier-check" aria-hidden="true">✓</span> Included <span class="tier-dash" aria-hidden="true">—</span> Not included</p>
+          <div class="tier-contact">
+            <a class="btn btn--primary" href="mailto:CombatRobotics@ucmail.uc.edu?subject=UCCR%20Sponsorship%20Inquiry">Email about sponsorship</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt sponsor-impact">
         <div class="container">
           <div class="section-head" data-reveal>
             <span class="eyebrow">What your support does</span>
@@ -131,7 +185,7 @@
         </div>
       </section>
 
-      <section class="section section--dark" id="partners">
+      <section class="section section--dark sponsor-section" id="partners">
         <div class="container">
           <div class="sponsor-layout" data-reveal>
             <div>
@@ -145,26 +199,11 @@
             </div>
 
             <div class="sponsor-logos" data-uccr="sponsors">
-              <div class="sponsor-tile"><img src="images/sponsors/exair.png" alt="EXAIR" loading="lazy" /></div>
-              <div class="sponsor-tile"><img src="images/sponsors/cadenas.png" alt="CADENAS PARTsolutions" loading="lazy" /></div>
-              <div class="sponsor-tile"><img src="images/sponsors/3dfindit.png" alt="3Dfindit" loading="lazy" /></div>
-              <div class="sponsor-tile"><img src="images/sponsors/sensory.png" alt="Sensory Robotics" loading="lazy" /></div>
+              <a class="sponsor-tile" href="https://www.exair.com/home" target="_blank" rel="noopener"><img src="images/sponsors/exair.png" alt="" loading="lazy" /><span class="sponsor-name">EXAIR</span></a>
+              <a class="sponsor-tile" href="https://partsolutions.com/" target="_blank" rel="noopener"><img src="images/sponsors/cadenas.png" alt="" loading="lazy" /><span class="sponsor-name">CADENAS PARTsolutions</span></a>
+              <a class="sponsor-tile" href="https://www.3dfindit.com/en/" target="_blank" rel="noopener"><img src="images/sponsors/3dfindit.png" alt="" loading="lazy" /><span class="sponsor-name">3Dfindit</span></a>
+              <a class="sponsor-tile" href="https://www.sensoryrobotics.com/" target="_blank" rel="noopener"><img src="images/sponsors/sensory.png" alt="" loading="lazy" /><span class="sponsor-name">Sensory Robotics</span></a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--tight">
-        <div class="container">
-          <div class="cta-band" data-reveal>
-            <div>
-              <h2>Ready to talk sponsorship?</h2>
-              <p>
-                Tell us a little about your company and we will send over our
-                sponsorship package and current needs.
-              </p>
-            </div>
-            <a class="btn btn--light" href="mailto:CombatRobotics@ucmail.uc.edu">Email the team</a>
           </div>
         </div>
       </section>
@@ -178,16 +217,19 @@
 
           <div class="people-grid" data-reveal>
             <div class="person">
-              <div class="person-name">Caria Thacker</div>
+              <div class="person-name">Ethan Lewis</div>
               <div class="person-role">Club President</div>
+              <a class="officer-contact" href="mailto:lewis2eb@mail.uc.edu">lewis2eb@mail.uc.edu</a>
             </div>
             <div class="person">
               <div class="person-name">Benjamin Haas</div>
               <div class="person-role">Treasurer</div>
+              <a class="officer-contact" href="mailto:haasbi@mail.uc.edu">haasbi@mail.uc.edu</a>
             </div>
             <div class="person">
               <div class="person-name">Janet Dong</div>
               <div class="person-role">Club Advisor</div>
+              <a class="officer-contact" href="mailto:dongjg@ucmail.uc.edu">dongjg@ucmail.uc.edu</a>
             </div>
           </div>
 
@@ -218,9 +260,7 @@
               </a>
             </div>
 
-            <div class="contact-photo">
-              <img src="images/workshop-800.jpg" alt="A UCCR member working on a robot" width="800" height="1066" loading="lazy" />
-            </div>
+
           </div>
         </div>
       </section>
@@ -262,8 +302,8 @@
             <h4>Connect</h4>
             <ul>
               <li><a href="mailto:CombatRobotics@ucmail.uc.edu">CombatRobotics@ucmail.uc.edu</a></li>
-              <li><a href="index.html#contact">Contact the team</a></li>
-              <li><a href="resources-login.html">Member resources</a></li>
+              <li><a href="index.html#contact">Contact the Team</a></li>
+              <li><a href="resources-login.html">Member Resources</a></li>
             </ul>
           </div>
         </div>
@@ -277,7 +317,9 @@
 
     <script src="site.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="release-config.js"></script>
     <script src="supabase-client.js"></script>
+    <script src="site-photo-frame.js" defer></script>
     <script src="content.js" defer></script>
   </body>
 </html>

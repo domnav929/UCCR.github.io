@@ -1,36 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap');
 /* =========================================================
    UCCR — Design system
    Tokens, typography, layout primitives, nav, footer.
    ========================================================= */
 
-@font-face {
-  font-family: 'Nidus Sans';
-  src: local('Nidus Sans'), local('NidusSans'),
-       url('nidsans-webfont.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* Orbitron and Manrope are loaded via Google Fonts. Neulis Sans requires a verified web license before deployment. */
 
 :root {
   /* Surfaces */
   --bg:        #ffffff;
-  --bg-alt:    #f4f4f6;
-  --bg-dark:   #0d0e11;
-  --bg-dark-2: #16181c;
+  --bg-alt:    #f5f5f5;
+  --bg-dark:   #000000;
+  --bg-dark-2: #212121;
 
   /* Ink */
-  --ink:    #101215;
-  --ink-2:  #474b52;
-  --ink-3:  #767b83;
+  --ink:    #212121;
+  --ink-2:  #454545;
+  --ink-3:  #696969;
   --on-dark:    #ffffff;
   --on-dark-2:  #b6bac1;
 
   /* Accent — sampled from the UCCR mark */
-  --accent:       #b00720;
-  --accent-hover: #8a0519;
-  --accent-soft:  #fdf1f3;
-  --accent-line:  #f2d3d8;
+  --accent:       #871621;
+  --accent-hover: #690f19;
+  --accent-soft:  #fff1f2;
+  --accent-line:  #e9c4c8;
 
   /* Lines & shadows */
   --line:       #e4e5e9;
@@ -43,13 +37,17 @@
   --r-sm: 10px;
   --r:    16px;
   --r-lg: 22px;
-  --maxw: 1180px;
+  --maxw: clamp(1180px, 76vw, 1720px);
   --gutter: clamp(20px, 5vw, 56px);
   --section-y: clamp(64px, 9vw, 128px);
+  --site-photo-landscape: 4 / 3;
+  --robot-cover-ratio: 3 / 2;
+  --site-photo-news-desktop: 4 / 5;
+  --site-photo-news-mobile: 3 / 2;
 
   /* Type */
-  --font-display: 'Nidus Sans', 'Arial Narrow', system-ui, sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Orbitron', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Neulis Sans', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -100,6 +98,20 @@ button, input, select, textarea { font: inherit; }
   max-width: var(--maxw);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+img[data-site-framed] {
+  object-position: var(--site-photo-x) var(--site-photo-y);
+  transform-origin: var(--site-photo-x) var(--site-photo-y);
+  scale: var(--site-photo-zoom);
+}
+
+@media (max-width: 900px) {
+  [data-site-photo="home-news"] > img[data-site-framed] {
+    object-position: var(--site-photo-x-mobile) var(--site-photo-y-mobile);
+    transform-origin: var(--site-photo-x-mobile) var(--site-photo-y-mobile);
+    scale: var(--site-photo-zoom-mobile);
+  }
 }
 
 .container--wide { max-width: 1360px; }
@@ -324,6 +336,16 @@ p:last-child { margin-bottom: 0; }
 }
 
 .brand img { height: 34px; width: auto; }
+
+.logo-mark { display: inline-block; }
+.logo-mark img {
+  display: block;
+  /* Cut out the R's opening using coordinates relative to the source logo. */
+  clip-path: polygon(evenodd,
+    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    78.7% 22.6%, 86.5% 22.6%, 84.3% 30%, 76.5% 30%, 78.7% 22.6%
+  );
+}
 
 .brand-text {
   display: flex;
@@ -745,3 +767,45 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 340px) {
   .sponsor-logos { grid-template-columns: 1fr; }
 }
+
+/* 2026–27 UCCR brand system */
+:root{--brand-black:#000000;--brand-charcoal:#212121;--brand-gray:#696969;--brand-maroon:#871621;--brand-red:#E00122;--brand-white:#FFFFFF;}
+body{font-weight:600;}
+.display,.section-title{font-weight:900;letter-spacing:.005em;overflow-wrap:anywhere;}
+.brand-text b{font-weight:800;}
+.brand-circuit{position:relative;isolation:isolate;overflow:hidden;}
+.brand-circuit:after{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:min(50%,520px);height:100%;opacity:.12;pointer-events:none;background:no-repeat right bottom/contain url("images/brand-circuit.png");}
+.brand-outline{-webkit-text-stroke:1.5px var(--brand-maroon);color:transparent;}
+@media(max-width:1100px){.nav-links{gap:clamp(8px,1.2vw,18px)}}
+
+/* Media review: maintain the original page rhythm, with stronger visual contrast. */
+.site-footer{background:#000;color:#d4d4d4}
+.site-footer .footer-col h4,.site-footer .footer-col a:hover{color:#fff}
+.footer-brand img{height:auto;width:min(215px,100%);max-height:110px;object-fit:contain;object-position:left center;background:none;border-radius:0;padding:0}
+.brand img{height:52px;max-width:120px;object-fit:contain}
+.brand-text{letter-spacing:.08em}
+.btn--light{--btn-fg:#212121;--btn-bd:#696969;--btn-bg:transparent}
+.btn--light:hover{--btn-bg:#212121;--btn-fg:#fff;--btn-bd:#212121}
+.section--dark .btn--light,.cta-band .btn--light,.site-footer .btn--light{--btn-fg:#fff;--btn-bd:rgba(255,255,255,.7);--btn-bg:transparent}
+.section--dark .btn--light:hover,.cta-band .btn--light:hover,.site-footer .btn--light:hover{--btn-bg:#fff;--btn-fg:#212121;--btn-bd:#fff}
+.sponsor-section{background:#212121;color:#fff}
+.sponsor-section .sponsor-tile{background:#fff;border-color:#e5e5e5;min-height:148px;padding:18px;grid-template-rows:minmax(72px,1fr) auto;gap:8px}
+.sponsor-section .sponsor-tile img{width:100%;max-width:235px;max-height:98px;height:98px;object-fit:contain}
+.sponsor-section .sponsor-tile .sponsor-name{font-size:.8rem;color:#212121;text-align:center}
+.sponsor-section .sponsor-tile[data-logo-theme="dark"]{background:#363636;border-color:#555}
+.sponsor-section .sponsor-tile[data-logo-theme="dark"] .sponsor-name{color:#fff}
+.officer-contact{display:inline-block;font-size:.85rem;margin-top:9px;color:var(--accent);font-weight:700}
+.contact-layout{grid-template-columns:1fr}
+.contact-list{max-width:none}
+@media(max-width:640px){.brand img{height:44px;max-width:96px}.footer-brand img{width:185px}.sponsor-section .sponsor-tile{min-height:120px}.sponsor-section .sponsor-tile img{max-height:80px}}
+
+/* Sponsor art supplied for dark display. */
+.sponsor-section .sponsor-tile,.sponsor-section .sponsor-tile[data-logo-theme="dark"]{background:#000;border-color:#454545}.sponsor-section .sponsor-tile .sponsor-name,.sponsor-section .sponsor-tile[data-logo-theme="dark"] .sponsor-name{color:#fff}.sponsor-section .sponsor-tile:hover{border-color:#aaa}
+
+/* Navigation and sponsor polish. Keep anchors accessible, without link underlines on logo cards. */
+.sponsor-section a.sponsor-tile,.sponsor-section a.sponsor-tile:hover,.sponsor-section a.sponsor-tile:visited,.sponsor-section .sponsor-tile .sponsor-name{text-decoration:none;color:#fff}
+.sponsor-section a.sponsor-tile:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.sponsor-section .sponsor-tile{grid-template-rows:minmax(100px,1fr) auto;align-items:center}
+.sponsor-section .sponsor-name{line-height:1.35;overflow-wrap:anywhere}
+.officer-contact{overflow-wrap:anywhere}
+@media(min-width:941px){.nav-links{gap:2px}.nav-links a{padding-inline:clamp(7px,1vw,14px)}}

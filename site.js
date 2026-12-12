@@ -2,6 +2,13 @@
 (function () {
   "use strict";
 
+  if (typeof stageOK !== "undefined" && stageOK && window.UCCR_RELEASE.reviewHistory === true) {
+    const review = document.createElement("p");
+    review.className = "container";
+    review.textContent = "Development review · Historical results are preliminary";
+    document.querySelector("main")?.prepend(review);
+  }
+
   /* ---------- Mobile navigation ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var menu = document.getElementById("nav-menu");

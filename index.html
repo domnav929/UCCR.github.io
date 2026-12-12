@@ -8,7 +8,7 @@
       name="description"
       content="The University of Cincinnati Combat Robotics Club — student engineers designing, building, and fighting competition robots at the highest level."
     />
-    <meta name="theme-color" content="#b00720" />
+    <meta name="theme-color" content="#871621" />
     <link rel="icon" href="images/uccr.png" />
     <link rel="apple-touch-icon" href="images/uccr.png" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -27,7 +27,7 @@
       <div class="container">
         <nav class="nav" aria-label="Primary">
           <a class="brand" href="index.html">
-            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <span class="logo-mark"><img src="images/uccr.png" alt="UCCR" width="446" height="274" /></span>
             <span class="brand-text">
               <b>UC Combat Robotics</b>
               <span>University of Cincinnati</span>
@@ -47,12 +47,10 @@
           <div class="nav-menu" id="nav-menu">
             <ul class="nav-links">
               <li><a href="#top" class="active" aria-current="page">Home</a></li>
-              <li><a href="#mission">About</a></li>
               <li><a href="pits.html">The Pit</a></li>
-              <li><a href="#contact">Contact</a></li>
               <li><a href="resources-login.html">Resources</a></li>
+              <li><a href="sponsor.html">Sponsorship</a></li>
             </ul>
-            <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html">Sponsor Us</a>
           </div>
         </nav>
       </div>
@@ -73,8 +71,8 @@
               real machines and the people behind them.
             </p>
             <div class="hero-actions">
-              <a class="btn btn--primary" href="#mission">Our Mission</a>
-              <a class="btn btn--ghost" href="pits.html">Meet the Bots</a>
+              <a class="btn btn--primary" href="pits.html">Meet the Bots</a>
+              <a class="btn btn--ghost" href="sponsor.html#sponsorship-tiers">Sponsor tiers</a>
             </div>
           </div>
 
@@ -142,7 +140,7 @@
         <div class="container">
           <div class="stats-grid">
             <div class="stat">
-              <div class="stat-value">2025</div>
+              <div class="stat-value stat-value--years">2025 &amp; 2026</div>
               <div class="stat-label">NHRL Worlds competitor</div>
             </div>
             <div class="stat">
@@ -164,8 +162,8 @@
       <!-- ============ NEWS ============ -->
       <section class="section section--alt" id="news">
         <div class="container">
-          <div class="news" data-reveal data-uccr="news">
-            <div class="news-media">
+          <div class="news" data-reveal>
+            <div class="news-media" data-site-photo="home-news">
               <picture>
                 <source media="(max-width: 700px)" srcset="images/workshop-800.jpg" />
                 <img
@@ -179,13 +177,10 @@
             </div>
 
             <div class="news-copy">
-              <span class="news-badge">Latest news</span>
-              <h2>A new home for UCCR</h2>
+              <span class="news-badge">Competition update</span>
+              <h2>Inside our competition season</h2>
               <p class="lead">
-                Welcome to the all-new UCCR website — the hub for everything
-                University of Cincinnati Combat Robotics. A few corners are still
-                under construction while we move things in. Welcome to the future
-                of UCCR.
+                From our internal Plants tournaments to regional and national competitions, students build, test and refine their robots in the arena. See what our builders have been working on.
               </p>
 
               <div class="news-links">
@@ -219,35 +214,26 @@
 
           <div class="grid grid-3" data-reveal data-uccr="pillars">
             <article class="pillar">
-              <div class="pillar-media">
-                <img src="images/team-800.jpg" alt="The UCCR team together with their robots" width="800" height="533" loading="lazy" />
-                <h3>Teamwork</h3>
-              </div>
+              <h3 class="pillar-heading">Teamwork</h3><div class="pillar-media" data-site-photo="pillar-teamwork">
+                <img src="images/team-800.jpg" alt="The UCCR team together with their robots" width="800" height="533" loading="lazy" /></div>
               <div class="pillar-body">
-                Teach, learn, and work toward a common goal — nobody builds a
-                winning bot alone.
+                Work across experience levels and majors, share design and manufacturing knowledge, and help one another troubleshoot and improve every build.
               </div>
             </article>
 
             <article class="pillar">
-              <div class="pillar-media">
-                <img src="images/ben-800.jpg" alt="A member fabricating robot parts in the shop" width="800" height="800" loading="lazy" />
-                <h3>Education</h3>
-              </div>
+              <h3 class="pillar-heading">Education</h3><div class="pillar-media" data-site-photo="pillar-education">
+                <img src="images/ben-800.jpg" alt="A member fabricating robot parts in the shop" width="800" height="800" loading="lazy" /></div>
               <div class="pillar-body">
-                Hands-on design, machining, and electronics for anyone willing to
-                learn, regardless of background.
+                Develop hands-on skills in CAD, fabrication, electronics, and testing. Experienced members mentor new builders from their first concept through their first competition.
               </div>
             </article>
 
             <article class="pillar">
-              <div class="pillar-media">
-                <img src="images/winning-800.jpg" alt="UCCR members accepting a competition prize" width="800" height="981" loading="lazy" />
-                <h3>Competition</h3>
-              </div>
+              <h3 class="pillar-heading">Competition</h3><div class="pillar-media" data-site-photo="pillar-competition">
+                <img src="images/winning-800.jpg" alt="UCCR members accepting a competition prize" width="800" height="981" loading="lazy" /></div>
               <div class="pillar-body">
-                Compete at the highest levels of combat robotics and show what
-                Cincinnati engineering can do.
+                Put designs to the test in internal, regional, and national competitions, learn from each match, and represent Cincinnati engineering with good sportsmanship.
               </div>
             </article>
           </div>
@@ -255,7 +241,7 @@
       </section>
 
       <!-- ============ SPONSORS ============ -->
-      <section class="section section--dark" id="sponsors">
+      <section class="section section--dark sponsor-section" id="sponsors">
         <div class="container">
           <div class="sponsor-layout" data-reveal>
             <div>
@@ -268,15 +254,14 @@
               </p>
               <div class="hero-actions">
                 <a class="btn btn--primary" href="sponsor.html">Sponsorship packages</a>
-                <a class="btn btn--light" href="#contact">Get in touch</a>
               </div>
             </div>
 
             <div class="sponsor-logos" data-uccr="sponsors">
-              <div class="sponsor-tile"><img src="images/sponsors/exair.png" alt="EXAIR" loading="lazy" /></div>
-              <div class="sponsor-tile"><img src="images/sponsors/cadenas.png" alt="CADENAS PARTsolutions" loading="lazy" /></div>
-              <div class="sponsor-tile"><img src="images/sponsors/3dfindit.png" alt="3Dfindit" loading="lazy" /></div>
-              <div class="sponsor-tile"><img src="images/sponsors/sensory.png" alt="Sensory Robotics" loading="lazy" /></div>
+              <a class="sponsor-tile" href="https://www.exair.com/home" target="_blank" rel="noopener"><img src="images/sponsors/exair.png" alt="" loading="lazy" /><span class="sponsor-name">EXAIR</span></a>
+              <a class="sponsor-tile" href="https://partsolutions.com/" target="_blank" rel="noopener"><img src="images/sponsors/cadenas.png" alt="" loading="lazy" /><span class="sponsor-name">CADENAS PARTsolutions</span></a>
+              <a class="sponsor-tile" href="https://www.3dfindit.com/en/" target="_blank" rel="noopener"><img src="images/sponsors/3dfindit.png" alt="" loading="lazy" /><span class="sponsor-name">3Dfindit</span></a>
+              <a class="sponsor-tile" href="https://www.sensoryrobotics.com/" target="_blank" rel="noopener"><img src="images/sponsors/sensory.png" alt="" loading="lazy" /><span class="sponsor-name">Sensory Robotics</span></a>
             </div>
           </div>
         </div>
@@ -296,16 +281,19 @@
 
           <div class="people-grid" data-reveal>
             <div class="person">
-              <div class="person-name">Caria Thacker</div>
+              <div class="person-name">Ethan Lewis</div>
               <div class="person-role">Club President</div>
+              <a class="officer-contact" href="mailto:lewis2eb@mail.uc.edu">lewis2eb@mail.uc.edu</a>
             </div>
             <div class="person">
               <div class="person-name">Benjamin Haas</div>
               <div class="person-role">Treasurer</div>
+              <a class="officer-contact" href="mailto:haasbi@mail.uc.edu">haasbi@mail.uc.edu</a>
             </div>
             <div class="person">
               <div class="person-name">Janet Dong</div>
               <div class="person-role">Club Advisor</div>
+              <a class="officer-contact" href="mailto:dongjg@ucmail.uc.edu">dongjg@ucmail.uc.edu</a>
             </div>
           </div>
 
@@ -336,9 +324,7 @@
               </a>
             </div>
 
-            <div class="contact-photo">
-              <img src="images/thecat-800.jpg" alt="A UCCR robot on the workbench" width="800" height="800" loading="lazy" />
-            </div>
+
           </div>
         </div>
       </section>
@@ -372,6 +358,7 @@
               <li><a href="index.html">Home</a></li>
               <li><a href="index.html#mission">About</a></li>
               <li><a href="pits.html">The Pit</a></li>
+              <li><a href="gallery.html">Photo Gallery</a></li>
               <li><a href="sponsor.html">Sponsor Us</a></li>
             </ul>
           </div>
@@ -380,8 +367,8 @@
             <h4>Connect</h4>
             <ul>
               <li><a href="mailto:CombatRobotics@ucmail.uc.edu">CombatRobotics@ucmail.uc.edu</a></li>
-              <li><a href="index.html#contact">Contact the team</a></li>
-              <li><a href="resources-login.html">Member resources</a></li>
+              <li><a href="index.html#contact">Contact the Team</a></li>
+              <li><a href="resources-login.html">Member Resources</a></li>
             </ul>
           </div>
         </div>
@@ -395,7 +382,9 @@
 
     <script src="site.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js"></script>
-    <script src="content.js" defer></script>
-  </body>
+    <script src="release-config.js"></script>
+<script src="supabase-client.js"></script>
+  <script src="site-photo-frame.js" defer></script>
+  <script src="content.js" defer></script>
+</body>
 </html>

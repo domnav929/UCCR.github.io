@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UCCR | The Pit</title>
     <meta name="description" content="A robot from the University of Cincinnati Combat Robotics Club pit." />
-    <meta name="theme-color" content="#b00720" />
+    <meta name="theme-color" content="#871621" />
     <link rel="icon" href="images/uccr.png" />
     <link rel="apple-touch-icon" href="images/uccr.png" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -15,7 +15,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-  </head>
+  <link rel="stylesheet" href="directory.css" />
+</head>
 
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -24,7 +25,7 @@
       <div class="container">
         <nav class="nav" aria-label="Primary">
           <a class="brand" href="index.html">
-            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <span class="logo-mark"><img src="images/uccr.png" alt="UCCR" width="446" height="274" /></span>
             <span class="brand-text">
               <b>UC Combat Robotics</b>
               <span>University of Cincinnati</span>
@@ -44,12 +45,10 @@
           <div class="nav-menu" id="nav-menu">
             <ul class="nav-links">
               <li><a href="index.html">Home</a></li>
-              <li><a href="index.html#mission">About</a></li>
               <li><a href="pits.html" class="active" aria-current="page">The Pit</a></li>
-              <li><a href="index.html#contact">Contact</a></li>
               <li><a href="resources-login.html">Resources</a></li>
+              <li><a href="sponsor.html">Sponsorship</a></li>
             </ul>
-            <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html">Sponsor Us</a>
           </div>
         </nav>
       </div>
@@ -83,7 +82,7 @@
           </div>
         </div>
       </section>
-    </main>
+    <section class="section" id="site-bot-builders" hidden><div class="container"><h2 class="section-title">Builders</h2><div id="site-bot-members"></div></div></section></main>
 
     <footer class="site-footer">
       <div class="container">
@@ -121,8 +120,8 @@
             <h4>Connect</h4>
             <ul>
               <li><a href="mailto:CombatRobotics@ucmail.uc.edu">CombatRobotics@ucmail.uc.edu</a></li>
-              <li><a href="index.html#contact">Contact the team</a></li>
-              <li><a href="resources-login.html">Member resources</a></li>
+              <li><a href="index.html#contact">Contact the Team</a></li>
+              <li><a href="resources-login.html">Member Resources</a></li>
             </ul>
           </div>
         </div>
@@ -136,7 +135,10 @@
 
     <script src="site.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js"></script>
-    <script src="content.js" defer></script>
-  </body>
+    <script src="release-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="site-photo-frame.js" defer></script>
+<script src="robot-records.js" defer></script>
+<script src="content.js" defer></script>
+</body>
 </html>

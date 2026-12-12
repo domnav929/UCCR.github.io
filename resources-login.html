@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UCCR | Member Login</title>
     <meta name="description" content="Sign in with your UC email to reach internal UCCR guides, documentation, and team resources." />
-    <meta name="theme-color" content="#b00720" />
+    <meta name="theme-color" content="#871621" />
     <link rel="icon" href="images/uccr.png" />
     <link rel="apple-touch-icon" href="images/uccr.png" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -24,7 +24,7 @@
       <div class="container">
         <nav class="nav" aria-label="Primary">
           <a class="brand" href="index.html">
-            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <span class="logo-mark"><img src="images/uccr.png" alt="UCCR" width="446" height="274" /></span>
             <span class="brand-text">
               <b>UC Combat Robotics</b>
               <span>University of Cincinnati</span>
@@ -44,12 +44,10 @@
           <div class="nav-menu" id="nav-menu">
             <ul class="nav-links">
               <li><a href="index.html">Home</a></li>
-              <li><a href="index.html#mission">About</a></li>
               <li><a href="pits.html">The Pit</a></li>
-              <li><a href="index.html#contact">Contact</a></li>
               <li><a href="resources-login.html" class="active" aria-current="page">Resources</a></li>
+              <li><a href="sponsor.html">Sponsorship</a></li>
             </ul>
-            <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html">Sponsor Us</a>
           </div>
         </nav>
       </div>
@@ -145,8 +143,8 @@
             <h4>Connect</h4>
             <ul>
               <li><a href="mailto:CombatRobotics@ucmail.uc.edu">CombatRobotics@ucmail.uc.edu</a></li>
-              <li><a href="index.html#contact">Contact the team</a></li>
-              <li><a href="resources-login.html">Member resources</a></li>
+              <li><a href="index.html#contact">Contact the Team</a></li>
+              <li><a href="resources-login.html">Member Resources</a></li>
             </ul>
           </div>
         </div>
@@ -160,7 +158,8 @@
 
     <script src="site.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js"></script>
+    <script src="release-config.js"></script>
+<script src="supabase-client.js"></script>
     <script>
       const supabaseClient = window.uccrSupabase;
       const message = document.getElementById("auth-message");

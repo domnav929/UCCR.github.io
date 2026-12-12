@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UCCR | The Pit</title>
     <meta name="description" content="Bot highlights, build notes, and past updates from inside the UC Combat Robotics pit." />
-    <meta name="theme-color" content="#b00720" />
+    <meta name="theme-color" content="#871621" />
     <link rel="icon" href="images/uccr.png" />
     <link rel="apple-touch-icon" href="images/uccr.png" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -15,7 +15,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-  </head>
+  <link rel="stylesheet" href="directory.css" />
+</head>
 
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -24,7 +25,7 @@
       <div class="container">
         <nav class="nav" aria-label="Primary">
           <a class="brand" href="index.html">
-            <img src="images/uccr.png" alt="UCCR" width="446" height="274" />
+            <span class="logo-mark"><img src="images/uccr.png" alt="UCCR" width="446" height="274" /></span>
             <span class="brand-text">
               <b>UC Combat Robotics</b>
               <span>University of Cincinnati</span>
@@ -44,19 +45,17 @@
           <div class="nav-menu" id="nav-menu">
             <ul class="nav-links">
               <li><a href="index.html">Home</a></li>
-              <li><a href="index.html#mission">About</a></li>
               <li><a href="pits.html" class="active" aria-current="page">The Pit</a></li>
-              <li><a href="index.html#contact">Contact</a></li>
               <li><a href="resources-login.html">Resources</a></li>
+              <li><a href="sponsor.html">Sponsorship</a></li>
             </ul>
-            <a class="btn btn--primary btn--sm nav-cta" href="sponsor.html">Sponsor Us</a>
           </div>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="page-head">
+      <section class="page-head brand-circuit">
         <div class="container">
           <span class="eyebrow">Inside the shop</span>
           <h1 class="display">The Pit</h1>
@@ -67,15 +66,10 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section section--tight">
         <div class="container">
           <div class="section-head" data-reveal>
-            <span class="eyebrow">Bot highlights</span>
-            <h2 class="section-title">The roster</h2>
-            <p class="lead">
-              Every machine here was designed, machined, and driven by students.
-              Pick one to see how it was built.
-            </p>
+            <h2 class="pit-section-title">Featured machines</h2>
           </div>
 
           <div class="bot-grid" data-reveal data-uccr="bots">
@@ -109,7 +103,7 @@
           <div class="pitch" data-reveal>
             <div>
               <span class="eyebrow">Archive</span>
-              <h2 class="section-title">Recent updates</h2>
+              <h2 class="pit-section-title">Recent updates</h2>
               <div class="timeline" style="margin-top: 30px" data-uccr="timeline">
                 <div class="timeline-item">
                   <div class="timeline-date">Spring Pro Tour</div>
@@ -187,8 +181,8 @@
             <h4>Connect</h4>
             <ul>
               <li><a href="mailto:CombatRobotics@ucmail.uc.edu">CombatRobotics@ucmail.uc.edu</a></li>
-              <li><a href="index.html#contact">Contact the team</a></li>
-              <li><a href="resources-login.html">Member resources</a></li>
+              <li><a href="index.html#contact">Contact the Team</a></li>
+              <li><a href="resources-login.html">Member Resources</a></li>
             </ul>
           </div>
         </div>
@@ -202,7 +196,10 @@
 
     <script src="site.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js"></script>
-    <script src="content.js" defer></script>
-  </body>
+    <script src="release-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="site-photo-frame.js" defer></script>
+<script src="robot-records.js" defer></script>
+<script src="content.js" defer></script>
+</body>
 </html>
