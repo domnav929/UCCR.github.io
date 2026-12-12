@@ -25,7 +25,7 @@ const UCCRResources=(()=>{
    const r=await db.auth.getUser();const user=r.data?.user;
    if(r.error||!user||!(user.email_confirmed_at||user.confirmed_at)){loc.href="resources-login.html";return}
    const editor=doc.getElementById("member-editor");
-   if(editor&&typeof stageOK!=="undefined")editor.hidden=!stageOK;
+   if(editor&&typeof v2Ready!=="undefined")editor.hidden=!v2Ready;
    const officer=await db.rpc("is_site_admin");
    admin.hidden=!(officer.data===true&&!officer.error);
    const records=await db.from("resources").select("id,title,description,icon,url,file_path").eq("is_published",true).order("sort_order",{ascending:true});

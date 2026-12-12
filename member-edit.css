@@ -1,0 +1,29 @@
+.member-editor { max-width: 56rem; padding-block: 2rem 4rem; }
+.member-editor-navigation { position: sticky; top: 0; z-index: 60; background: var(--bg); border-bottom: 1px solid var(--line); }
+.member-editor-navigation .editor-header { position: static; }
+.member-editor-navigation [data-public-navigation]:not([hidden]) { display: flex; flex-wrap: wrap; gap: .35rem 1rem; padding-block: .65rem; }
+.member-editor-navigation .team-tabs { margin-bottom: 0; border-bottom: 0; }
+@media (max-width: 760px) {
+  .member-editor-navigation .tabs { flex-wrap: nowrap; overflow-x: auto; }
+}
+.member-editor h1 { margin-bottom: .5rem; }
+.member-editor section {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  margin-top: 1rem;
+  padding: 1.25rem;
+}
+.member-editor form { display: grid; gap: .8rem; align-items: start; }
+.member-editor label { display: grid; gap: .3rem; }
+.member-editor input, .member-editor select, .member-editor textarea { min-width: 0; max-width: 100%; font: inherit; }
+.member-editor textarea, .member-editor select, .member-editor input:not([type="file"]) {
+  border: 1px solid #8d8d8d;
+  border-radius: .35rem;
+  padding: .45rem .6rem;
+}
+.member-editor form button { justify-self: start; }
+.member-editor .editable-photo { width: 8rem; height: 8rem; object-fit: cover; border-radius: .5rem; }
+.member-editor .editable-photo--portrait { border-radius: 50%; }
+.member-editor .robot-spec-row { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; margin-block: .7rem; }
+.member-editor .robot-spec-row label { flex: 1 1 10rem; }
+.member-editor details summary { cursor: pointer; }

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plants tournament | UCCR</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="tournament-rehearsal.css">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="release-config.js"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="admin-navigation.js"></script>
+  <script defer src="admin-match-csv.js"></script>
+  <script defer src="tournament-registration.js"></script>
+  <script defer src="tournament-core.js"></script>
+  <script defer src="tournament-page.js"></script>
+</head>
+<body class="tournament-page">
+  <header class="editor-header" data-admin-navigation hidden></header>
+  <main>
+    <nav class="team-tabs" data-admin-subnav aria-label="Competition management" hidden>
+      <a class="tab" href="admin.html?section=competitions">Past events</a>
+      <a class="tab is-active" href="tournament.html?manage" aria-current="page">Live tournaments</a>
+    </nav>
+    <p data-public-navigation><a href="plants-info.html">Plants rankings</a></p>
+    <h1 id="event-title">Plants tournament</h1>
+    <p id="event-status" role="status"></p>
+    <div id="event-controls"></div>
+    <div id="event-view"></div>
+  </main>
+</body>
+</html>
