@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit your profile | UCCR</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="member-edit.css">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="release-config.js"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="admin-navigation.js"></script>
+  <script defer src="editor-photos.js"></script>
+  <script defer src="robot-records.js"></script>
+  <script defer src="portrait-frame.js"></script>
+  <script defer src="member-edit.js"></script>
+</head>
+<body>
+  <div class="member-editor-navigation">
+    <header class="editor-header" data-admin-navigation hidden></header>
+    <nav class="container" data-public-navigation aria-label="Member editor">
+      <a href="members.html">Back to members</a>
+      <a href="resources.html">Resources</a>
+      <a href="admin.html?section=members" id="member-return-to-admin" hidden>Back to site editor</a>
+    </nav>
+  </div>
+  <main class="container member-editor">
+    <h1 class="section-title">Edit your profile</h1>
+    <p id="member-edit-status" role="status">Checking your account…</p>
+    <div id="member-edit-content"></div>
+  </main>
+</body>
+</html>

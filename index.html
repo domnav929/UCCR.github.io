@@ -48,6 +48,8 @@
             <ul class="nav-links">
               <li><a href="#top" class="active" aria-current="page">Home</a></li>
               <li><a href="pits.html">The Pit</a></li>
+              <li><a href="plants-info.html">Rankings</a></li>
+              <li><a href="members.html">Members</a></li>
               <li><a href="resources-login.html">Resources</a></li>
               <li><a href="sponsor.html">Sponsorship</a></li>
             </ul>
@@ -72,6 +74,7 @@
             </p>
             <div class="hero-actions">
               <a class="btn btn--primary" href="pits.html">Meet the Bots</a>
+              <a class="btn btn--ghost" href="plants-rankings.html">Plant rankings</a>
               <a class="btn btn--ghost" href="sponsor.html#sponsorship-tiers">Sponsor tiers</a>
             </div>
           </div>
@@ -180,9 +183,10 @@
               <span class="news-badge">Competition update</span>
               <h2>Inside our competition season</h2>
               <p class="lead">
-                From our internal Plants tournaments to regional and national competitions, students build, test and refine their robots in the arena. See what our builders have been working on.
+                From our internal Plants tournaments to regional and national competitions, students build, test and refine their robots in the arena. Explore recent results, meet the team and see what our builders have been working on.
               </p>
 
+              <div class="season-stats" id="home-competition-stats"></div>
               <div class="news-links">
                 <a class="link-tile" href="pits.html">
                   <span class="link-tile-label">The Pit</span>
@@ -358,6 +362,7 @@
               <li><a href="index.html">Home</a></li>
               <li><a href="index.html#mission">About</a></li>
               <li><a href="pits.html">The Pit</a></li>
+              <li><a href="members.html">Members</a></li>
               <li><a href="gallery.html">Photo Gallery</a></li>
               <li><a href="sponsor.html">Sponsor Us</a></li>
             </ul>
@@ -384,6 +389,11 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="release-config.js"></script>
 <script src="supabase-client.js"></script>
+    <script src="plants-engine.js" defer></script>
+<script src="plants-replay.js" defer></script>
+<script src="plants-snapshot.js" defer></script>
+<script src="site-data-v2.js" defer></script>
+    <script src="home-competition.js" defer></script>
   <script src="site-photo-frame.js" defer></script>
   <script src="content.js" defer></script>
 </body>

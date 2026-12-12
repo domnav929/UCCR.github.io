@@ -16,11 +16,11 @@
     />
   </head>
 
-  <body>
+  <body class="site-editor-page">
     <!-- =============== NOT CONFIGURED =============== -->
     <div class="login-shell is-hidden" id="view-setup">
       <div class="login-box">
-        <img src="images/uccr.png" alt="UCCR" />
+        <span class="logo-mark"><img src="images/uccr.png" alt="UCCR" /></span>
         <h1>Almost there</h1>
         <p class="sub">The editor is not connected to a database yet.</p>
         <div class="notice">
@@ -35,7 +35,7 @@
     <!-- =============== LOGIN =============== -->
     <div class="login-shell is-hidden" id="view-login">
       <div class="login-box">
-        <img src="images/uccr.png" alt="UCCR" />
+        <span class="logo-mark"><img src="images/uccr.png" alt="UCCR" /></span>
         <h1>Site editor</h1>
         <p class="sub">Officer sign-in. Members use the resources login instead.</p>
 
@@ -61,7 +61,7 @@
     <!-- =============== NOT AN OFFICER =============== -->
     <div class="login-shell is-hidden" id="view-denied">
       <div class="login-box">
-        <img src="images/uccr.png" alt="UCCR" />
+        <span class="logo-mark"><img src="images/uccr.png" alt="UCCR" /></span>
         <h1>No editor access</h1>
         <p class="sub" id="denied-email"></p>
         <div class="notice">
@@ -82,11 +82,12 @@
         <div class="container">
           <div class="editor-bar">
             <a class="brand" href="index.html">
-              <img src="images/uccr.png" alt="UCCR" />
+              <span class="logo-mark"><img src="images/uccr.png" alt="UCCR" /></span>
             </a>
             <span class="editor-title">Site editor</span>
             <div class="editor-who">
               <strong id="who"></strong>
+              <a class="btn btn--ghost btn--sm" href="tournament.html?manage" id="tournament-operator" hidden>Live tournaments</a>
               <a class="btn btn--ghost btn--sm" href="index.html" target="_blank" rel="noopener">View site</a>
               <button class="btn btn--ghost btn--sm" type="button" id="logout">Sign out</button>
             </div>
@@ -105,6 +106,8 @@
             <button class="btn btn--primary" type="button" id="add-new">Add new</button>
           </div>
 
+          <nav id="team-tabs" class="team-tabs" aria-label="Team management" hidden></nav>
+          <div id="list-tools" hidden></div>
           <div class="record-list" id="records"></div>
         </div>
       </main>
@@ -142,7 +145,19 @@
     <div class="toast" id="toast" aria-live="polite"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js"></script>
+    <script src="release-config.js"></script>
+<script src="supabase-client.js"></script>
+    <script src="admin-competition-core.js"></script>
+    <script src="admin-match-csv.js"></script>
+    <script src="admin-competition-ui.js"></script>
+    <script src="admin-builders.js"></script>
+    <script src="admin-member-accounts.js"></script>
+    <script src="admin-lists.js"></script>
+    <script src="editor-photos.js"></script>
+    <script src="robot-records.js"></script>
+    <script src="admin-gallery-tags.js"></script>
+    <script src="portrait-frame.js"></script>
+    <script src="site-photo-frame.js"></script>
     <script src="admin.js"></script>
   </body>
 </html>
