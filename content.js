@@ -41,7 +41,8 @@
   }
 
   function query(table, order) {
-    return db.from(table).select("*").order(order || "sort_order", { ascending: true });
+    return db.from(table).select("*").eq("is_published", true)
+      .order(order || "sort_order", { ascending: true });
   }
 
   function warn(table) {
@@ -272,7 +273,7 @@
   /* ---------------------------------------------- go */
   const targets = [...document.querySelectorAll("[data-site-photo]")].map(el => [el.dataset.sitePhoto, el]);
   const gallery = slot("hero") || slot("pillars")
-    ? query("gallery").eq("is_published", true).in("slot", ["hero", "pillar"]).then(warn("gallery"))
+    ? query("gallery").in("slot", ["hero", "pillar"]).then(warn("gallery"))
     : Promise.resolve([]);
   const galleryRender = gallery.then(rows => {
     if (slot("hero")) heroSlides(rows.filter(row => row.slot === "hero"));
@@ -280,13 +281,13 @@
   }).catch(error => console.warn("[UCCR] gallery:", error));
   if (slot("news"))      load("news").then(function (r) { render("news", r.slice(0, 1), newsHtml); });
   if (targets.length) {
-    const placements = query("gallery").eq("is_published", true)
+    const placements = query("gallery")
       .in("slot", targets.map(([key]) => "site:" + key)).order("id").then(warn("site photos"));
     Promise.all([placements, galleryRender]).then(([rows]) => placePhotos(targets, rows))
       .catch(error => console.warn("[UCCR] site photos:", error));
   }
   if (slot("sponsors")) {
-    if (v2) query("sponsors").eq("is_published",true).then(function (result) {
+    if (v2) query("sponsors").then(function (result) {
       if (result.error) return warn("sponsors")(result);
       if (result.data.length) render("sponsors",result.data,sponsorHtml);
       else slot("sponsors").replaceChildren();
