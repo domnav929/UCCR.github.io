@@ -41,7 +41,8 @@
   }
 
   function query(table, order) {
-    return db.from(table).select("*").order(order || "sort_order", { ascending: true });
+    return db.from(table).select("*").eq("is_published", true)
+      .order(order || "sort_order", { ascending: true });
   }
 
   function warn(table) {
@@ -272,7 +273,7 @@
   /* ---------------------------------------------- go */
   const targets = [...document.querySelectorAll("[data-site-photo]")].map(el => [el.dataset.sitePhoto, el]);
   const gallery = slot("hero") || slot("pillars")
-    ? query("gallery").eq("is_published", true).in("slot", ["hero", "pillar"]).then(warn("gallery"))
+    ? query("gallery").in("slot", ["hero", "pillar"]).then(warn("gallery"))
     : Promise.resolve([]);
   const galleryRender = gallery.then(rows => {
     if (slot("hero")) heroSlides(rows.filter(row => row.slot === "hero"));
@@ -280,20 +281,20 @@
   }).catch(error => console.warn("[UCCR] gallery:", error));
   if (slot("news"))      load("news").then(function (r) { render("news", r.slice(0, 1), newsHtml); });
   if (targets.length) {
-    const placements = query("gallery").eq("is_published", true)
+    const placements = query("gallery")
       .in("slot", targets.map(([key]) => "site:" + key)).order("id").then(warn("site photos"));
     Promise.all([placements, galleryRender]).then(([rows]) => placePhotos(targets, rows))
       .catch(error => console.warn("[UCCR] site photos:", error));
   }
   if (slot("sponsors")) {
-    if (v2) query("sponsors").eq("is_published",true).then(function (result) {
+    if (v2) query("sponsors").then(function (result) {
       if (result.error) return warn("sponsors")(result);
       if (result.data.length) render("sponsors",result.data,sponsorHtml);
       else slot("sponsors").replaceChildren();
     });
     else load("sponsors").then(function (r) { render("sponsors", r, sponsorHtml); });
   }
-  if (slot("bots")) { if(v2){const host=slot("bots");host.textContent="Loading robots…";UCCRSiteData.shared(db).then(d=>{const r=[...d.botMap.values()].filter(b=>UCCRSiteData.showInPit(b)&&b.competition_class!=="plants"&&!b.review_noncombat&&!["inactive","alumni"].includes(b.roster_status));if(r.length)render("bots",r,botCardHtml);else host.textContent="No published robots listed.";}).catch(()=>{host.textContent="Robot roster unavailable. Refresh to retry.";});}else load("bots").then(function(r){if(window.UCCRDirectory)r=r.filter(x=>!window.UCCRDirectory.isPlant(x.name));render("bots",r,botCardHtml);}); }
+  if (slot("bots")) { if(v2){const host=slot("bots");host.textContent="Loading robots…";UCCRSiteData.shared(db).then(d=>{const r=[...d.botMap.values()].filter(b=>UCCRSiteData.showInPit(b)&&b.competition_class!=="plants"&&!UCCRSiteData.isNonCombat(b)&&!["inactive","alumni"].includes(b.roster_status));if(r.length)render("bots",r,botCardHtml);else host.textContent="No published robots listed.";}).catch(()=>{host.textContent="Robot roster unavailable. Refresh to retry.";});}else load("bots").then(function(r){if(window.UCCRDirectory)r=r.filter(x=>!window.UCCRDirectory.isPlant(x.name));render("bots",r,botCardHtml);}); }
   if (slot("timeline"))  load("timeline").then(function (r) { render("timeline", r, timelineHtml); });
   if (slot("resources")) load("resources").then(function (r) { render("resources", r, resourceHtml); });
   renderBotPage();

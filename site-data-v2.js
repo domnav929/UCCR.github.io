@@ -4,6 +4,7 @@ const UCCRSiteData=(()=>{
  const tommyId="5785bab2-926e-40d2-97f5-858bbb618c9b";
  const tommyName="Tommy Tough Knuckles";
  const showInPit=bot=>Boolean(bot)&&!bot.is_archived&&bot.show_in_pit!==false;
+ const isNonCombat=bot=>Boolean(bot)&&(bot.review_noncombat===true||String(bot.tag??"").trim().toLowerCase()==="non-combat");
  const canonicalBotId=id=>id===pipeBotId?tommyId:id;
  function validate(payload){
   if(payload?.schema_version!==1)throw Error("Unsupported site snapshot");
@@ -96,5 +97,5 @@ const UCCRSiteData=(()=>{
  }
  async function load(client){if(!client?.rpc)throw Error("Database not configured");const r=await client.rpc("uccr_public_site_snapshot");if(r?.error)throw Error(r.error.message);return validate(await addReviewHistory(r?.data,client))}
  function shared(client){if(!request)request=load(client);return request}
- return {validate,load,shared,showInPit};
+ return {validate,load,shared,showInPit,isNonCombat};
 })();

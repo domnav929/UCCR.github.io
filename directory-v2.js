@@ -26,7 +26,8 @@ window.UCCRDirectoryV2=(()=>{
    return '<div class="'+cl+'">'+window.UCCRRobotRecords.cover(row,name)+'</div>';
   };
   const ownersText=id=>d.owners(id).map(memberLink).join(", ")||"Builder not listed";
-  const profileLinks=(id,active)=>'<div class="profile-links"><strong>Builders:</strong> '+ownersText(id)+((active||d.payload.review_history||d.botMap.get(id)?.roster_status==="alumni")&&UCCRSiteData.showInPit(d.botMap.get(id))?' · <a href="pits.html#plant-'+enc(id)+'">View in the Pit</a>':'')+'</div>';
+  const isNonCombat=UCCRSiteData.isNonCombat;
+  const profileLinks=(id,active)=>'<div class="profile-links"><strong>Builders:</strong> '+ownersText(id)+((active||d.payload.review_history||isNonCombat(d.botMap.get(id))||d.botMap.get(id)?.roster_status==="alumni")&&UCCRSiteData.showInPit(d.botMap.get(id))?' · <a href="pits.html#plant-'+enc(id)+'">View in the Pit</a>':'')+'</div>';
   const helper={isPlant:id=>rankMap.has(id)||d.botMap.get(id)?.competition_class==="plants",photo,profileLinks,ownersText,
    gallery:(host,id)=>window.UCCRProfileGallery?.mount(host,"bot",d.botMap.get(id)?.slug)};
   window.UCCRDirectory=helper;
@@ -49,9 +50,10 @@ window.UCCRDirectoryV2=(()=>{
     list.closest("section").hidden=false;
    }
   }
-  const notAlumni=b=>UCCRSiteData.showInPit(b)&&b.roster_status!=="alumni";
-  renderPitGroup("inactive-robot-list",b=>b.roster_status==="inactive"&&b.competition_class!=="plants"&&!b.review_noncombat);
+  const isPlantsListing=b=>UCCRSiteData.showInPit(b)&&b.roster_status!=="alumni"&&!isNonCombat(b);
+  renderPitGroup("inactive-robot-list",b=>b.roster_status==="inactive"&&b.competition_class!=="plants"&&!isNonCombat(b));
   renderPitGroup("alumni-robot-list",b=>b.roster_status==="alumni");
+  renderPitGroup("noncombat-robot-list",b=>isNonCombat(b)&&b.roster_status!=="alumni");
   const roster=document.getElementById("plants-roster");
   if(roster&&typeof v2Ready!=="undefined"&&v2Ready){
    const nav=roster.previousElementSibling;
@@ -63,9 +65,9 @@ window.UCCRDirectoryV2=(()=>{
     nav.append(link);
    }
   }
-  if(roster)roster.innerHTML=current.map(b=>d.botMap.get(b.bot_id)).filter(notAlumni).map(robotCard).join("")||'<p class="directory-empty">No robots are listed in the current Plants roster.</p>';
+  if(roster)roster.innerHTML=current.map(b=>d.botMap.get(b.bot_id)).filter(isPlantsListing).map(robotCard).join("")||'<p class="directory-empty">No robots are listed in the current Plants roster.</p>';
   if(roster&&d.payload.review_history){
-   const imported=[...d.botMap.values()].filter(b=>b.competition_class==="plants"&&notAlumni(b)).sort((a,b)=>a.name.localeCompare(b.name));
+   const imported=[...d.botMap.values()].filter(b=>b.competition_class==="plants"&&isPlantsListing(b)).sort((a,b)=>a.name.localeCompare(b.name));
    const intro=roster.closest("section")?.querySelector(".lead");
    if(intro)intro.textContent="Browse "+imported.length+" Plants robots, including current competitors and past registrations.";
    const search=document.createElement("input");
@@ -74,8 +76,6 @@ window.UCCRDirectoryV2=(()=>{
    roster.before(search);
    const show=()=>{const q=search.value.trim().toLowerCase();roster.innerHTML=imported.filter(b=>b.name.toLowerCase().includes(q)).map(robotCard).join("")||"<p>No matching robots.</p>";};
    search.addEventListener("input",show);show();
-   const projects=[...d.botMap.values()].filter(b=>b.review_noncombat&&notAlumni(b));
-   if(projects.length)roster.insertAdjacentHTML("afterend",section("Non-combat robots",projects,robotCard));
   }
   const host=document.getElementById("member-directory");
   if(host){
@@ -106,9 +106,9 @@ window.UCCRDirectoryV2=(()=>{
      document.title="UCCR | "+m.name;document.querySelector(".page-head h1").textContent=m.name;document.querySelector(".page-head .lead").textContent=[leadershipRole(m)||status(m),m.major,m.graduation_year?"Class of "+m.graduation_year:""].filter(Boolean).join(" · ");
      const robots=listedRobots(m);
      const plants=robots.filter(b=>b.competition_class==="plants");
-     const combat=robots.filter(b=>b.competition_class!=="plants"&&!b.review_noncombat&&!b.review_unclassified);
-     const other=robots.filter(b=>b.review_unclassified&&!b.review_noncombat);
-     const projects=robots.filter(b=>b.review_noncombat);
+     const combat=robots.filter(b=>b.competition_class!=="plants"&&!isNonCombat(b)&&!b.review_unclassified);
+     const other=robots.filter(b=>b.review_unclassified&&!isNonCombat(b));
+     const projects=robots.filter(isNonCombat);
      host.innerHTML=(draft?'<p class="directory-preview-note">Private preview · <a href="member-edit.html">Back to editing</a></p>':'')+
       (m.image_path||m.bio?'<section class="member-group member-about"><h2 class="section-title">About</h2>'+(m.image_path?avatar(m,true):'')+(m.bio?'<p>'+esc(m.bio)+'</p>':'')+'</section>':'')+
       (section("Full combat robots",combat,robotCard)+section("Plant robots",plants,robotCard)+section("Non-combat robots",projects,robotCard)+section("Robots",other,robotCard)||'<p>No robots listed.</p>');

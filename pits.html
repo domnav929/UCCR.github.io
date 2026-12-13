@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="images/uccr.png" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="stylesheet" href="base.css" />
-    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="page.css?v=20261212-platform" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -56,7 +56,7 @@
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" class="pit">
       <section class="page-head brand-circuit">
         <div class="container">
           <span class="eyebrow">Inside the shop</span>
@@ -113,6 +113,14 @@
       </section>
 
 <section class="section section--alt" id="plants"><div class="container"><div class="section-head"><span class="eyebrow">Internal competition</span><h2 class="pit-section-title">Plants roster</h2><p class="lead">Current 1 lb plastic antweights. Robots appear here when they have a recorded fight in the last six calendar months.</p></div><div class="directory-nav"><a class="btn btn--primary" href="plants-rankings.html">View rankings</a><a class="btn btn--ghost" href="plants-rankings.html#events">Tournament Results</a><a class="btn btn--ghost" href="plants-info.html">How rankings work</a></div><div id="plants-roster" class="directory-grid"><p>Loading active robots…</p><noscript>Enable JavaScript to view current Plants robots.</noscript></div></div></section>
+      <section class="section" id="noncombat-robots" aria-labelledby="noncombat-robots-title" hidden>
+        <div class="container">
+          <div class="section-head">
+            <h2 class="pit-section-title" id="noncombat-robots-title">Non-combat robots</h2>
+          </div>
+          <div class="directory-grid" id="noncombat-robot-list"></div>
+        </div>
+      </section>
       <section class="section section--alt">
         <div class="container">
           <div class="pitch" data-reveal>
@@ -212,17 +220,17 @@
 
     <script src="site.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="release-config.js"></script>
-<script src="supabase-client.js"></script>
+    <script src="release-config.js?v=20261212-platform"></script>
+<script src="supabase-client.js?v=20261212-platform"></script>
     <script src="plants-engine.js" defer></script>
 <script src="plants-replay.js" defer></script>
 <script src="plants-snapshot.js" defer></script>
-<script src="site-data-v2.js" defer></script>
+<script src="site-data-v2.js?v=20261212-platform" defer></script>
 <script src="members-data.js" defer></script>
 <script src="site-photo-frame.js" defer></script>
 <script src="robot-records.js" defer></script>
-<script src="directory-v2.js" defer></script>
+<script src="directory-v2.js?v=20261212-platform" defer></script>
 <script src="directory.js" defer></script>
-<script src="content.js" defer></script>
+<script src="content.js?v=20261212-platform" defer></script>
 </body>
 </html>
