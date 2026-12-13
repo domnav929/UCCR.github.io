@@ -78,13 +78,9 @@
   padding-block-start: clamp(42px, 5vw, 72px);
 }
 
-@media (min-width: 1000px) {
-  .pit .bot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 .bot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: clamp(18px, 2.4vw, 28px);
 }
 
