@@ -44,3 +44,5 @@ Historical baseline on 116 preliminary fights in four events: Brier .2525047, lo
 - Old documents may still call implemented features drafts/pending. This checkpoint plus latest source and actual tests supersede stale claims.
 
 - Dec 12, 2026: Center standalone methodology SVG figure cards horizontally with responsive width; keep captions and copy left aligned and retain 760px maximum. All six current figures checked against page markup; full browser visual review pending.
+
+- Dec 12, 2026: Recovered the 15 approved Plants photo assets from the prior website review and checked each Git blob against the original byte content. Added repository-relative paths under images/plants, legacy mapping and an idempotent development-only SQL mapping script. New uploads must take precedence; missing-image placeholders remain for robots without photos. Browser verification pending.

@@ -18,7 +18,7 @@ const memberUrl=m=>"members.html?member="+enc(m.id);
 const memberLink=m=>'<a href="'+memberUrl(m)+'">'+esc(m.name)+'</a>';
 const ownersText=(type,id)=>{const o=owners(type,id);return o.length?o.map(memberLink).join(", "):"Builder not listed"};
 const rankLink=n=>"plants-rankings.html#profile/"+enc(n);
-const photos=Object.assign({robocat:"images/robocat-800.jpg",secator:"images/secator-800.jpg"},window.UCCR_BOT_PHOTOS||{},window.UCCR_REVIEW_PHOTOS||{});
+const photos=Object.assign({"robocat":"images/robocat-800.jpg","secator":"images/secator-800.jpg","8900n113":"images/plants/8900n113.webp","beebo":"images/plants/beebo.webp","bert":"images/plants/bert.webp","dan":"images/plants/dan.webp","goomba":"images/plants/goomba.webp","minimike":"images/plants/minimike.webp","noconstraints":"images/plants/noconstraints.webp","treb":"images/plants/treb.webp","wabbitjr":"images/plants/wabbit-jr.webp","whirligig":"images/plants/whirligig.webp","zach":"images/plants/zach.webp","balboni":"images/plants/balboni.webp","crazyx":"images/plants/crazy-x.webp","exodus":"images/plants/exodus.webp","midnightsun":"images/plants/midnight-sun.webp"},window.UCCR_BOT_PHOTOS||{},window.UCCR_REVIEW_PHOTOS||{});
 const siteRows=new Map();
 const siteRow=b=>siteRows.get(key(b.slug))||siteRows.get(key(b.name));
 const photo=(name,kind="card",row=null)=>{const s=window.UCCRRobotRecords?.image(row)||photos[key(name)],cl="directory-visual directory-visual--"+kind;return s?'<div class="'+cl+'"><img src="'+esc(s)+'" alt="'+esc(name)+'" loading="lazy"></div>':'<div class="'+cl+' directory-placeholder" role="img" aria-label="No photo available for '+esc(name)+'"><span>PHOTO PENDING</span></div>'};

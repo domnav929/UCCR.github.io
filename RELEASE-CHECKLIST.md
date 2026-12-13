@@ -102,3 +102,5 @@ Development database is connected and SQL smoke tests passed. Production access 
 - [ ] Actual browser QA, production metadata audit and owner-approved deployment remain outstanding.
 
 - [x] Center standalone methodology figures on the explanation page; static selector/markup check passed for six diagrams. Full browser visual review pending.
+
+- [x] Recover and commit the 15 previously selected Plants photos from the old review HTML; repository assets are byte-identical to the original preview. Use RESTORE-PLANTS-PHOTOS-DEV.sql to fill only blank Plants image references. Verify development links and local browser after updating the checkout. Existing non-Plants production storage files remain a separate migration issue.
