@@ -100,3 +100,5 @@ Development database is connected and SQL smoke tests passed. Production access 
 - [x] Close historical builder/photo collection (unknowns and placeholders accepted). Three final links stored as unpublished development records; keep consent and import review separate.
 - [ ] Implement and test live tournament lifecycle, registration CSV, round-robin and playoffs, public/operator UI, frozen forecasts and atomic finalization. Run 16-bot mock event before relying on it at a competition.
 - [ ] Actual browser QA, production metadata audit and owner-approved deployment remain outstanding.
+
+- [x] Center standalone methodology figures on the explanation page; static selector/markup check passed for six diagrams. Full browser visual review pending.

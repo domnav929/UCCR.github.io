@@ -51,6 +51,8 @@
 .plants-module a.btn--primary:hover{color:#fff;background:var(--accent-hover,#67111a);border-color:var(--accent-hover,#67111a)}
 .plants-module a.btn--primary:focus-visible{color:#fff;outline:3px solid #871621;outline-offset:4px}
 .method-figure{margin:20px 0 24px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#212121;max-width:760px}
+/* Center standalone explanatory charts; leave diagrams in multi-column layouts alone. */
+.ranking-method .method-section > .method-figure{margin-inline:auto;width:100%;min-width:0}
 .method-figure svg{display:block;width:100%;height:auto;font-family:var(--body-font),Arial,sans-serif}
 .method-figure figcaption{font-size:13px;line-height:1.5;color:#595959;margin:10px 0 0;padding-top:12px;border-top:1px solid #e4e4e4}
 .method-section{padding-block:34px}

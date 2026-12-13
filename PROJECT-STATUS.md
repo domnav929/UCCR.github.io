@@ -42,3 +42,5 @@ Historical baseline on 116 preliminary fights in four events: Brier .2525047, lo
 - Gallery drafts are absent from public list but media files are public if URL known. Confirm actual file types/storage limits, failure recovery/orphan handling, no unintended publishing, large uploads and album persistence (custom empty album exists client-side until a photo is saved). Verify source asset rendering.
 - Actual anonymous/nonofficer/officer HTTP API behavior and concurrent stale revisions; never treat simulated SQL JWT checks as complete.
 - Old documents may still call implemented features drafts/pending. This checkpoint plus latest source and actual tests supersede stale claims.
+
+- Dec 12, 2026: Center standalone methodology SVG figure cards horizontally with responsive width; keep captions and copy left aligned and retain 760px maximum. All six current figures checked against page markup; full browser visual review pending.
