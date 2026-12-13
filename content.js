@@ -294,7 +294,7 @@
     });
     else load("sponsors").then(function (r) { render("sponsors", r, sponsorHtml); });
   }
-  if (slot("bots")) { if(v2){const host=slot("bots");host.textContent="Loading robots…";UCCRSiteData.shared(db).then(d=>{const r=[...d.botMap.values()].filter(b=>UCCRSiteData.showInPit(b)&&b.competition_class!=="plants"&&!b.review_noncombat&&!["inactive","alumni"].includes(b.roster_status));if(r.length)render("bots",r,botCardHtml);else host.textContent="No published robots listed.";}).catch(()=>{host.textContent="Robot roster unavailable. Refresh to retry.";});}else load("bots").then(function(r){if(window.UCCRDirectory)r=r.filter(x=>!window.UCCRDirectory.isPlant(x.name));render("bots",r,botCardHtml);}); }
+  if (slot("bots")) { if(v2){const host=slot("bots");host.textContent="Loading robots…";UCCRSiteData.shared(db).then(d=>{const r=[...d.botMap.values()].filter(b=>UCCRSiteData.showInPit(b)&&b.competition_class!=="plants"&&!UCCRSiteData.isNonCombat(b)&&!["inactive","alumni"].includes(b.roster_status));if(r.length)render("bots",r,botCardHtml);else host.textContent="No published robots listed.";}).catch(()=>{host.textContent="Robot roster unavailable. Refresh to retry.";});}else load("bots").then(function(r){if(window.UCCRDirectory)r=r.filter(x=>!window.UCCRDirectory.isPlant(x.name));render("bots",r,botCardHtml);}); }
   if (slot("timeline"))  load("timeline").then(function (r) { render("timeline", r, timelineHtml); });
   if (slot("resources")) load("resources").then(function (r) { render("resources", r, resourceHtml); });
   renderBotPage();

@@ -71,6 +71,16 @@
 }
 
 /* ================= THE PIT ================= */
+.pit > .section {
+  padding-block: clamp(28px, 3vw, 46px);
+}
+.pit > .section.section--tight {
+  padding-block-start: clamp(42px, 5vw, 72px);
+}
+
+@media (min-width: 1000px) {
+  .pit .bot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 .bot-grid {
   display: grid;
