@@ -78,15 +78,23 @@
   padding-block-start: clamp(42px, 5vw, 72px);
 }
 
-@media (min-width: 1000px) {
-  .pit .bot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pit :is(.bot-card-body, .directory-card-body) {
+  min-block-size: 14.25rem;
+  padding: 18px 20px 20px;
 }
 
-.bot-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: clamp(18px, 2.4vw, 28px);
+.pit .directory-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
+
+.pit .directory-card-body :is(h3, p) { margin: 0; }
+.pit .directory-card-body :is(p, .directory-action) {
+  font-size: .96rem;
+  line-height: 1.5;
+}
+.pit .directory-card-body .directory-action { margin-block-start: auto; }
 
 .bot-card {
   display: flex;
@@ -120,8 +128,6 @@
 }
 
 .bot-card:hover .bot-card-media img:not([data-site-framed]) { transform: scale(1.05); }
-
-.bot-card-body { padding: 22px; }
 
 .bot-card-body h3 {
   font-size: 1.3rem;
